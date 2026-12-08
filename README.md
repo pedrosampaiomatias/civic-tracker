@@ -1,0 +1,67 @@
+# Monitor Honda Civic G10 — Evolução de Preços (FIPE + Preparação Regional PB/PE)
+
+Painel web e coletor automatizado para registrar e comparar a evolução de preços do **Honda Civic G10 (2017–2021)** ao longo do tempo, focado nas versões **2.0 Flex Aspiradas** (*excluindo Touring e Si*).
+
+---
+
+## Versões Mapeadas (20 combinações)
+
+| Código FIPE | Versão | Câmbio | Anos-Modelo |
+| :--- | :--- | :--- | :--- |
+| `014093-7` | **Civic Sport 2.0 Flex 16V** | Manual | 2017, 2018, 2019 |
+| `014092-9` | **Civic Sport 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| `014103-8` | **Civic LX 2.0 Flex 16V** | CVT (Aut.) | 2020, 2021 |
+| `014091-0` | **Civic EX 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| `014090-2` | **Civic EXL 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+
+---
+
+## Estrutura do Repositório
+
+* `config/catalog.json` — Catálogo padronizado de códigos FIPE, anos-modelo e configuração regional da Fase B (`João Pessoa - PB`, `Campina Grande - PB` e `Recife / RMR - PE`).
+* `scripts/fetch-fipe.mjs` — Coletor Node.js (zero dependências externas) com controle de taxa, retry automático e checkpoint mensal.
+* `data/fipe_history.json` e `data/fipe_history.csv` — Série histórica consolidada (pronta para Excel / Google Sheets / análises).
+* `docs/` — Painel interativo estático pronto para **GitHub Pages** (também abre localmente dando duplo-clique em `docs/index.html`).
+* `.github/workflows/update-fipe.yml` — Automação mensal no **GitHub Actions** (executa nos dias 2, 5 e 10 de cada mês às 08h BRT sem precisar do PC ligado).
+
+---
+
+## Como ativar na nuvem (GitHub Actions + GitHub Pages)
+
+1. **Crie um repositório no GitHub** (ex.: `civic-tracker`, preferencialmente público para usar GitHub Pages e GitHub Actions gratuitamente sem limites).
+2. **Envie esta pasta para o GitHub:**
+   ```powershell
+   cd D:\Git\civic-tracker
+   git remote add origin https://github.com/SEU_USUARIO/civic-tracker.git
+   git push -u origin main
+   ```
+3. **Ative o painel web (GitHub Pages):**
+   * No repositório do GitHub, acesse **Settings → Pages**.
+   * Em **Build and deployment → Source**, selecione **Deploy from a branch**.
+   * Escolha a branch **`main`** e a pasta **`/docs`**, e clique em **Save**.
+   * Em ~1 minuto seu painel estará disponível em `https://SEU_USUARIO.github.io/civic-tracker/` e será atualizado sozinho todo mês!
+
+> **Nota sobre permissões da Action:** Em **Settings → Actions → General → Workflow permissions**, confirme que a opção **Read and write permissions** está marcada (o workflow já declara `permissions: contents: write`).
+
+---
+
+## Comandos Úteis (Execução Local Opcional)
+
+Requer apenas **Node.js 20+** (nenhum `npm install` é necessário):
+
+```powershell
+# Verificar e coletar apenas o mês mais recente da FIPE (~27 segundos)
+npm run fetch
+
+# Preencher/verificar os últimos 24 meses
+npm run backfill
+
+# Regerar CSV e bundle do dashboard a partir do JSON existente
+npm run rebuild
+```
+
+---
+
+## Próximo Passo Planejado: Fase B (Mercado Regional PB/PE)
+
+A Tabela FIPE (Fase A) fornece a curva oficial de referência nacional. O arquivo `config/catalog.json` já define o corredor regional de compra (**João Pessoa, Campina Grande e Recife**) e filtros de exclusão (`blindado`, `leilão`, `sinistro`, `repasse`, `touring`, `si`) para futura adição de um coletor de anúncios reais comparando **Mediana Regional vs. Tabela FIPE**.

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitor Honda Civic G10 — Evolução de Preços FIPE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="./data.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Cabeçalho -->
+      <header class="topbar">
+        <div>
+          <div class="brand-title">
+            <span class="brand-badge">G10</span>
+            <div>
+              <h1>Monitor Honda Civic G10</h1>
+              <p class="subtitle">
+                Acompanhamento mensal de preços entre versões 2.0 Aspiradas (Sport, LX, EX e EXL — exclui Touring e Si)
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill pill-primary" id="pill-ref">Carregando referência...</span>
+          <span class="pill" id="pill-updated">Sincronizando...</span>
+          <button class="btn btn-accent" id="btn-export-csv" type="button">
+            Baixar CSV
+          </button>
+        </div>
+      </header>
+
+      <!-- Filtros Globais -->
+      <section class="filters-card" aria-label="Filtros">
+        <div class="filter-row">
+          <div class="filter-group" id="version-filters">
+            <span class="filter-label">Versões:</span>
+          </div>
+          <div class="filter-group">
+            <button class="chip chip-mini" id="btn-all-versions" type="button">Todas</button>
+            <button class="chip chip-mini" id="btn-only-cvt" type="button">Só CVT</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group" id="year-filters">
+            <span class="filter-label">Ano-Modelo:</span>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Janela:</span>
+            <div class="segmented" id="window-selector">
+              <button type="button" data-months="6">6M</button>
+              <button type="button" data-months="12">12M</button>
+              <button type="button" data-months="24" class="active">24M</button>
+            </div>
+
+            <span class="filter-label" style="margin-left: 0.4rem">Gráfico:</span>
+            <div class="segmented" id="metric-selector">
+              <button type="button" data-metric="brl" class="active">R$</button>
+              <button type="button" data-metric="pct">Variação %</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Menor Preço Atual (Filtro)</div>
+          <div class="kpi-value" id="kpi-min-val">—</div>
+          <div class="kpi-sub" id="kpi-min-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Maior Preço Atual (Filtro)</div>
+          <div class="kpi-value" id="kpi-max-val">—</div>
+          <div class="kpi-sub" id="kpi-max-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi-median-title">Variação Mediana (24M)</div>
+          <div class="kpi-value" id="kpi-median-val">—</div>
+          <div class="kpi-sub" id="kpi-median-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi-opp-title">Maior Queda no Período</div>
+          <div class="kpi-value" id="kpi-opp-val">—</div>
+          <div class="kpi-sub" id="kpi-opp-sub">—</div>
+        </div>
+      </section>
+
+      <!-- Gráfico de Evolução -->
+      <section class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>Evolução Mensal de Preço por Versão e Ano</h2>
+            <p class="section-desc">
+              Cada linha representa um modelo/ano exato (evitando distorção de média entre anos diferentes). Use os atalhos para comparar um ano específico.
+            </p>
+          </div>
+          <div class="preset-bar">
+            <button class="chip chip-mini" type="button" data-preset="year-2021">Comparar 2021</button>
+            <button class="chip chip-mini" type="button" data-preset="year-2020">Comparar 2020</button>
+            <button class="chip chip-mini" type="button" data-preset="year-2019">Comparar 2019</button>
+            <button class="chip chip-mini" type="button" data-preset="trim-exl">Curva EXL (17–21)</button>
+            <button class="chip chip-mini" type="button" data-preset="all">Todos (20)</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="history-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Matriz Degrau de Preço -->
+      <section class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>Matriz Degrau de Preço (Versão × Ano-Modelo)</h2>
+            <p class="section-desc" id="matrix-subtitle">
+              Compare quanto custa subir de versão no mesmo ano ou avançar um ano na mesma versão, com a variação acumulada na janela selecionada.
+            </p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="matrix-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tabela Completa -->
+      <section class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>Tabela Comparativa Detalhada</h2>
+            <p class="section-desc">
+              Clique no título de qualquer coluna para ordenar (ex.: encontrar as versões que mais caíram nos últimos 12 meses).
+            </p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="detail-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="versionOrder">Versão</th>
+                <th class="sortable" data-sort="transmission">Câmbio</th>
+                <th class="sortable num" data-sort="year">Ano</th>
+                <th>Código FIPE</th>
+                <th class="sortable num" data-sort="currentPrice">Preço Atual</th>
+                <th class="sortable num" data-sort="pct1m">Var. 1 Mês</th>
+                <th class="sortable num" data-sort="pct6m">Var. 6 Meses</th>
+                <th class="sortable num" data-sort="pct12m">Var. 12 Meses</th>
+                <th class="sortable num" data-sort="pct24m">Var. 24 Meses</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Fase B Banner -->
+      <section class="phase-b-card" id="phase-b-section">
+        <div>
+          <h3>Fase B Pré-Configurada: Mercado Regional (PB / PE)</h3>
+          <p id="phase-b-desc">
+            A Fase A monitora automaticamente a referência oficial da Tabela FIPE (média nacional). A estrutura do projeto já está configurada para acoplar a Fase B com preços reais anunciados na sua região de compra.
+          </p>
+        </div>
+        <div class="hub-tags" id="phase-b-hubs"></div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

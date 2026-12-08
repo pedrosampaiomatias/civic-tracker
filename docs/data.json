@@ -1,0 +1,4962 @@
+{
+  "meta": {
+    "project": "Monitor Honda Civic G10",
+    "generation": "G10 (10ª Geração — 2.0 Flex Aspirado)",
+    "excludedTrims": [
+      "Touring 1.5 Turbo",
+      "Si 1.5 Turbo"
+    ],
+    "updatedAt": "2026-12-08T02:23:41.528Z",
+    "latestYearMonth": "2026-12",
+    "latestRefCode": 340,
+    "totalMonths": 24,
+    "totalRecords": 480
+  },
+  "versions": [
+    {
+      "id": "sport-mt",
+      "order": 1,
+      "codigoFipe": "014093-7",
+      "codigoModelo": 7695,
+      "shortName": "Sport 2.0 Manual",
+      "trim": "Sport",
+      "engine": "2.0 16V Flex",
+      "transmission": "Manual",
+      "officialName": "Civic Sedan SPORT 2.0 Flex 16V Mec.4p",
+      "years": [
+        2017,
+        2018,
+        2019
+      ],
+      "color": "#64748b"
+    },
+    {
+      "id": "sport-cvt",
+      "order": 2,
+      "codigoFipe": "014092-9",
+      "codigoModelo": 7694,
+      "shortName": "Sport 2.0 CVT",
+      "trim": "Sport",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan SPORT 2.0 Flex 16V Aut.4p",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "color": "#38bdf8"
+    },
+    {
+      "id": "lx-cvt",
+      "order": 3,
+      "codigoFipe": "014103-8",
+      "codigoModelo": 8779,
+      "shortName": "LX 2.0 CVT",
+      "trim": "LX",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan LX 2.0 Flex 16V Aut. 4p",
+      "years": [
+        2020,
+        2021
+      ],
+      "color": "#10b981"
+    },
+    {
+      "id": "ex-cvt",
+      "order": 4,
+      "codigoFipe": "014091-0",
+      "codigoModelo": 7692,
+      "shortName": "EX 2.0 CVT",
+      "trim": "EX",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan EX 2.0 Flex 16V Aut.4p",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "color": "#f59e0b"
+    },
+    {
+      "id": "exl-cvt",
+      "order": 5,
+      "codigoFipe": "014090-2",
+      "codigoModelo": 7693,
+      "shortName": "EXL 2.0 CVT",
+      "trim": "EXL",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan EXL 2.0 Flex 16V Aut.4p",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "color": "#a78bfa"
+    }
+  ],
+  "regionalScopePhaseB": {
+    "status": "planned_phase_b",
+    "corridorName": "Eixo João Pessoa – Campina Grande – Recife",
+    "note": "A Tabela FIPE (Fase A) reflete a média nacional. Este recorte regional está pré-configurado para a Fase B (coleta de anúncios reais para comparação com a FIPE).",
+    "regions": [
+      {
+        "state": "PB",
+        "hub": "João Pessoa",
+        "municipalities": [
+          "João Pessoa",
+          "Cabedelo",
+          "Bayeux",
+          "Santa Rita",
+          "Conde"
+        ]
+      },
+      {
+        "state": "PB",
+        "hub": "Campina Grande",
+        "municipalities": [
+          "Campina Grande",
+          "Lagoa Seca",
+          "Queimadas"
+        ]
+      },
+      {
+        "state": "PE",
+        "hub": "Recife",
+        "municipalities": [
+          "Recife",
+          "Olinda",
+          "Jaboatão dos Guararapes",
+          "Paulista",
+          "Camaragibe",
+          "Cabo de Santo Agostinho"
+        ]
+      }
+    ],
+    "excludeListingKeywords": [
+      "touring",
+      "1.5 turbo",
+      "si",
+      "coupe",
+      "blindado",
+      "blindagem",
+      "leilao",
+      "leilão",
+      "sinistro",
+      "recuperado",
+      "repasse",
+      "sucata"
+    ]
+  },
+  "records": [
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 94873,
+      "priceFormatted": "R$ 94.873,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 97245,
+      "priceFormatted": "R$ 97.245,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 99677,
+      "priceFormatted": "R$ 99.677,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 95818,
+      "priceFormatted": "R$ 95.818,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 98214,
+      "priceFormatted": "R$ 98.214,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105123,
+      "priceFormatted": "R$ 105.123,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 108624,
+      "priceFormatted": "R$ 108.624,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118000,
+      "priceFormatted": "R$ 118.000,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 109976,
+      "priceFormatted": "R$ 109.976,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116144,
+      "priceFormatted": "R$ 116.144,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 99515,
+      "priceFormatted": "R$ 99.515,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 102954,
+      "priceFormatted": "R$ 102.954,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108007,
+      "priceFormatted": "R$ 108.007,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 115741,
+      "priceFormatted": "R$ 115.741,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 121642,
+      "priceFormatted": "R$ 121.642,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 99899,
+      "priceFormatted": "R$ 99.899,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 105035,
+      "priceFormatted": "R$ 105.035,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 110841,
+      "priceFormatted": "R$ 110.841,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 118431,
+      "priceFormatted": "R$ 118.431,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 127463,
+      "priceFormatted": "R$ 127.463,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 92844,
+      "priceFormatted": "R$ 92.844,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 97158,
+      "priceFormatted": "R$ 97.158,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 99587,
+      "priceFormatted": "R$ 99.587,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96218,
+      "priceFormatted": "R$ 96.218,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 100464,
+      "priceFormatted": "R$ 100.464,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105924,
+      "priceFormatted": "R$ 105.924,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 108573,
+      "priceFormatted": "R$ 108.573,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 116470,
+      "priceFormatted": "R$ 116.470,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110778,
+      "priceFormatted": "R$ 110.778,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116124,
+      "priceFormatted": "R$ 116.124,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 100036,
+      "priceFormatted": "R$ 100.036,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 103549,
+      "priceFormatted": "R$ 103.549,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 107893,
+      "priceFormatted": "R$ 107.893,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 115153,
+      "priceFormatted": "R$ 115.153,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 121421,
+      "priceFormatted": "R$ 121.421,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 101167,
+      "priceFormatted": "R$ 101.167,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 105514,
+      "priceFormatted": "R$ 105.514,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 109708,
+      "priceFormatted": "R$ 109.708,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 118778,
+      "priceFormatted": "R$ 118.778,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 127396,
+      "priceFormatted": "R$ 127.396,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 95544,
+      "priceFormatted": "R$ 95.544,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 97933,
+      "priceFormatted": "R$ 97.933,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 100382,
+      "priceFormatted": "R$ 100.382,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96715,
+      "priceFormatted": "R$ 96.715,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 100691,
+      "priceFormatted": "R$ 100.691,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105625,
+      "priceFormatted": "R$ 105.625,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109993,
+      "priceFormatted": "R$ 109.993,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118419,
+      "priceFormatted": "R$ 118.419,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111166,
+      "priceFormatted": "R$ 111.166,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116702,
+      "priceFormatted": "R$ 116.702,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 100296,
+      "priceFormatted": "R$ 100.296,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104696,
+      "priceFormatted": "R$ 104.696,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108883,
+      "priceFormatted": "R$ 108.883,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 115695,
+      "priceFormatted": "R$ 115.695,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 122222,
+      "priceFormatted": "R$ 122.222,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 101189,
+      "priceFormatted": "R$ 101.189,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 106503,
+      "priceFormatted": "R$ 106.503,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 109722,
+      "priceFormatted": "R$ 109.722,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119507,
+      "priceFormatted": "R$ 119.507,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128322,
+      "priceFormatted": "R$ 128.322,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 95066,
+      "priceFormatted": "R$ 95.066,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 97890,
+      "priceFormatted": "R$ 97.890,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 100338,
+      "priceFormatted": "R$ 100.338,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96548,
+      "priceFormatted": "R$ 96.548,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102252,
+      "priceFormatted": "R$ 102.252,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106189,
+      "priceFormatted": "R$ 106.189,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109750,
+      "priceFormatted": "R$ 109.750,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 115322,
+      "priceFormatted": "R$ 115.322,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110673,
+      "priceFormatted": "R$ 110.673,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116762,
+      "priceFormatted": "R$ 116.762,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 100344,
+      "priceFormatted": "R$ 100.344,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104044,
+      "priceFormatted": "R$ 104.044,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109017,
+      "priceFormatted": "R$ 109.017,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 115739,
+      "priceFormatted": "R$ 115.739,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 122956,
+      "priceFormatted": "R$ 122.956,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 101747,
+      "priceFormatted": "R$ 101.747,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 106892,
+      "priceFormatted": "R$ 106.892,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 110450,
+      "priceFormatted": "R$ 110.450,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119968,
+      "priceFormatted": "R$ 119.968,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128427,
+      "priceFormatted": "R$ 128.427,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96059,
+      "priceFormatted": "R$ 96.059,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 99710,
+      "priceFormatted": "R$ 99.710,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 102203,
+      "priceFormatted": "R$ 102.203,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96953,
+      "priceFormatted": "R$ 96.953,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102196,
+      "priceFormatted": "R$ 102.196,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105218,
+      "priceFormatted": "R$ 105.218,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 110079,
+      "priceFormatted": "R$ 110.079,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 116407,
+      "priceFormatted": "R$ 116.407,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 112543,
+      "priceFormatted": "R$ 112.543,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116977,
+      "priceFormatted": "R$ 116.977,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101200,
+      "priceFormatted": "R$ 101.200,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104966,
+      "priceFormatted": "R$ 104.966,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108002,
+      "priceFormatted": "R$ 108.002,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116284,
+      "priceFormatted": "R$ 116.284,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 123425,
+      "priceFormatted": "R$ 123.425,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102867,
+      "priceFormatted": "R$ 102.867,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 106464,
+      "priceFormatted": "R$ 106.464,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 110972,
+      "priceFormatted": "R$ 110.972,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120408,
+      "priceFormatted": "R$ 120.408,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128374,
+      "priceFormatted": "R$ 128.374,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96307,
+      "priceFormatted": "R$ 96.307,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 98715,
+      "priceFormatted": "R$ 98.715,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 102575,
+      "priceFormatted": "R$ 102.575,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97873,
+      "priceFormatted": "R$ 97.873,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102481,
+      "priceFormatted": "R$ 102.481,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105960,
+      "priceFormatted": "R$ 105.960,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109735,
+      "priceFormatted": "R$ 109.735,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 117629,
+      "priceFormatted": "R$ 117.629,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110925,
+      "priceFormatted": "R$ 110.925,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118614,
+      "priceFormatted": "R$ 118.614,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101028,
+      "priceFormatted": "R$ 101.028,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104907,
+      "priceFormatted": "R$ 104.907,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108883,
+      "priceFormatted": "R$ 108.883,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116848,
+      "priceFormatted": "R$ 116.848,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124005,
+      "priceFormatted": "R$ 124.005,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102762,
+      "priceFormatted": "R$ 102.762,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 106829,
+      "priceFormatted": "R$ 106.829,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111114,
+      "priceFormatted": "R$ 111.114,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120479,
+      "priceFormatted": "R$ 120.479,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128152,
+      "priceFormatted": "R$ 128.152,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97471,
+      "priceFormatted": "R$ 97.471,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 99908,
+      "priceFormatted": "R$ 99.908,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104319,
+      "priceFormatted": "R$ 104.319,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98452,
+      "priceFormatted": "R$ 98.452,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102299,
+      "priceFormatted": "R$ 102.299,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105059,
+      "priceFormatted": "R$ 105.059,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 110270,
+      "priceFormatted": "R$ 110.270,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 117269,
+      "priceFormatted": "R$ 117.269,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110752,
+      "priceFormatted": "R$ 110.752,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118628,
+      "priceFormatted": "R$ 118.628,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101261,
+      "priceFormatted": "R$ 101.261,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105667,
+      "priceFormatted": "R$ 105.667,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109002,
+      "priceFormatted": "R$ 109.002,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116870,
+      "priceFormatted": "R$ 116.870,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 123862,
+      "priceFormatted": "R$ 123.862,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103539,
+      "priceFormatted": "R$ 103.539,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107297,
+      "priceFormatted": "R$ 107.297,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111736,
+      "priceFormatted": "R$ 111.736,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120362,
+      "priceFormatted": "R$ 120.362,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128178,
+      "priceFormatted": "R$ 128.178,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 95927,
+      "priceFormatted": "R$ 95.927,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 98326,
+      "priceFormatted": "R$ 98.326,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105303,
+      "priceFormatted": "R$ 105.303,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98184,
+      "priceFormatted": "R$ 98.184,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102251,
+      "priceFormatted": "R$ 102.251,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106050,
+      "priceFormatted": "R$ 106.050,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109524,
+      "priceFormatted": "R$ 109.524,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 115805,
+      "priceFormatted": "R$ 115.805,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111484,
+      "priceFormatted": "R$ 111.484,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118653,
+      "priceFormatted": "R$ 118.653,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102472,
+      "priceFormatted": "R$ 102.472,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 106083,
+      "priceFormatted": "R$ 106.083,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109648,
+      "priceFormatted": "R$ 109.648,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117103,
+      "priceFormatted": "R$ 117.103,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124068,
+      "priceFormatted": "R$ 124.068,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102920,
+      "priceFormatted": "R$ 102.920,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107908,
+      "priceFormatted": "R$ 107.908,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111810,
+      "priceFormatted": "R$ 111.810,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120748,
+      "priceFormatted": "R$ 120.748,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128181,
+      "priceFormatted": "R$ 128.181,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96501,
+      "priceFormatted": "R$ 96.501,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 98914,
+      "priceFormatted": "R$ 98.914,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105349,
+      "priceFormatted": "R$ 105.349,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98125,
+      "priceFormatted": "R$ 98.125,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102047,
+      "priceFormatted": "R$ 102.047,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106096,
+      "priceFormatted": "R$ 106.096,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109559,
+      "priceFormatted": "R$ 109.559,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118555,
+      "priceFormatted": "R$ 118.555,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110514,
+      "priceFormatted": "R$ 110.514,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118895,
+      "priceFormatted": "R$ 118.895,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102150,
+      "priceFormatted": "R$ 102.150,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105576,
+      "priceFormatted": "R$ 105.576,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109753,
+      "priceFormatted": "R$ 109.753,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116659,
+      "priceFormatted": "R$ 116.659,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124041,
+      "priceFormatted": "R$ 124.041,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102733,
+      "priceFormatted": "R$ 102.733,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107925,
+      "priceFormatted": "R$ 107.925,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112192,
+      "priceFormatted": "R$ 112.192,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120934,
+      "priceFormatted": "R$ 120.934,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 129045,
+      "priceFormatted": "R$ 129.045,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97090,
+      "priceFormatted": "R$ 97.090,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 101302,
+      "priceFormatted": "R$ 101.302,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104822,
+      "priceFormatted": "R$ 104.822,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98190,
+      "priceFormatted": "R$ 98.190,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 101472,
+      "priceFormatted": "R$ 101.472,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105565,
+      "priceFormatted": "R$ 105.565,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 108637,
+      "priceFormatted": "R$ 108.637,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118601,
+      "priceFormatted": "R$ 118.601,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111212,
+      "priceFormatted": "R$ 111.212,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118641,
+      "priceFormatted": "R$ 118.641,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102250,
+      "priceFormatted": "R$ 102.250,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105846,
+      "priceFormatted": "R$ 105.846,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110639,
+      "priceFormatted": "R$ 110.639,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117026,
+      "priceFormatted": "R$ 117.026,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124283,
+      "priceFormatted": "R$ 124.283,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102834,
+      "priceFormatted": "R$ 102.834,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107738,
+      "priceFormatted": "R$ 107.738,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 113006,
+      "priceFormatted": "R$ 113.006,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120746,
+      "priceFormatted": "R$ 120.746,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128502,
+      "priceFormatted": "R$ 128.502,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96604,
+      "priceFormatted": "R$ 96.604,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 103707,
+      "priceFormatted": "R$ 103.707,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 106300,
+      "priceFormatted": "R$ 106.300,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97699,
+      "priceFormatted": "R$ 97.699,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 103817,
+      "priceFormatted": "R$ 103.817,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 107152,
+      "priceFormatted": "R$ 107.152,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 111550,
+      "priceFormatted": "R$ 111.550,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 117793,
+      "priceFormatted": "R$ 117.793,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111937,
+      "priceFormatted": "R$ 111.937,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 119443,
+      "priceFormatted": "R$ 119.443,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102616,
+      "priceFormatted": "R$ 102.616,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 106653,
+      "priceFormatted": "R$ 106.653,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110934,
+      "priceFormatted": "R$ 110.934,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117239,
+      "priceFormatted": "R$ 117.239,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124439,
+      "priceFormatted": "R$ 124.439,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103203,
+      "priceFormatted": "R$ 103.203,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 109580,
+      "priceFormatted": "R$ 109.580,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 113525,
+      "priceFormatted": "R$ 113.525,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 121308,
+      "priceFormatted": "R$ 121.308,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 129273,
+      "priceFormatted": "R$ 129.273,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97762,
+      "priceFormatted": "R$ 97.762,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100207,
+      "priceFormatted": "R$ 100.207,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 102713,
+      "priceFormatted": "R$ 102.713,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98998,
+      "priceFormatted": "R$ 98.998,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 103377,
+      "priceFormatted": "R$ 103.377,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106356,
+      "priceFormatted": "R$ 106.356,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 111424,
+      "priceFormatted": "R$ 111.424,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 119375,
+      "priceFormatted": "R$ 119.375,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111440,
+      "priceFormatted": "R$ 111.440,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118677,
+      "priceFormatted": "R$ 118.677,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102659,
+      "priceFormatted": "R$ 102.659,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 106295,
+      "priceFormatted": "R$ 106.295,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110323,
+      "priceFormatted": "R$ 110.323,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117216,
+      "priceFormatted": "R$ 117.216,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124013,
+      "priceFormatted": "R$ 124.013,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102987,
+      "priceFormatted": "R$ 102.987,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108383,
+      "priceFormatted": "R$ 108.383,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 113126,
+      "priceFormatted": "R$ 113.126,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 121196,
+      "priceFormatted": "R$ 121.196,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 129251,
+      "priceFormatted": "R$ 129.251,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96872,
+      "priceFormatted": "R$ 96.872,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100361,
+      "priceFormatted": "R$ 100.361,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 106307,
+      "priceFormatted": "R$ 106.307,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97843,
+      "priceFormatted": "R$ 97.843,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102815,
+      "priceFormatted": "R$ 102.815,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 107072,
+      "priceFormatted": "R$ 107.072,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 111080,
+      "priceFormatted": "R$ 111.080,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118948,
+      "priceFormatted": "R$ 118.948,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110361,
+      "priceFormatted": "R$ 110.361,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 119590,
+      "priceFormatted": "R$ 119.590,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101831,
+      "priceFormatted": "R$ 101.831,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 106151,
+      "priceFormatted": "R$ 106.151,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110594,
+      "priceFormatted": "R$ 110.594,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117653,
+      "priceFormatted": "R$ 117.653,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124032,
+      "priceFormatted": "R$ 124.032,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103212,
+      "priceFormatted": "R$ 103.212,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 109125,
+      "priceFormatted": "R$ 109.125,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 113257,
+      "priceFormatted": "R$ 113.257,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120550,
+      "priceFormatted": "R$ 120.550,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 129243,
+      "priceFormatted": "R$ 129.243,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97548,
+      "priceFormatted": "R$ 97.548,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100852,
+      "priceFormatted": "R$ 100.852,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105775,
+      "priceFormatted": "R$ 105.775,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98525,
+      "priceFormatted": "R$ 98.525,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 103319,
+      "priceFormatted": "R$ 103.319,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106536,
+      "priceFormatted": "R$ 106.536,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 112047,
+      "priceFormatted": "R$ 112.047,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 120286,
+      "priceFormatted": "R$ 120.286,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111448,
+      "priceFormatted": "R$ 111.448,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 119123,
+      "priceFormatted": "R$ 119.123,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101609,
+      "priceFormatted": "R$ 101.609,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 106206,
+      "priceFormatted": "R$ 106.206,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110591,
+      "priceFormatted": "R$ 110.591,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 118587,
+      "priceFormatted": "R$ 118.587,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 124162,
+      "priceFormatted": "R$ 124.162,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103267,
+      "priceFormatted": "R$ 103.267,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108947,
+      "priceFormatted": "R$ 108.947,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112586,
+      "priceFormatted": "R$ 112.586,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 120023,
+      "priceFormatted": "R$ 120.023,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 129278,
+      "priceFormatted": "R$ 129.278,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97603,
+      "priceFormatted": "R$ 97.603,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100044,
+      "priceFormatted": "R$ 100.044,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105580,
+      "priceFormatted": "R$ 105.580,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98993,
+      "priceFormatted": "R$ 98.993,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 101901,
+      "priceFormatted": "R$ 101.901,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106646,
+      "priceFormatted": "R$ 106.646,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 111553,
+      "priceFormatted": "R$ 111.553,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118862,
+      "priceFormatted": "R$ 118.862,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110805,
+      "priceFormatted": "R$ 110.805,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 119689,
+      "priceFormatted": "R$ 119.689,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101556,
+      "priceFormatted": "R$ 101.556,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105994,
+      "priceFormatted": "R$ 105.994,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110716,
+      "priceFormatted": "R$ 110.716,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116939,
+      "priceFormatted": "R$ 116.939,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 123557,
+      "priceFormatted": "R$ 123.557,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102774,
+      "priceFormatted": "R$ 102.774,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108746,
+      "priceFormatted": "R$ 108.746,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112644,
+      "priceFormatted": "R$ 112.644,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119758,
+      "priceFormatted": "R$ 119.758,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128455,
+      "priceFormatted": "R$ 128.455,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97259,
+      "priceFormatted": "R$ 97.259,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 101705,
+      "priceFormatted": "R$ 101.705,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104248,
+      "priceFormatted": "R$ 104.248,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 99204,
+      "priceFormatted": "R$ 99.204,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 102047,
+      "priceFormatted": "R$ 102.047,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106036,
+      "priceFormatted": "R$ 106.036,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 112517,
+      "priceFormatted": "R$ 112.517,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 119834,
+      "priceFormatted": "R$ 119.834,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 111179,
+      "priceFormatted": "R$ 111.179,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 119102,
+      "priceFormatted": "R$ 119.102,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101990,
+      "priceFormatted": "R$ 101.990,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105427,
+      "priceFormatted": "R$ 105.427,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110405,
+      "priceFormatted": "R$ 110.405,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117219,
+      "priceFormatted": "R$ 117.219,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 123191,
+      "priceFormatted": "R$ 123.191,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103371,
+      "priceFormatted": "R$ 103.371,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108731,
+      "priceFormatted": "R$ 108.731,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112922,
+      "priceFormatted": "R$ 112.922,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119797,
+      "priceFormatted": "R$ 119.797,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128181,
+      "priceFormatted": "R$ 128.181,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96991,
+      "priceFormatted": "R$ 96.991,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 101196,
+      "priceFormatted": "R$ 101.196,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 103726,
+      "priceFormatted": "R$ 103.726,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97702,
+      "priceFormatted": "R$ 97.702,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 101536,
+      "priceFormatted": "R$ 101.536,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105505,
+      "priceFormatted": "R$ 105.505,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 112855,
+      "priceFormatted": "R$ 112.855,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 119358,
+      "priceFormatted": "R$ 119.358,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110670,
+      "priceFormatted": "R$ 110.670,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 118987,
+      "priceFormatted": "R$ 118.987,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 102009,
+      "priceFormatted": "R$ 102.009,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105186,
+      "priceFormatted": "R$ 105.186,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110230,
+      "priceFormatted": "R$ 110.230,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117366,
+      "priceFormatted": "R$ 117.366,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 123524,
+      "priceFormatted": "R$ 123.524,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103085,
+      "priceFormatted": "R$ 103.085,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108490,
+      "priceFormatted": "R$ 108.490,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112766,
+      "priceFormatted": "R$ 112.766,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119237,
+      "priceFormatted": "R$ 119.237,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 128246,
+      "priceFormatted": "R$ 128.246,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97764,
+      "priceFormatted": "R$ 97.764,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100690,
+      "priceFormatted": "R$ 100.690,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105844,
+      "priceFormatted": "R$ 105.844,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98716,
+      "priceFormatted": "R$ 98.716,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 101381,
+      "priceFormatted": "R$ 101.381,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106124,
+      "priceFormatted": "R$ 106.124,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 114032,
+      "priceFormatted": "R$ 114.032,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 120263,
+      "priceFormatted": "R$ 120.263,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110311,
+      "priceFormatted": "R$ 110.311,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 117893,
+      "priceFormatted": "R$ 117.893,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101871,
+      "priceFormatted": "R$ 101.871,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105695,
+      "priceFormatted": "R$ 105.695,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 110158,
+      "priceFormatted": "R$ 110.158,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 118114,
+      "priceFormatted": "R$ 118.114,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 122633,
+      "priceFormatted": "R$ 122.633,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 103189,
+      "priceFormatted": "R$ 103.189,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 108485,
+      "priceFormatted": "R$ 108.485,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112899,
+      "priceFormatted": "R$ 112.899,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119681,
+      "priceFormatted": "R$ 119.681,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 127706,
+      "priceFormatted": "R$ 127.706,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97524,
+      "priceFormatted": "R$ 97.524,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 100186,
+      "priceFormatted": "R$ 100.186,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 105274,
+      "priceFormatted": "R$ 105.274,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98672,
+      "priceFormatted": "R$ 98.672,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 101445,
+      "priceFormatted": "R$ 101.445,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 106325,
+      "priceFormatted": "R$ 106.325,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 112458,
+      "priceFormatted": "R$ 112.458,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 120159,
+      "priceFormatted": "R$ 120.159,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 109952,
+      "priceFormatted": "R$ 109.952,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 117862,
+      "priceFormatted": "R$ 117.862,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101594,
+      "priceFormatted": "R$ 101.594,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 105235,
+      "priceFormatted": "R$ 105.235,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109931,
+      "priceFormatted": "R$ 109.931,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116861,
+      "priceFormatted": "R$ 116.861,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 122464,
+      "priceFormatted": "R$ 122.464,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102977,
+      "priceFormatted": "R$ 102.977,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107823,
+      "priceFormatted": "R$ 107.823,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112351,
+      "priceFormatted": "R$ 112.351,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119329,
+      "priceFormatted": "R$ 119.329,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 127568,
+      "priceFormatted": "R$ 127.568,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 97036,
+      "priceFormatted": "R$ 97.036,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 99685,
+      "priceFormatted": "R$ 99.685,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104778,
+      "priceFormatted": "R$ 104.778,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 98178,
+      "priceFormatted": "R$ 98.178,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 100937,
+      "priceFormatted": "R$ 100.937,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105883,
+      "priceFormatted": "R$ 105.883,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 112124,
+      "priceFormatted": "R$ 112.124,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 120066,
+      "priceFormatted": "R$ 120.066,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110374,
+      "priceFormatted": "R$ 110.374,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 117477,
+      "priceFormatted": "R$ 117.477,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101077,
+      "priceFormatted": "R$ 101.077,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104843,
+      "priceFormatted": "R$ 104.843,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 109473,
+      "priceFormatted": "R$ 109.473,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 117222,
+      "priceFormatted": "R$ 117.222,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 122002,
+      "priceFormatted": "R$ 122.002,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102617,
+      "priceFormatted": "R$ 102.617,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 107598,
+      "priceFormatted": "R$ 107.598,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 112307,
+      "priceFormatted": "R$ 112.307,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 119471,
+      "priceFormatted": "R$ 119.471,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 127385,
+      "priceFormatted": "R$ 127.385,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96550,
+      "priceFormatted": "R$ 96.550,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 99186,
+      "priceFormatted": "R$ 99.186,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104254,
+      "priceFormatted": "R$ 104.254,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97687,
+      "priceFormatted": "R$ 97.687,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 100432,
+      "priceFormatted": "R$ 100.432,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105353,
+      "priceFormatted": "R$ 105.353,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 110480,
+      "priceFormatted": "R$ 110.480,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 119782,
+      "priceFormatted": "R$ 119.782,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110705,
+      "priceFormatted": "R$ 110.705,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116971,
+      "priceFormatted": "R$ 116.971,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 101500,
+      "priceFormatted": "R$ 101.500,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 104679,
+      "priceFormatted": "R$ 104.679,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108713,
+      "priceFormatted": "R$ 108.713,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 116090,
+      "priceFormatted": "R$ 116.090,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 121604,
+      "priceFormatted": "R$ 121.604,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 102072,
+      "priceFormatted": "R$ 102.072,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 106684,
+      "priceFormatted": "R$ 106.684,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111796,
+      "priceFormatted": "R$ 111.796,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 118904,
+      "priceFormatted": "R$ 118.904,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 126587,
+      "priceFormatted": "R$ 126.587,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 96020,
+      "priceFormatted": "R$ 96.020,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 98690,
+      "priceFormatted": "R$ 98.690,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 103732,
+      "priceFormatted": "R$ 103.732,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 97168,
+      "priceFormatted": "R$ 97.168,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 99929,
+      "priceFormatted": "R$ 99.929,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 104826,
+      "priceFormatted": "R$ 104.826,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109715,
+      "priceFormatted": "R$ 109.715,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 118708,
+      "priceFormatted": "R$ 118.708,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 110409,
+      "priceFormatted": "R$ 110.409,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116661,
+      "priceFormatted": "R$ 116.661,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 100342,
+      "priceFormatted": "R$ 100.342,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 103787,
+      "priceFormatted": "R$ 103.787,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 108285,
+      "priceFormatted": "R$ 108.285,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 115230,
+      "priceFormatted": "R$ 115.230,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 120108,
+      "priceFormatted": "R$ 120.108,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 101048,
+      "priceFormatted": "R$ 101.048,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 105878,
+      "priceFormatted": "R$ 105.878,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111292,
+      "priceFormatted": "R$ 111.292,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 118358,
+      "priceFormatted": "R$ 118.358,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 124958,
+      "priceFormatted": "R$ 124.958,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 94358,
+      "priceFormatted": "R$ 94.358,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 98196,
+      "priceFormatted": "R$ 98.196,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 104138,
+      "priceFormatted": "R$ 104.138,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96924,
+      "priceFormatted": "R$ 96.924,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 99429,
+      "priceFormatted": "R$ 99.429,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 105237,
+      "priceFormatted": "R$ 105.237,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109897,
+      "priceFormatted": "R$ 109.897,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 117630,
+      "priceFormatted": "R$ 117.630,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 108981,
+      "priceFormatted": "R$ 108.981,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 116622,
+      "priceFormatted": "R$ 116.622,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 99840,
+      "priceFormatted": "R$ 99.840,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 103252,
+      "priceFormatted": "R$ 103.252,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 107970,
+      "priceFormatted": "R$ 107.970,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 114065,
+      "priceFormatted": "R$ 114.065,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 119800,
+      "priceFormatted": "R$ 119.800,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 100542,
+      "priceFormatted": "R$ 100.542,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 104766,
+      "priceFormatted": "R$ 104.766,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 111826,
+      "priceFormatted": "R$ 111.826,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 118323,
+      "priceFormatted": "R$ 118.323,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 124505,
+      "priceFormatted": "R$ 124.505,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2017,
+      "price": 93886,
+      "priceFormatted": "R$ 93.886,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2018,
+      "price": 97705,
+      "priceFormatted": "R$ 97.705,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-mt",
+      "codigoFipe": "014093-7",
+      "year": 2019,
+      "price": 103617,
+      "priceFormatted": "R$ 103.617,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2017,
+      "price": 96439,
+      "priceFormatted": "R$ 96.439,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2018,
+      "price": 98931,
+      "priceFormatted": "R$ 98.931,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2019,
+      "price": 104710,
+      "priceFormatted": "R$ 104.710,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2020,
+      "price": 109539,
+      "priceFormatted": "R$ 109.539,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "sport-cvt",
+      "codigoFipe": "014092-9",
+      "year": 2021,
+      "price": 115985,
+      "priceFormatted": "R$ 115.985,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2020,
+      "price": 108523,
+      "priceFormatted": "R$ 108.523,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "lx-cvt",
+      "codigoFipe": "014103-8",
+      "year": 2021,
+      "price": 114808,
+      "priceFormatted": "R$ 114.808,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2017,
+      "price": 99788,
+      "priceFormatted": "R$ 99.788,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2018,
+      "price": 102416,
+      "priceFormatted": "R$ 102.416,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2019,
+      "price": 107021,
+      "priceFormatted": "R$ 107.021,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2020,
+      "price": 113351,
+      "priceFormatted": "R$ 113.351,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "ex-cvt",
+      "codigoFipe": "014091-0",
+      "year": 2021,
+      "price": 119180,
+      "priceFormatted": "R$ 119.180,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2017,
+      "price": 100076,
+      "priceFormatted": "R$ 100.076,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2018,
+      "price": 104602,
+      "priceFormatted": "R$ 104.602,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2019,
+      "price": 110014,
+      "priceFormatted": "R$ 110.014,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2020,
+      "price": 116902,
+      "priceFormatted": "R$ 116.902,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "exl-cvt",
+      "codigoFipe": "014090-2",
+      "year": 2021,
+      "price": 123205,
+      "priceFormatted": "R$ 123.205,00"
+    }
+  ]
+}

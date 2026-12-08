@@ -1,0 +1,116 @@
+{
+  "project": "Monitor Honda Civic G10",
+  "generation": "G10 (10ª Geração — 2.0 Flex Aspirado)",
+  "excludedTrims": ["Touring 1.5 Turbo", "Si 1.5 Turbo"],
+  "fipeDefaults": {
+    "codigoTipoVeiculo": 1,
+    "tipoVeiculo": "carro",
+    "codigoMarca": 25,
+    "marca": "Honda",
+    "codigoTipoCombustivel": 5,
+    "combustivel": "Flex"
+  },
+  "versions": [
+    {
+      "id": "sport-mt",
+      "order": 1,
+      "codigoFipe": "014093-7",
+      "codigoModelo": 7695,
+      "shortName": "Sport 2.0 Manual",
+      "trim": "Sport",
+      "engine": "2.0 16V Flex",
+      "transmission": "Manual",
+      "officialName": "Civic Sedan SPORT 2.0 Flex 16V Mec.4p",
+      "years": [2017, 2018, 2019],
+      "color": "#64748b"
+    },
+    {
+      "id": "sport-cvt",
+      "order": 2,
+      "codigoFipe": "014092-9",
+      "codigoModelo": 7694,
+      "shortName": "Sport 2.0 CVT",
+      "trim": "Sport",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan SPORT 2.0 Flex 16V Aut.4p",
+      "years": [2017, 2018, 2019, 2020, 2021],
+      "color": "#38bdf8"
+    },
+    {
+      "id": "lx-cvt",
+      "order": 3,
+      "codigoFipe": "014103-8",
+      "codigoModelo": 8779,
+      "shortName": "LX 2.0 CVT",
+      "trim": "LX",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan LX 2.0 Flex 16V Aut. 4p",
+      "years": [2020, 2021],
+      "color": "#10b981"
+    },
+    {
+      "id": "ex-cvt",
+      "order": 4,
+      "codigoFipe": "014091-0",
+      "codigoModelo": 7692,
+      "shortName": "EX 2.0 CVT",
+      "trim": "EX",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan EX 2.0 Flex 16V Aut.4p",
+      "years": [2017, 2018, 2019, 2020, 2021],
+      "color": "#f59e0b"
+    },
+    {
+      "id": "exl-cvt",
+      "order": 5,
+      "codigoFipe": "014090-2",
+      "codigoModelo": 7693,
+      "shortName": "EXL 2.0 CVT",
+      "trim": "EXL",
+      "engine": "2.0 16V Flex",
+      "transmission": "CVT",
+      "officialName": "Civic Sedan EXL 2.0 Flex 16V Aut.4p",
+      "years": [2017, 2018, 2019, 2020, 2021],
+      "color": "#a78bfa"
+    }
+  ],
+  "regionalScopePhaseB": {
+    "status": "planned_phase_b",
+    "corridorName": "Eixo João Pessoa – Campina Grande – Recife",
+    "note": "A Tabela FIPE (Fase A) reflete a média nacional. Este recorte regional está pré-configurado para a Fase B (coleta de anúncios reais para comparação com a FIPE).",
+    "regions": [
+      {
+        "state": "PB",
+        "hub": "João Pessoa",
+        "municipalities": ["João Pessoa", "Cabedelo", "Bayeux", "Santa Rita", "Conde"]
+      },
+      {
+        "state": "PB",
+        "hub": "Campina Grande",
+        "municipalities": ["Campina Grande", "Lagoa Seca", "Queimadas"]
+      },
+      {
+        "state": "PE",
+        "hub": "Recife",
+        "municipalities": ["Recife", "Olinda", "Jaboatão dos Guararapes", "Paulista", "Camaragibe", "Cabo de Santo Agostinho"]
+      }
+    ],
+    "excludeListingKeywords": [
+      "touring",
+      "1.5 turbo",
+      "si",
+      "coupe",
+      "blindado",
+      "blindagem",
+      "leilao",
+      "leilão",
+      "sinistro",
+      "recuperado",
+      "repasse",
+      "sucata"
+    ]
+  }
+}

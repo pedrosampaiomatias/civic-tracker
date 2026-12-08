@@ -1,0 +1,47 @@
+name: Atualizar Tabela FIPE (Honda Civic G10)
+
+on:
+  schedule:
+    # Executa nos dias 2, 5 e 10 de cada mês às 11:00 UTC (08:00 BRT).
+    # O script é idempotente: se o mês atual já tiver sido gravado no dia 2,
+    # as execuções dos dias 5 e 10 não geram commit vazio.
+    - cron: "0 11 2,5,10 * *"
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Quantidade de meses para verificar/preencher"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Consultar API da FIPE e atualizar base + painel
+        run: |
+          MONTHS="${{ github.event.inputs.months || '2' }}"
+          node scripts/fetch-fipe.mjs --months "$MONTHS"
+
+      - name: Salvar novos preços no repositório (se houver atualização)
+        run: |
+          if [[ -n "$(git status --porcelain data/ docs/)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ docs/
+            LATEST=$(node -e "const d=JSON.parse(require('fs').readFileSync('data/fipe_history.json','utf8')); console.log(d.latestYearMonth || 'atualizacao')")
+            git commit -m "chore(fipe): atualizar precos Civic G10 ($LATEST)"
+            git push
+          else
+            echo "Nenhuma alteração na Tabela FIPE desde a última coleta."
+          fi

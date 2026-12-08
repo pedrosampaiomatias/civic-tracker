@@ -1,0 +1,16 @@
+{
+  "name": "civic-g10-price-tracker",
+  "version": "1.0.0",
+  "description": "Monitoramento histórico e mensal de preços do Honda Civic G10 (Tabela FIPE + preparação regional PB/PE)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-fipe.mjs --months 1",
+    "backfill": "node scripts/fetch-fipe.mjs --months 24",
+    "backfill:36": "node scripts/fetch-fipe.mjs --months 36",
+    "rebuild": "node scripts/fetch-fipe.mjs --rebuild-only"
+  }
+}
