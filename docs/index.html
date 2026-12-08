@@ -10,9 +10,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261208b" />
+    <link rel="stylesheet" href="./styles.css?v=20261208c" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="./data.js?v=20261208b"></script>
+    <script src="./data.js?v=20261208c"></script>
   </head>
   <body>
     <div class="container">
@@ -61,6 +61,16 @@
               <button type="button" data-metric="brl" class="active">R$</button>
               <button type="button" data-metric="pct">Variação %</button>
             </div>
+
+            <button
+              class="chip active"
+              id="btn-toggle-projection"
+              type="button"
+              style="margin-left: 0.35rem"
+              title="Projeção estatística para os próximos 12 meses (tendência amortecida combinando variação anual 12M e momento recente EWMA, com faixa de volatilidade histórica ±1σ)"
+            >
+              Projeção +12M
+            </button>
           </div>
         </div>
       </section>
@@ -258,6 +268,8 @@
                 <th class="sortable num" data-sort="pct6m">Var. 6 Meses</th>
                 <th class="sortable num" data-sort="pct12m">Var. 12 Meses</th>
                 <th class="sortable num" data-sort="pct24m">Var. 24 Meses</th>
+                <th class="sortable num proj-col-head" data-sort="projPrice12m" id="th-proj-price">Proj. +12M</th>
+                <th class="sortable num proj-col-head" data-sort="projPct12m">Tendência +12M</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -277,6 +289,6 @@
       </section>
     </div>
 
-    <script src="./app.js?v=20261208b"></script>
+    <script src="./app.js?v=20261208c"></script>
   </body>
 </html>

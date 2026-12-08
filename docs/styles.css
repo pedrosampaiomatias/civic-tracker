@@ -1082,3 +1082,20 @@ tr:hover td {
   font-size: 0.78rem;
   color: #cbd5e1;
 }
+
+/* 12-Month Projection Columns */
+th.proj-col-head {
+  color: var(--accent);
+  border-left: 1px dashed rgba(56, 189, 248, 0.25);
+}
+
+td.proj-cell {
+  background: rgba(56, 189, 248, 0.035);
+  border-left: 1px dashed rgba(56, 189, 248, 0.16);
+}
+
+.proj-range-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}

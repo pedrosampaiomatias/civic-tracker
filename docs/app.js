@@ -2,6 +2,22 @@
   "use strict";
 
   const ALL_YEARS = [2017, 2018, 2019, 2020, 2021];
+  const SHORT_MONTHS_PT = [
+    "Jan",
+    "Fev",
+    "Mar",
+    "Abr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Set",
+    "Out",
+    "Nov",
+    "Dez"
+  ];
+  const FORECAST_HORIZON = 12;
+
   const YEAR_DASH_PATTERNS = {
     2021: [],
     2020: [6, 3],
@@ -28,6 +44,7 @@
     selectedYears: new Set(ALL_YEARS),
     windowMonths: 24,
     metric: "brl",
+    showProjection: true,
     sortKey: "currentPrice",
     sortDir: "asc",
     chart: null,
@@ -39,6 +56,102 @@
     compareB: "exl-cvt:2020",
     nextClickSlot: "A"
   };
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || "#38bdf8").replace("#", "");
+    const bigint = Number.parseInt(clean, 16);
+    const r = (bigint >> 16) & 255;
+    const g = (bigint >> 8) & 255;
+    const b = bigint & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function addMonths(yearMonth, plus) {
+    const [yStr, mStr] = yearMonth.split("-");
+    const totalMonths = Number(yStr) * 12 + (Number(mStr) - 1) + plus;
+    const yr = Math.floor(totalMonths / 12);
+    const moIdx = totalMonths % 12;
+    const moNum = String(moIdx + 1).padStart(2, "0");
+    return {
+      yearMonth: `${yr}-${moNum}`,
+      label: `${SHORT_MONTHS_PT[moIdx]}/${String(yr).slice(2)}`
+    };
+  }
+
+  /**
+   * Modelo de projeção 12 meses (Damped EWMA + Drift Sazonal 12M):
+   * - g12: taxa mensal logarítmica dos últimos 12 meses completos (neutra à sazonalidade de virada de ano/IPVA)
+   * - ewma: momento recente ponderado exponencialmente (meia-vida = 5 meses)
+   * - amortecimento phi = 0.82 ao longo do horizonte h = 1..12 convergindo para g12
+   * - banda de incerteza ±1σ baseada na volatilidade mensal histórica da própria série
+   */
+  function computeSeriesForecast(seriesMap, sortedMonths, horizon = FORECAST_HORIZON) {
+    const prices = [];
+    for (const m of sortedMonths) {
+      const rec = seriesMap.get(m);
+      if (rec && Number.isFinite(rec.price)) {
+        prices.push(rec.price);
+      }
+    }
+    const n = prices.length;
+    if (n < 4) return null;
+
+    const lastPrice = prices[n - 1];
+    const latestMonth = sortedMonths[sortedMonths.length - 1];
+
+    const rets = [];
+    for (let i = 1; i < n; i++) {
+      rets.push(Math.log(prices[i] / prices[i - 1]));
+    }
+
+    const lookback12 = Math.min(12, n - 1);
+    const g12 = Math.log(lastPrice / prices[n - 1 - lookback12]) / lookback12;
+
+    const alpha = 1 - Math.exp(-Math.LN2 / 5);
+    let ewma = rets[0];
+    for (let i = 1; i < rets.length; i++) {
+      ewma = alpha * rets[i] + (1 - alpha) * ewma;
+    }
+
+    const meanR = rets.reduce((acc, v) => acc + v, 0) / rets.length;
+    const variance =
+      rets.length > 1
+        ? rets.reduce((acc, v) => acc + Math.pow(v - meanR, 2), 0) / (rets.length - 1)
+        : 0;
+    const sd = Math.sqrt(variance);
+
+    const phi = 0.82;
+    let cumLog = 0;
+    const points = [];
+
+    for (let h = 1; h <= horizon; h++) {
+      cumLog += g12 + Math.pow(phi, h) * (ewma - g12);
+      const target = addMonths(latestMonth, h);
+      const projPrice = Math.round(lastPrice * Math.exp(cumLog));
+      const band = sd * Math.sqrt(h);
+      const low = Math.round(lastPrice * Math.exp(cumLog - band));
+      const high = Math.round(lastPrice * Math.exp(cumLog + band));
+      const diffFromCurrent = projPrice - lastPrice;
+      const pctFromCurrent = (diffFromCurrent / lastPrice) * 100;
+
+      points.push({
+        horizon: h,
+        yearMonth: target.yearMonth,
+        monthLabel: target.label,
+        price: projPrice,
+        low,
+        high,
+        diffFromCurrent,
+        pctFromCurrent
+      });
+    }
+
+    return {
+      basePrice: lastPrice,
+      points,
+      end: points[points.length - 1]
+    };
+  }
 
   async function loadData() {
     if (window.CIVIC_TRACKER_DATA) {
@@ -72,6 +185,7 @@
     const months = Array.from(new Set(data.records.map((r) => r.yearMonth))).sort();
     const monthLabels = new Map();
     const bySeries = new Map();
+    const forecasts = new Map();
     const versionMap = new Map(data.versions.map((v) => [v.id, v]));
 
     for (const r of data.records) {
@@ -81,7 +195,20 @@
       bySeries.get(sKey).set(r.yearMonth, r);
     }
 
-    return { months, monthLabels, bySeries, versionMap };
+    const latestMonth = months[months.length - 1];
+    const futureMonths = [];
+    if (latestMonth) {
+      for (let h = 1; h <= FORECAST_HORIZON; h++) {
+        futureMonths.push(addMonths(latestMonth, h));
+      }
+    }
+
+    for (const [sKey, sMap] of bySeries.entries()) {
+      const fc = computeSeriesForecast(sMap, months, FORECAST_HORIZON);
+      if (fc) forecasts.set(sKey, fc);
+    }
+
+    return { months, monthLabels, bySeries, forecasts, futureMonths, versionMap };
   }
 
   function getOffsetMonth(months, offsetFromEnd) {
@@ -130,6 +257,12 @@
       document.getElementById("pill-updated").textContent =
         "Atualizado em " +
         dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    if (index.futureMonths.length > 0) {
+      const endTarget = index.futureMonths[index.futureMonths.length - 1];
+      const thProj = document.getElementById("th-proj-price");
+      if (thProj) thProj.textContent = `Proj. ${endTarget.label}`;
     }
 
     const phaseB = data.regionalScopePhaseB;
@@ -213,6 +346,10 @@
     document.querySelectorAll("#metric-selector button").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.metric === state.metric);
     });
+    const projBtn = document.getElementById("btn-toggle-projection");
+    if (projBtn) {
+      projBtn.classList.toggle("active", state.showProjection);
+    }
   }
 
   function syncGuideUI() {
@@ -268,6 +405,7 @@
         const c12 = computeChange(sMap, latestMonth, m12);
         const c24 = computeChange(sMap, latestMonth, m24);
         const cWin = computeChange(sMap, latestMonth, mWin);
+        const fc = index.forecasts.get(sKey);
 
         rows.push({
           version: v,
@@ -285,7 +423,12 @@
           pct24m: c24.pct,
           diff24m: c24.diff,
           pctWin: cWin.pct,
-          diffWin: cWin.diff
+          diffWin: cWin.diff,
+          projPrice12m: fc?.end?.price ?? null,
+          projLow12m: fc?.end?.low ?? null,
+          projHigh12m: fc?.end?.high ?? null,
+          projPct12m: fc?.end?.pctFromCurrent ?? null,
+          projDiff12m: fc?.end?.diffFromCurrent ?? null
         });
       }
     }
@@ -336,41 +479,105 @@
 
   function renderChart(data, index) {
     const sliceMonths = index.months.slice(-state.windowMonths);
-    const labels = sliceMonths.map((m) => index.monthLabels.get(m) || m);
+    const histLen = sliceMonths.length;
+    const histLabels = sliceMonths.map((m) => index.monthLabels.get(m) || m);
+    const projLabels = state.showProjection
+      ? index.futureMonths.map((f) => f.label)
+      : [];
+    const labels = [...histLabels, ...projLabels];
 
     const datasets = [];
     for (const v of data.versions) {
       if (!state.selectedVersions.has(v.id)) continue;
       for (const yr of v.years) {
         if (!state.selectedYears.has(yr)) continue;
-        const sMap = index.bySeries.get(`${v.id}|${yr}`);
+        const sKey = `${v.id}|${yr}`;
+        const sMap = index.bySeries.get(sKey);
         if (!sMap) continue;
 
-        const rawPrices = sliceMonths.map((m) => sMap.get(m)?.price ?? null);
-        const firstValid = rawPrices.find((p) => p !== null);
+        const histPrices = sliceMonths.map((m) => sMap.get(m)?.price ?? null);
+        const firstValid = histPrices.find((p) => p !== null);
         if (!firstValid) continue;
+
+        const fc = state.showProjection ? index.forecasts.get(sKey) : null;
+        const projPoints = fc ? fc.points : [];
+        const allRawPrices = [...histPrices, ...projPoints.map((p) => p.price)];
 
         const seriesValues =
           state.metric === "brl"
-            ? rawPrices
-            : rawPrices.map((p) =>
+            ? allRawPrices
+            : allRawPrices.map((p) =>
                 p === null ? null : Number((((p - firstValid) / firstValid) * 100).toFixed(2))
               );
+
+        const baseDash = YEAR_DASH_PATTERNS[yr] || [];
+        const projColor = hexToRgba(v.color, 0.65);
+
+        const pointBgColors = seriesValues.map((_, idx) =>
+          idx >= histLen ? "#0b1120" : v.color
+        );
+        const pointRadii = seriesValues.map((_, idx) => {
+          if (idx === histLen - 1 && state.showProjection) return 3.5;
+          if (idx >= histLen) return idx === seriesValues.length - 1 ? 3.2 : 2;
+          return histLen <= 12 ? 3 : 2;
+        });
 
         datasets.push({
           label: `${v.shortName} (${yr})`,
           data: seriesValues,
           borderColor: v.color,
           backgroundColor: v.color,
-          borderWidth: yr === 2021 ? 2.6 : 1.9,
-          borderDash: YEAR_DASH_PATTERNS[yr] || [],
-          pointRadius: sliceMonths.length <= 12 ? 3 : 2,
+          pointBackgroundColor: pointBgColors,
+          pointBorderColor: v.color,
+          pointBorderWidth: 1.6,
+          borderWidth: yr === 2021 ? 2.5 : 1.9,
+          borderDash: baseDash,
+          pointRadius: pointRadii,
           pointHoverRadius: 5,
           tension: 0.25,
-          spanGaps: true
+          spanGaps: true,
+          forecastMeta: projPoints,
+          histLen,
+          segment: {
+            borderDash: (ctx) => (ctx.p1DataIndex >= histLen ? [3, 4] : baseDash),
+            borderColor: (ctx) => (ctx.p1DataIndex >= histLen ? projColor : v.color)
+          }
         });
       }
     }
+
+    const projectionZonePlugin = {
+      id: "projectionZone",
+      beforeDatasetsDraw(chart) {
+        if (!state.showProjection || histLen < 1) return;
+        const xScale = chart.scales.x;
+        const area = chart.chartArea;
+        if (!xScale || !area) return;
+
+        const xSplit = xScale.getPixelForValue(histLen - 1);
+        if (!Number.isFinite(xSplit) || xSplit >= area.right) return;
+
+        const { ctx } = chart;
+        ctx.save();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.045)";
+        ctx.fillRect(xSplit, area.top, area.right - xSplit, area.bottom - area.top);
+
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.42)";
+        ctx.lineWidth = 1;
+        ctx.moveTo(xSplit, area.top);
+        ctx.lineTo(xSplit, area.bottom);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.85)";
+        ctx.font = "700 10px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("PROJEÇÃO +12M", area.right - 8, area.top + 14);
+        ctx.restore();
+      }
+    };
 
     const ctx = document.getElementById("history-chart").getContext("2d");
     if (state.chart) {
@@ -380,6 +587,7 @@
     state.chart = new Chart(ctx, {
       type: "line",
       data: { labels, datasets },
+      plugins: [projectionZonePlugin],
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -402,9 +610,29 @@
             bodyColor: "#e2e8f0",
             padding: 10,
             callbacks: {
+              title(items) {
+                if (!items.length) return "";
+                const idx = items[0].dataIndex;
+                const rawLabel = items[0].label;
+                return idx >= histLen ? `${rawLabel} • Projeção Estatística` : rawLabel;
+              },
               label(context) {
                 const val = context.parsed.y;
                 if (val === null || val === undefined) return `${context.dataset.label}: —`;
+                const idx = context.dataIndex;
+                const dsHistLen = context.dataset.histLen ?? histLen;
+
+                if (idx >= dsHistLen) {
+                  const fcPoint = context.dataset.forecastMeta?.[idx - dsHistLen];
+                  if (fcPoint) {
+                    const mainTxt =
+                      state.metric === "brl"
+                        ? brlFmt.format(fcPoint.price)
+                        : `${pctFmt.format(val)}%`;
+                    return ` ${context.dataset.label}: ${mainTxt} (${pctFmt.format(fcPoint.pctFromCurrent)}% vs. atual | faixa ${brlFmt.format(fcPoint.low)}–${brlFmt.format(fcPoint.high)})`;
+                  }
+                }
+
                 if (state.metric === "brl") {
                   return ` ${context.dataset.label}: ${brlFmt.format(val)}`;
                 }
@@ -416,7 +644,10 @@
         scales: {
           x: {
             grid: { color: "rgba(51, 65, 85, 0.25)" },
-            ticks: { color: "#94a3b8", font: { size: 11 } }
+            ticks: {
+              color: (c) => (c.index >= histLen ? "#38bdf8" : "#94a3b8"),
+              font: { size: 11 }
+            }
           },
           y: {
             grid: { color: "rgba(51, 65, 85, 0.3)" },
@@ -786,8 +1017,16 @@
     });
 
     tbody.innerHTML = sorted
-      .map(
-        (r) => `
+      .map((r) => {
+        const projPriceHtml =
+          r.projPrice12m !== null
+            ? `<strong>${brlFmt.format(r.projPrice12m)}</strong>
+               <div class="proj-range-sub" title="Faixa estimada (±1σ): ${brlFmt.format(r.projLow12m)} a ${brlFmt.format(r.projHigh12m)}">
+                 ${Math.round(r.projLow12m / 1000)}k – ${Math.round(r.projHigh12m / 1000)}k
+               </div>`
+            : "—";
+
+        return `
         <tr>
           <td>
             <span class="version-tag">
@@ -803,9 +1042,11 @@
           <td class="num">${formatDeltaBadge(r.pct6m, r.diff6m)}</td>
           <td class="num">${formatDeltaBadge(r.pct12m, r.diff12m)}</td>
           <td class="num">${formatDeltaBadge(r.pct24m, r.diff24m)}</td>
+          <td class="num proj-cell">${projPriceHtml}</td>
+          <td class="num proj-cell">${formatDeltaBadge(r.projPct12m, r.projDiff12m)}</td>
         </tr>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
@@ -905,6 +1146,12 @@
       });
     });
 
+    document.getElementById("btn-toggle-projection").addEventListener("click", () => {
+      state.showProjection = !state.showProjection;
+      syncFilterUI();
+      renderChart(state.data, cachedIndex);
+    });
+
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const preset = btn.dataset.preset;
@@ -924,7 +1171,7 @@
       });
     });
 
-    // Guide Feature Toggle (Chevron title button + Switch control)
+    // Guide Feature Toggle
     document.getElementById("btn-guide-title-toggle").addEventListener("click", toggleGuideFeature);
     document.getElementById("btn-guide-switch").addEventListener("click", toggleGuideFeature);
 
