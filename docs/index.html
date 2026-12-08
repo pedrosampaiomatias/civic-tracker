@@ -97,7 +97,7 @@
       </section>
 
       <!-- Gráfico de Evolução -->
-      <section class="section-card">
+      <section class="section-card" id="chart-section">
         <div class="section-header">
           <div>
             <h2>Evolução Mensal de Preço por Versão e Ano</h2>
@@ -124,8 +124,13 @@
           <div>
             <h2>Matriz Degrau de Preço (Versão × Ano-Modelo)</h2>
             <p class="section-desc" id="matrix-subtitle">
-              Compare quanto custa subir de versão no mesmo ano ou avançar um ano na mesma versão, com a variação acumulada na janela selecionada.
+              Compare quanto custa subir de versão ou de ano. Dica: clique em duas células para comparar equipamentos lado a lado abaixo!
             </p>
+          </div>
+          <div class="meta-pills">
+            <span class="pill" style="font-size: 0.74rem">
+              Clique nas células para selecionar <strong style="color:#38bdf8;margin:0 3px">A</strong> e <strong style="color:#a78bfa;margin-left:3px">B</strong>
+            </span>
           </div>
         </div>
         <div class="table-scroll">
@@ -133,6 +138,114 @@
             <thead></thead>
             <tbody></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Guia de Evolução & Comparativo de Equipamentos G10 -->
+      <section class="section-card" id="guide-section">
+        <div class="section-header">
+          <div>
+            <h2>Guia de Evolução &amp; Comparativo de Equipamentos G10</h2>
+            <p class="section-desc">
+              Entenda o que mudou em cada ano-modelo (2017 a 2021) e descubra exatamente o que uma versão entrega a mais que outra pelo preço atual da FIPE.
+            </p>
+          </div>
+          <div class="guide-tabs" role="tablist">
+            <button class="guide-tab active" type="button" data-guide-tab="timeline">
+              Linha do Tempo (2017–2021)
+            </button>
+            <button class="guide-tab" type="button" data-guide-tab="comparator">
+              Vale o Degrau? (Carro A vs. B)
+            </button>
+          </div>
+        </div>
+
+        <!-- Aba 1: Timeline -->
+        <div class="guide-pane active" id="pane-timeline">
+          <div class="timeline-toolbar">
+            <div class="filter-group" id="timeline-scope-filters">
+              <span class="filter-label">Destacar na Timeline:</span>
+              <button class="chip chip-mini active" type="button" data-tl-scope="all">Todas as versões</button>
+              <button class="chip chip-mini" type="button" data-tl-scope="sport">Sport</button>
+              <button class="chip chip-mini" type="button" data-tl-scope="lx">LX</button>
+              <button class="chip chip-mini" type="button" data-tl-scope="ex">EX</button>
+              <button class="chip chip-mini" type="button" data-tl-scope="exl">EXL</button>
+            </div>
+            <span class="section-desc">Marcos oficiais da linha brasileira fabricada em Sumaré (SP)</span>
+          </div>
+          <div class="timeline-grid" id="timeline-grid"></div>
+        </div>
+
+        <!-- Aba 2: Comparador Vale o Degrau + Escada de Versões -->
+        <div class="guide-pane" id="pane-comparator">
+          <div class="cmp-presets">
+            <span class="filter-label">Duelos clássicos:</span>
+            <button class="chip chip-mini" type="button" data-cmp-preset="ex-cvt:2020|exl-cvt:2020">
+              EX 2020 vs. EXL 2020
+            </button>
+            <button class="chip chip-mini" type="button" data-cmp-preset="exl-cvt:2019|exl-cvt:2020">
+              EXL 2019 vs. EXL 2020 (Facelift)
+            </button>
+            <button class="chip chip-mini" type="button" data-cmp-preset="exl-cvt:2020|exl-cvt:2021">
+              EXL 2020 vs. EXL 2021 (Full-LED)
+            </button>
+            <button class="chip chip-mini" type="button" data-cmp-preset="exl-cvt:2020|ex-cvt:2021">
+              EXL 2020 vs. EX 2021
+            </button>
+            <button class="chip chip-mini" type="button" data-cmp-preset="lx-cvt:2020|sport-cvt:2020">
+              LX 2020 vs. Sport 2020
+            </button>
+          </div>
+
+          <div class="cmp-selector-bar">
+            <div class="cmp-car-picker picker-a">
+              <div class="cmp-picker-header">
+                <span><span class="cmp-slot-tag cmp-slot-a">CARRO A</span> <span class="section-desc">Base de comparação</span></span>
+                <span class="cmp-price-tag" id="cmp-price-a">—</span>
+              </div>
+              <select class="cmp-select" id="cmp-select-a" aria-label="Selecionar Carro A"></select>
+            </div>
+
+            <div class="cmp-swap-wrap">
+              <button class="btn" id="btn-cmp-swap" type="button" title="Inverter Carro A e Carro B">
+                ⇄ Inverter
+              </button>
+            </div>
+
+            <div class="cmp-car-picker picker-b">
+              <div class="cmp-picker-header">
+                <span><span class="cmp-slot-tag cmp-slot-b">CARRO B</span> <span class="section-desc">Opção alternativa</span></span>
+                <span class="cmp-price-tag" id="cmp-price-b">—</span>
+              </div>
+              <select class="cmp-select" id="cmp-select-b" aria-label="Selecionar Carro B"></select>
+            </div>
+          </div>
+
+          <div class="cmp-verdict-banner" id="cmp-verdict"></div>
+
+          <div class="cmp-diff-grid">
+            <div class="cmp-diff-box">
+              <h4 id="cmp-title-b-wins">O que o Carro B entrega a mais</h4>
+              <ul class="cmp-diff-list" id="cmp-list-b-wins"></ul>
+            </div>
+            <div class="cmp-diff-box">
+              <h4 id="cmp-title-a-wins">O que o Carro A entrega a mais</h4>
+              <ul class="cmp-diff-list" id="cmp-list-a-wins"></ul>
+            </div>
+          </div>
+
+          <details class="cmp-details">
+            <summary>Ver ficha comparativa completa (17 itens lado a lado)</summary>
+            <div class="table-scroll" style="margin-top: 0.75rem">
+              <table id="cmp-full-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="common-base-box" id="common-base-box"></div>
+          <div class="ladder-grid" id="ladder-grid"></div>
         </div>
       </section>
 

@@ -25,12 +25,18 @@
   const state = {
     data: null,
     selectedVersions: new Set(),
-    selectedYears: new Set([2020, 2021]), // Seleção inicial limpa no gráfico; usuário pode alternar 17-21 com 1 clique
+    selectedYears: new Set(ALL_YEARS),
     windowMonths: 24,
     metric: "brl",
     sortKey: "currentPrice",
     sortDir: "asc",
-    chart: null
+    chart: null,
+    // Guide & Comparator state
+    guideTab: "timeline",
+    timelineScope: "all",
+    compareA: "ex-cvt:2020",
+    compareB: "exl-cvt:2020",
+    nextClickSlot: "A"
   };
 
   async function loadData() {
@@ -65,6 +71,7 @@
     const months = Array.from(new Set(data.records.map((r) => r.yearMonth))).sort();
     const monthLabels = new Map();
     const bySeries = new Map(); // key: `${versionId}|${year}` -> Map(yearMonth -> record)
+    const versionMap = new Map(data.versions.map((v) => [v.id, v]));
 
     for (const r of data.records) {
       monthLabels.set(r.yearMonth, r.monthLabel);
@@ -73,7 +80,7 @@
       bySeries.get(sKey).set(r.yearMonth, r);
     }
 
-    return { months, monthLabels, bySeries };
+    return { months, monthLabels, bySeries, versionMap };
   }
 
   function getOffsetMonth(months, offsetFromEnd) {
@@ -89,6 +96,26 @@
     const diff = cur.price - prev.price;
     const pct = (diff / prev.price) * 100;
     return { pct, diff };
+  }
+
+  function matchesFeaturePattern(pattern, versionId, year) {
+    const [vPart, yPart] = pattern.split(":");
+    if (vPart !== "*" && vPart !== versionId) return false;
+    if (yPart === "*") return true;
+    if (yPart.includes("-")) {
+      const [start, end] = yPart.split("-").map(Number);
+      return year >= start && year <= end;
+    }
+    return Number(yPart) === year;
+  }
+
+  function resolveCarFeature(feature, versionId, year) {
+    for (const tier of feature.tiers) {
+      if (tier.match.some((pat) => matchesFeaturePattern(pat, versionId, year))) {
+        return tier;
+      }
+    }
+    return { rank: 0, label: "—" };
   }
 
   function renderHeader(data, index) {
@@ -184,6 +211,18 @@
     });
     document.querySelectorAll("#metric-selector button").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.metric === state.metric);
+    });
+  }
+
+  function syncGuideUI() {
+    document.querySelectorAll("[data-guide-tab]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.guideTab === state.guideTab);
+    });
+    document.getElementById("pane-timeline").classList.toggle("active", state.guideTab === "timeline");
+    document.getElementById("pane-comparator").classList.toggle("active", state.guideTab === "comparator");
+
+    document.querySelectorAll("[data-tl-scope]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tlScope === state.timelineScope);
     });
   }
 
@@ -295,7 +334,9 @@
         const seriesValues =
           state.metric === "brl"
             ? rawPrices
-            : rawPrices.map((p) => (p === null ? null : Number((((p - firstValid) / firstValid) * 100).toFixed(2))));
+            : rawPrices.map((p) =>
+                p === null ? null : Number((((p - firstValid) / firstValid) * 100).toFixed(2))
+              );
 
         datasets.push({
           label: `${v.shortName} (${yr})`,
@@ -382,7 +423,7 @@
     const mWin = getOffsetMonth(index.months, effectiveMonths - 1);
 
     document.getElementById("matrix-subtitle").textContent =
-      `Valores atuais na Tabela FIPE (${index.monthLabels.get(latestMonth) || latestMonth}) e variação acumulada em ${effectiveMonths} meses.`;
+      `Valores atuais na Tabela FIPE (${index.monthLabels.get(latestMonth) || latestMonth}) e variação em ${effectiveMonths}M. Clique em duas células para comparar equipamentos no painel abaixo.`;
 
     const thead = document.querySelector("#matrix-table thead");
     const tbody = document.querySelector("#matrix-table tbody");
@@ -403,6 +444,20 @@
         if (!cur) {
           return `<td class="matrix-empty">—</td>`;
         }
+        const carId = `${v.id}:${yr}`;
+        const isA = state.compareA === carId;
+        const isB = state.compareB === carId;
+        const extraCls = isA
+          ? " matrix-cell-selected-a"
+          : isB
+            ? " matrix-cell-selected-b"
+            : "";
+        const slotBadge = isA
+          ? '<span class="cmp-slot-tag cmp-slot-a">A</span>'
+          : isB
+            ? '<span class="cmp-slot-tag cmp-slot-b">B</span>'
+            : "";
+
         const chg = computeChange(sMap, latestMonth, mWin);
         const prevYearRec = index.bySeries.get(`${v.id}|${yr - 1}`)?.get(latestMonth);
         const stepHtml = prevYearRec
@@ -410,8 +465,8 @@
           : `<div class="matrix-step">&nbsp;</div>`;
 
         return `
-          <td class="matrix-cell">
-            <div class="matrix-price">${brlFmt.format(cur.price)}</div>
+          <td class="matrix-cell matrix-cell-clickable${extraCls}" data-car-id="${carId}" title="Clique para enviar ${v.shortName} ${yr} ao comparador de equipamentos">
+            <div class="matrix-price">${slotBadge}${brlFmt.format(cur.price)}</div>
             <div style="margin-top:3px">${formatDeltaBadge(chg.pct, chg.diff)}</div>
             ${stepHtml}
           </td>
@@ -433,6 +488,280 @@
     }
 
     tbody.innerHTML = htmlRows.join("");
+
+    tbody.querySelectorAll(".matrix-cell-clickable").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const carId = cell.dataset.carId;
+        if (state.nextClickSlot === "A") {
+          state.compareA = carId;
+          state.nextClickSlot = "B";
+        } else {
+          if (carId !== state.compareA) {
+            state.compareB = carId;
+          }
+          state.nextClickSlot = "A";
+          // Ao escolher o segundo carro B na matriz, já abre a aba do comparador para mostrar o resultado
+          state.guideTab = "comparator";
+          syncGuideUI();
+        }
+        renderMatrix(data, index);
+        renderComparator(data, index);
+      });
+    });
+  }
+
+  function renderTimeline(data) {
+    const specs = data.specs;
+    const grid = document.getElementById("timeline-grid");
+    if (!specs || !Array.isArray(specs.timeline)) {
+      grid.innerHTML = '<div class="empty-state">Dados da timeline não encontrados.</div>';
+      return;
+    }
+
+    const scopeFilter = state.timelineScope;
+    grid.innerHTML = specs.timeline
+      .map((item) => {
+        const filteredChanges = item.changes.filter((c) => {
+          if (scopeFilter === "all") return true;
+          return c.scope === scopeFilter || c.scope === "all";
+        });
+
+        // Verifica se a versão selecionada existia naquele ano (ex.: LX não existia entre 2017 e 2019)
+        const trimExisted =
+          scopeFilter === "all" ||
+          !(scopeFilter === "lx" && item.year < 2020);
+
+        const changesHtml =
+          !trimExisted
+            ? `<p class="timeline-empty-note">A versão LX ainda não era comercializada no ano-modelo ${item.year} (estreou apenas no facelift de 2020).</p>`
+            : filteredChanges.length
+              ? `<ul class="timeline-changes">
+                  ${filteredChanges
+                    .map(
+                      (c) => `
+                      <li>
+                        <span class="scope-tag scope-${c.scope}">${c.scopeLabel}</span>${c.text}
+                      </li>
+                    `
+                    )
+                    .join("")}
+                </ul>`
+              : `<p class="timeline-empty-note">Sem alterações específicas para esta versão em ${item.year}.</p>`;
+
+        return `
+          <article class="timeline-card${!trimExisted ? " dimmed" : ""}">
+            <div>
+              <div class="timeline-top">
+                <span class="timeline-year">${item.year}</span>
+                <span class="timeline-badge">${item.badge}</span>
+              </div>
+              <div class="timeline-title">${item.title}</div>
+              ${changesHtml}
+            </div>
+            <button class="chip chip-mini timeline-footer-btn" type="button" data-tl-jump-year="${item.year}">
+              Ver ${item.year} no gráfico ↑
+            </button>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-tl-jump-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const yr = Number(btn.dataset.tlJumpYear);
+        data.versions.forEach((v) => state.selectedVersions.add(v.id));
+        state.selectedYears = new Set([yr]);
+        syncFilterUI();
+        renderAll();
+        document.getElementById("chart-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function populateComparatorSelects(data, index) {
+    const latestMonth = index.months[index.months.length - 1];
+    const selA = document.getElementById("cmp-select-a");
+    const selB = document.getElementById("cmp-select-b");
+
+    const optionsHtml = [];
+    for (const v of data.versions) {
+      const groupOpts = v.years
+        .map((yr) => {
+          const rec = index.bySeries.get(`${v.id}|${yr}`)?.get(latestMonth);
+          const priceTxt = rec ? ` — ${brlFmt.format(rec.price)}` : "";
+          return `<option value="${v.id}:${yr}">${v.shortName} (${yr})${priceTxt}</option>`;
+        })
+        .join("");
+      optionsHtml.push(`<optgroup label="${v.shortName}">${groupOpts}</optgroup>`);
+    }
+
+    selA.innerHTML = optionsHtml.join("");
+    selB.innerHTML = optionsHtml.join("");
+    selA.value = state.compareA;
+    selB.value = state.compareB;
+  }
+
+  function renderCommonBaseAndLadder(data) {
+    const specs = data.specs;
+    if (!specs) return;
+
+    const baseBox = document.getElementById("common-base-box");
+    if (specs.commonBase) {
+      baseBox.innerHTML = `
+        <h3>${specs.commonBase.title}</h3>
+        <p class="section-desc">${specs.commonBase.subtitle}</p>
+        <div class="common-base-grid">
+          ${specs.commonBase.items.map((it) => `<span class="common-pill">✓ ${it}</span>`).join("")}
+        </div>
+      `;
+    }
+
+    const ladderGrid = document.getElementById("ladder-grid");
+    if (Array.isArray(specs.trimLadder)) {
+      ladderGrid.innerHTML = specs.trimLadder
+        .map(
+          (step) => `
+          <div class="ladder-card" style="border-top: 3px solid ${step.color}">
+            <h4>${step.name}</h4>
+            <p class="ladder-tagline">${step.tagline}</p>
+            <ul class="ladder-list">
+              ${step.highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function renderComparator(data, index) {
+    const specs = data.specs;
+    if (!specs || !Array.isArray(specs.features)) return;
+
+    const selA = document.getElementById("cmp-select-a");
+    const selB = document.getElementById("cmp-select-b");
+    if (selA.value !== state.compareA) selA.value = state.compareA;
+    if (selB.value !== state.compareB) selB.value = state.compareB;
+
+    const [vIdA, yrAStr] = state.compareA.split(":");
+    const [vIdB, yrBStr] = state.compareB.split(":");
+    const yrA = Number(yrAStr);
+    const yrB = Number(yrBStr);
+
+    const vA = index.versionMap.get(vIdA);
+    const vB = index.versionMap.get(vIdB);
+    const latestMonth = index.months[index.months.length - 1];
+    const m12 = getOffsetMonth(index.months, 12);
+
+    const sMapA = index.bySeries.get(`${vIdA}|${yrA}`);
+    const sMapB = index.bySeries.get(`${vIdB}|${yrB}`);
+    const recA = sMapA?.get(latestMonth);
+    const recB = sMapB?.get(latestMonth);
+
+    const labelA = `${vA?.shortName || vIdA} ${yrA}`;
+    const labelB = `${vB?.shortName || vIdB} ${yrB}`;
+
+    document.getElementById("cmp-price-a").textContent = recA ? brlFmt.format(recA.price) : "—";
+    document.getElementById("cmp-price-b").textContent = recB ? brlFmt.format(recB.price) : "—";
+
+    const verdictEl = document.getElementById("cmp-verdict");
+    if (recA && recB) {
+      const diff = recB.price - recA.price;
+      const diffPct = (diff / recA.price) * 100;
+      const c12A = computeChange(sMapA, latestMonth, m12);
+      const c12B = computeChange(sMapB, latestMonth, m12);
+
+      let diffSentence = "";
+      if (Math.abs(diff) < 1) {
+        diffSentence = `<strong>${labelA}</strong> e <strong>${labelB}</strong> têm exatamente o mesmo valor na FIPE hoje (<strong>${brlFmt.format(recA.price)}</strong>).`;
+      } else if (diff > 0) {
+        diffSentence = `Subir do <strong>${labelA}</strong> para o <strong>${labelB}</strong> custa <strong>+${brlFmt.format(diff)}</strong> na FIPE hoje (<strong>${pctFmt.format(diffPct)}%</strong>).`;
+      } else {
+        diffSentence = `O <strong>${labelB}</strong> custa <strong>${brlFmt.format(Math.abs(diff))} a menos</strong> na FIPE hoje que o <strong>${labelA}</strong> (<strong>${pctFmt.format(diffPct)}%</strong>).`;
+      }
+
+      verdictEl.innerHTML = `
+        <div class="cmp-verdict-main">${diffSentence}</div>
+        <div class="meta-pills">
+          <span class="pill">12M ${labelA}: ${formatDeltaBadge(c12A.pct, c12A.diff)}</span>
+          <span class="pill">12M ${labelB}: ${formatDeltaBadge(c12B.pct, c12B.diff)}</span>
+        </div>
+      `;
+    }
+
+    const bWins = [];
+    const aWins = [];
+    const fullRows = [];
+
+    for (const feat of specs.features) {
+      const tA = resolveCarFeature(feat, vIdA, yrA);
+      const tB = resolveCarFeature(feat, vIdB, yrB);
+
+      if (tB.rank > tA.rank) {
+        bWins.push({
+          styleOnly: false,
+          html: `<strong>${feat.name}:</strong> ${tB.label} <span class="cmp-vs-muted">(vs. ${tA.label})</span>`
+        });
+      } else if (tA.rank > tB.rank) {
+        aWins.push({
+          styleOnly: false,
+          html: `<strong>${feat.name}:</strong> ${tA.label} <span class="cmp-vs-muted">(vs. ${tB.label})</span>`
+        });
+      } else if (tA.label !== tB.label) {
+        bWins.push({
+          styleOnly: true,
+          html: `<strong>${feat.name}:</strong> ${tB.label}`
+        });
+        aWins.push({
+          styleOnly: true,
+          html: `<strong>${feat.name}:</strong> ${tA.label}`
+        });
+      }
+
+      fullRows.push({
+        name: feat.name,
+        labelA: tA.label,
+        labelB: tB.label,
+        winA: tA.rank > tB.rank,
+        winB: tB.rank > tA.rank
+      });
+    }
+
+    document.getElementById("cmp-title-b-wins").innerHTML =
+      `<span class="cmp-slot-tag cmp-slot-b">B</span> Diferenciais do ${labelB}`;
+    document.getElementById("cmp-title-a-wins").innerHTML =
+      `<span class="cmp-slot-tag cmp-slot-a">A</span> Diferenciais do ${labelA}`;
+
+    document.getElementById("cmp-list-b-wins").innerHTML = bWins.length
+      ? bWins.map((it) => `<li class="${it.styleOnly ? "style-diff" : ""}">${it.html}</li>`).join("")
+      : `<li class="style-diff">Nenhum equipamento adicional em relação ao ${labelA}.</li>`;
+
+    document.getElementById("cmp-list-a-wins").innerHTML = aWins.length
+      ? aWins.map((it) => `<li class="${it.styleOnly ? "style-diff" : ""}">${it.html}</li>`).join("")
+      : `<li class="style-diff">Nenhum equipamento adicional em relação ao ${labelB}.</li>`;
+
+    const fullThead = document.querySelector("#cmp-full-table thead");
+    const fullTbody = document.querySelector("#cmp-full-table tbody");
+
+    fullThead.innerHTML = `
+      <tr>
+        <th>Equipamento / Característica</th>
+        <th><span class="cmp-slot-tag cmp-slot-a">A</span> ${labelA}</th>
+        <th><span class="cmp-slot-tag cmp-slot-b">B</span> ${labelB}</th>
+      </tr>
+    `;
+
+    fullTbody.innerHTML = fullRows
+      .map(
+        (r) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td class="${r.winA ? "cmp-win-cell" : ""}">${r.winA ? "✓ " : ""}${r.labelA}</td>
+          <td class="${r.winB ? "cmp-win-cell" : ""}">${r.winB ? "✓ " : ""}${r.labelB}</td>
+        </tr>
+      `
+      )
+      .join("");
   }
 
   function renderDetailTable(rows) {
@@ -519,6 +848,8 @@
     renderKPIs(rows, cachedIndex);
     renderChart(state.data, cachedIndex);
     renderMatrix(state.data, cachedIndex);
+    renderTimeline(state.data);
+    renderComparator(state.data, cachedIndex);
     renderDetailTable(rows);
   }
 
@@ -573,6 +904,54 @@
       });
     });
 
+    // Guide Tabs
+    document.querySelectorAll("[data-guide-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.guideTab = btn.dataset.guideTab;
+        syncGuideUI();
+      });
+    });
+
+    // Timeline Scope Filter
+    document.querySelectorAll("[data-tl-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.timelineScope = btn.dataset.tlScope;
+        syncGuideUI();
+        renderTimeline(state.data);
+      });
+    });
+
+    // Comparator Presets & Selectors
+    document.querySelectorAll("[data-cmp-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [carA, carB] = btn.dataset.cmpPreset.split("|");
+        state.compareA = carA;
+        state.compareB = carB;
+        renderMatrix(state.data, cachedIndex);
+        renderComparator(state.data, cachedIndex);
+      });
+    });
+
+    document.getElementById("cmp-select-a").addEventListener("change", (e) => {
+      state.compareA = e.target.value;
+      renderMatrix(state.data, cachedIndex);
+      renderComparator(state.data, cachedIndex);
+    });
+
+    document.getElementById("cmp-select-b").addEventListener("change", (e) => {
+      state.compareB = e.target.value;
+      renderMatrix(state.data, cachedIndex);
+      renderComparator(state.data, cachedIndex);
+    });
+
+    document.getElementById("btn-cmp-swap").addEventListener("click", () => {
+      const tmp = state.compareA;
+      state.compareA = state.compareB;
+      state.compareB = tmp;
+      renderMatrix(state.data, cachedIndex);
+      renderComparator(state.data, cachedIndex);
+    });
+
     document.querySelectorAll("#detail-table th.sortable").forEach((th) => {
       th.addEventListener("click", () => {
         const key = th.dataset.sort;
@@ -601,7 +980,10 @@
       cachedIndex = buildIndex(data);
       renderHeader(data, cachedIndex);
       renderFilterControls(data);
+      populateComparatorSelects(data, cachedIndex);
+      renderCommonBaseAndLadder(data);
       bindEvents();
+      syncGuideUI();
       renderAll();
     } catch (err) {
       console.error(err);

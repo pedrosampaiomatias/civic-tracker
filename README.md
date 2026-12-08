@@ -19,9 +19,10 @@ Painel web e coletor automatizado para registrar e comparar a evolução de pre�
 ## Estrutura do Repositório
 
 * `config/catalog.json` — Catálogo padronizado de códigos FIPE, anos-modelo e configuração regional da Fase B (`João Pessoa - PB`, `Campina Grande - PB` e `Recife / RMR - PE`).
+* `config/specs_g10.json` — Base estática com a **Linha do Tempo (2017–2021)**, escada de equipamentos entre versões e matriz comparativa de 17 itens técnicos.
 * `scripts/fetch-fipe.mjs` — Coletor Node.js (zero dependências externas) com controle de taxa, retry automático e checkpoint mensal.
 * `data/fipe_history.json` e `data/fipe_history.csv` — Série histórica consolidada (pronta para Excel / Google Sheets / análises).
-* `docs/` — Painel interativo estático pronto para **GitHub Pages** (também abre localmente dando duplo-clique em `docs/index.html`).
+* `docs/` — Painel interativo estático pronto para **GitHub Pages** (também abre localmente dando duplo-clique em `docs/index.html`), incluindo gráficos, matriz degrau de preço, timeline 2017–2021 e comparador *"Vale o Degrau?"* (`Carro A vs. Carro B`).
 * `.github/workflows/update-fipe.yml` — Automação mensal no **GitHub Actions** (executa nos dias 2, 5 e 10 de cada mês às 08h BRT sem precisar do PC ligado).
 
 ---

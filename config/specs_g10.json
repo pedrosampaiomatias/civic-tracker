@@ -1,0 +1,364 @@
+{
+  "commonBase": {
+    "title": "Base Comum a TODO Honda Civic G10 (2017–2021)",
+    "subtitle": "Itens presentes desde a versão mais básica em qualquer ano da 10ª geração:",
+    "items": [
+      "Motor 2.0 i-VTEC FlexOne (155 cv etanol / 150 cv gasolina)",
+      "6 Airbags (frontais, laterais e de cortina)",
+      "Controle de estabilidade e tração (VSA) + Assistente de rampa (HSA)",
+      "Freio de estacionamento eletrônico com função Brake-Hold",
+      "Ar-condicionado digital automático",
+      "Suspensão traseira independente Multi-link + Rodas de liga leve 17\"",
+      "Direção elétrica progressiva + Vetorização de torque (AHA)",
+      "Piloto automático (Cruise Control), Câmera de ré multivisão e DRL em LED"
+    ]
+  },
+  "timeline": [
+    {
+      "year": 2017,
+      "badge": "Estreia G10",
+      "title": "Lançamento da 10ª Geração no Brasil",
+      "summary": "Salto estrutural completo em plataforma, segurança e dirigibilidade.",
+      "changes": [
+        {
+          "scope": "all",
+          "scopeLabel": "Toda a linha",
+          "type": "added",
+          "text": "Estreia carroceria fastback, freio eletrônico com Brake-Hold, 6 airbags, VSA, DRL em LED e rodas 17\" de série."
+        },
+        {
+          "scope": "sport",
+          "scopeLabel": "Sport",
+          "type": "added",
+          "text": "Opções Manual (6 marchas) ou CVT (com paddle-shifts), grade frontal Black Piano, rodas escurecidas, bancos em tecido e tela LCD de 5\"."
+        },
+        {
+          "scope": "ex",
+          "scopeLabel": "EX",
+          "type": "added",
+          "text": "Adiciona bancos em couro, grade cromada, sensor crepuscular, retrovisores com rebatimento elétrico e piscas em LED (ainda com tela de 5\")."
+        },
+        {
+          "scope": "exl",
+          "scopeLabel": "EXL",
+          "type": "added",
+          "text": "Adiciona central multimídia 7\" Touch (CarPlay/Android Auto + GPS), Ar Dual-Zone, painel digital TFT, som de 180W (8 falantes) e sensores dianteiros/traseiros."
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "badge": "Conectividade",
+      "title": "Multimídia 7\" chega às versões Sport e EX",
+      "summary": "Corrige a ausência de espelhamento de celular nas versões intermediárias.",
+      "changes": [
+        {
+          "scope": "sport",
+          "scopeLabel": "Sport",
+          "type": "added",
+          "text": "Substitui o som de 5\" pela central multimídia 7\" touchscreen com Apple CarPlay e Android Auto + acabamento interno com costuras contrastantes."
+        },
+        {
+          "scope": "ex",
+          "scopeLabel": "EX",
+          "type": "added",
+          "text": "Passa a vir com central multimídia 7\" touchscreen compatível com Apple CarPlay e Android Auto."
+        },
+        {
+          "scope": "exl",
+          "scopeLabel": "EXL",
+          "type": "changed",
+          "text": "Mantém pacote topo dos 2.0 aspirados com multimídia 7\" com GPS nativo, Ar Dual-Zone e painel TFT."
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "badge": "Último Manual",
+      "title": "Consolidação pré-facelift e despedida do câmbio manual",
+      "summary": "Ano de estabilidade técnica; último ano do Sport Manual 6M.",
+      "changes": [
+        {
+          "scope": "sport",
+          "scopeLabel": "Sport Manual",
+          "type": "changed",
+          "text": "Último ano-modelo com opção de câmbio manual de 6 marchas (tornando o 2019 manual raro no mercado)."
+        },
+        {
+          "scope": "all",
+          "scopeLabel": "Toda a linha",
+          "type": "changed",
+          "text": "Mantém visual original da G10 e lista principal de equipamentos consolidada em 2018."
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "badge": "Facelift + Conforto",
+      "title": "Reestilização, estreia da LX e salto de conforto na EXL",
+      "summary": "Retoque visual externo, TPMS de série e chegada de itens muito pedidos.",
+      "changes": [
+        {
+          "scope": "all",
+          "scopeLabel": "Toda a linha",
+          "type": "added",
+          "text": "Novos para-choques, novas rodas 17\", monitoramento de pressão dos pneus (TPMS) e fim definitivo do câmbio manual."
+        },
+        {
+          "scope": "lx",
+          "scopeLabel": "LX (Nova)",
+          "type": "added",
+          "text": "Nova versão de entrada CVT: bancos em tecido, tela LCD 5\" (sem CarPlay), sem faróis de neblina e sem paddle-shifts."
+        },
+        {
+          "scope": "sport",
+          "scopeLabel": "Sport",
+          "type": "added",
+          "text": "Ganha aerofólio traseiro na tampa do porta-malas, sensor crepuscular (farol automático) e central multimídia 7\" global."
+        },
+        {
+          "scope": "ex",
+          "scopeLabel": "EX",
+          "type": "added",
+          "text": "Ganha retrovisor interno fotocrômico (antiofuscante) e sistema de áudio atualizado para 8 alto-falantes (180W)."
+        },
+        {
+          "scope": "exl",
+          "scopeLabel": "EXL",
+          "type": "added",
+          "text": "Grande upgrade: ganha chave presencial (Smart Key + botão Push Start), saída de ar-condicionado traseira e sensor de chuva."
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "badge": "Pacote Final",
+      "title": "Safra mais equipada da G10 nacional (Full-LED e Smart Key)",
+      "summary": "Último ano de produção nacional com reforço importante em todas as versões.",
+      "changes": [
+        {
+          "scope": "all",
+          "scopeLabel": "Toda a linha",
+          "type": "added",
+          "text": "Regulagem elétrica de altura dos faróis e sensor crepuscular passam a ser de série desde a versão de entrada."
+        },
+        {
+          "scope": "lx",
+          "scopeLabel": "LX",
+          "type": "added",
+          "text": "Finalmente recebe central multimídia 7\" com Apple CarPlay e Android Auto + iluminação no porta-luvas e para-sóis."
+        },
+        {
+          "scope": "sport",
+          "scopeLabel": "Sport",
+          "type": "added",
+          "text": "Ganha chave presencial (Smart Key) com partida do motor por botão (Push Start)."
+        },
+        {
+          "scope": "ex",
+          "scopeLabel": "EX",
+          "type": "added",
+          "text": "Grande upgrade: ganha chave presencial (Smart Key), saída de ar-condicionado traseira, painel digital TFT e sensor de ré."
+        },
+        {
+          "scope": "exl",
+          "scopeLabel": "EXL",
+          "type": "added",
+          "text": "Ganha faróis principais e de neblina Full-LED (antes exclusivos da Touring) e multimídia 7\" com botão físico giratório de volume."
+        }
+      ]
+    }
+  ],
+  "trimLadder": [
+    {
+      "trimId": "lx",
+      "name": "1. LX 2.0 CVT (2020–2021)",
+      "tagline": "Porta de entrada pós-facelift com toda a segurança e mecânica do G10",
+      "color": "#10b981",
+      "highlights": [
+        "Toda a Base Comum G10 (6 airbags, VSA, freio eletrônico + Brake-Hold, ar digital, aro 17\")",
+        "Bancos em tecido; câmbio CVT sem borboletas (paddle-shifts) e sem faróis de neblina",
+        "Atenção ao ano: em 2020 usa tela simples de 5\"; em 2021 ganha Multimídia 7\" (CarPlay/Android Auto) e farol automático"
+      ]
+    },
+    {
+      "trimId": "sport",
+      "name": "2. Sport 2.0 Manual / CVT (2017–2021)",
+      "tagline": "Visual escurecido exclusivo e condução mais interativa",
+      "color": "#38bdf8",
+      "highlights": [
+        "+ Kit estético Dark (grade e retrovisores Black Piano, rodas escurecidas e aerofólio a partir de 2020)",
+        "+ Faróis de neblina e Paddle-Shifts no volante (nas versões CVT) ou Câmbio Manual 6M (2017–2019)",
+        "+ Multimídia 7\" com CarPlay/Android Auto (a partir de 2018), farol automático (2020+) e Chave Presencial Smart Key (em 2021)"
+      ]
+    },
+    {
+      "trimId": "ex",
+      "name": "3. EX 2.0 CVT (2017–2021)",
+      "tagline": "Equilíbrio entre acabamento em couro e conforto familiar",
+      "color": "#f59e0b",
+      "highlights": [
+        "+ Bancos revestidos em couro, grade cromada e retrovisores com rebatimento elétrico + piscas em LED",
+        "+ Sensor crepuscular (desde 2017), Multimídia 7\" (2018+), Retrovisor fotocrômico e Som de 8 alto-falantes (2020+)",
+        "+ Na safra 2021 aproxima-se do EXL: ganha Chave Presencial, Saída de ar traseira, Painel Digital TFT e Sensor de ré"
+      ]
+    },
+    {
+      "trimId": "exl",
+      "name": "4. EXL 2.0 CVT (2017–2021)",
+      "tagline": "Topo absoluto entre os motores 2.0 aspirados",
+      "color": "#a78bfa",
+      "highlights": [
+        "+ Ar-condicionado Dual-Zone, Painel Digital TFT colorido, GPS nativo, Som 180W (8 falantes) e Sensores dianteiros + traseiros (desde 2017)",
+        "+ A partir de 2020: Chave Presencial (Smart Key), Saída de ar-condicionado traseira e Sensor de chuva",
+        "+ Em 2021: Faróis principais e de neblina Full-LED (visual idêntico ao Touring) + Multimídia com botão físico de volume"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "cambio",
+      "name": "Transmissão",
+      "tiers": [
+        { "rank": 1, "label": "Manual de 6 marchas", "match": ["sport-mt:*"] },
+        { "rank": 2, "label": "Automático CVT (sem paddle-shifts)", "match": ["lx-cvt:*"] },
+        { "rank": 3, "label": "Automático CVT com Paddle-Shifts (7 marchas)", "match": ["sport-cvt:*", "ex-cvt:*", "exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "safra_visual",
+      "name": "Design / Safra Externa",
+      "tiers": [
+        { "rank": 1, "label": "Visual original G10 (pré-facelift)", "match": ["*:2017-2019"] },
+        { "rank": 2, "label": "Facelift 2020 (novos para-choques e rodas 17\")", "match": ["*:2020-2021"] }
+      ]
+    },
+    {
+      "id": "estilo_externo",
+      "name": "Acabamento Externo",
+      "tiers": [
+        { "rank": 1, "label": "Grade cromada (sem neblina)", "match": ["lx-cvt:*"] },
+        { "rank": 2, "label": "Pacote Sport Dark (grade preta e rodas escurecidas)", "match": ["sport-mt:*", "sport-cvt:2017-2019"] },
+        { "rank": 3, "label": "Pacote Sport Dark + Aerofólio traseiro de fábrica", "match": ["sport-cvt:2020-2021"] },
+        { "rank": 3, "label": "Grade cromada + piscas em LED nos retrovisores", "match": ["ex-cvt:*"] },
+        { "rank": 4, "label": "Grade cromada + piscas LED + colunas Black Piano", "match": ["exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "bancos",
+      "name": "Revestimento dos Bancos",
+      "tiers": [
+        { "rank": 1, "label": "Bancos em tecido premium", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*"] },
+        { "rank": 2, "label": "Bancos revestidos em couro", "match": ["ex-cvt:*", "exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "multimidia",
+      "name": "Central Multimídia",
+      "tiers": [
+        { "rank": 1, "label": "Tela LCD 5\" (Bluetooth/USB, sem CarPlay)", "match": ["sport-mt:2017", "sport-cvt:2017", "ex-cvt:2017", "lx-cvt:2020"] },
+        { "rank": 2, "label": "Multimídia 7\" Touch com Apple CarPlay e Android Auto", "match": ["sport-mt:2018-2019", "sport-cvt:2018-2021", "ex-cvt:2018-2021", "lx-cvt:2021"] },
+        { "rank": 3, "label": "Multimídia 7\" Touch com CarPlay, Android Auto e GPS nativo", "match": ["exl-cvt:2017-2020"] },
+        { "rank": 4, "label": "Multimídia 7\" com botão físico de volume + CarPlay/Android Auto/GPS", "match": ["exl-cvt:2021"] }
+      ]
+    },
+    {
+      "id": "painel",
+      "name": "Painel de Instrumentos",
+      "tiers": [
+        { "rank": 1, "label": "Velocímetro digital central + conta-giros analógico", "match": ["sport-mt:*", "sport-cvt:*", "lx-cvt:*", "ex-cvt:2017-2020"] },
+        { "rank": 2, "label": "Painel digital em tela TFT colorida de alta definição", "match": ["ex-cvt:2021", "exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "chave",
+      "name": "Chave e Partida",
+      "tiers": [
+        { "rank": 1, "label": "Chave canivete com telecomando", "match": ["sport-mt:*", "lx-cvt:*", "sport-cvt:2017-2020", "ex-cvt:2017-2020", "exl-cvt:2017-2019"] },
+        { "rank": 2, "label": "Chave presencial (Smart Key) + partida por botão", "match": ["exl-cvt:2020-2021", "ex-cvt:2021", "sport-cvt:2021"] }
+      ]
+    },
+    {
+      "id": "ar_zonas",
+      "name": "Ar-Condicionado",
+      "tiers": [
+        { "rank": 1, "label": "Ar-condicionado digital automático (1 zona)", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:*"] },
+        { "rank": 2, "label": "Ar-condicionado digital automático Dual-Zone (2 zonas)", "match": ["exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "saida_ar_traseira",
+      "name": "Saída de Ar Traseira",
+      "tiers": [
+        { "rank": 0, "label": "Não possui", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:2017-2020", "exl-cvt:2017-2019"] },
+        { "rank": 2, "label": "Difusor de ar dedicado para o banco traseiro", "match": ["exl-cvt:2020-2021", "ex-cvt:2021"] }
+      ]
+    },
+    {
+      "id": "farois",
+      "name": "Faróis e Neblina",
+      "tiers": [
+        { "rank": 1, "label": "Faróis halógenos c/ projetor + DRL LED (sem neblina)", "match": ["lx-cvt:*"] },
+        { "rank": 2, "label": "Faróis halógenos c/ projetor + DRL LED + neblina", "match": ["sport-mt:*", "sport-cvt:*", "ex-cvt:*", "exl-cvt:2017-2020"] },
+        { "rank": 4, "label": "Faróis principais e de neblina Full-LED + DRL LED", "match": ["exl-cvt:2021"] }
+      ]
+    },
+    {
+      "id": "sensor_crepuscular",
+      "name": "Farol Automático",
+      "tiers": [
+        { "rank": 0, "label": "Acionamento manual", "match": ["sport-mt:*", "sport-cvt:2017-2019", "lx-cvt:2020"] },
+        { "rank": 2, "label": "Sensor crepuscular (acendimento automático)", "match": ["ex-cvt:*", "exl-cvt:*", "sport-cvt:2020-2021", "lx-cvt:2021"] }
+      ]
+    },
+    {
+      "id": "sensor_chuva",
+      "name": "Sensor de Chuva",
+      "tiers": [
+        { "rank": 0, "label": "Não possui", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:*", "exl-cvt:2017-2019"] },
+        { "rank": 2, "label": "Limpador automático com sensor de chuva", "match": ["exl-cvt:2020-2021"] }
+      ]
+    },
+    {
+      "id": "retrovisor_interno",
+      "name": "Retrovisor Interno",
+      "tiers": [
+        { "rank": 1, "label": "Antiofuscante manual (dia/noite)", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:2017-2019", "exl-cvt:2017-2019"] },
+        { "rank": 2, "label": "Fotocrômico automático (antiofuscante)", "match": ["ex-cvt:2020-2021", "exl-cvt:2020-2021"] }
+      ]
+    },
+    {
+      "id": "retrovisor_externo",
+      "name": "Retrovisores Externos",
+      "tiers": [
+        { "rank": 1, "label": "Ajuste elétrico (rebatimento manual)", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*"] },
+        { "rank": 2, "label": "Rebatimento elétrico + piscas integrados", "match": ["ex-cvt:*", "exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "som",
+      "name": "Sistema de Som",
+      "tiers": [
+        { "rank": 1, "label": "4 alto-falantes (160W)", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:2017-2019"] },
+        { "rank": 2, "label": "8 alto-falantes com tweeters (180W)", "match": ["ex-cvt:2020-2021", "exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "sensores_estacionamento",
+      "name": "Sensores de Estacionamento",
+      "tiers": [
+        { "rank": 1, "label": "Apenas câmera de ré multivisão", "match": ["lx-cvt:*", "sport-mt:*", "sport-cvt:*", "ex-cvt:2017-2020"] },
+        { "rank": 2, "label": "Sensor traseiro de fábrica + câmera de ré", "match": ["ex-cvt:2021"] },
+        { "rank": 3, "label": "Sensores dianteiros e traseiros + câmera de ré", "match": ["exl-cvt:*"] }
+      ]
+    },
+    {
+      "id": "tpms",
+      "name": "Alerta Pressão dos Pneus (TPMS)",
+      "tiers": [
+        { "rank": 0, "label": "Não possui", "match": ["*:2017-2019"] },
+        { "rank": 2, "label": "Monitoramento TPMS no computador de bordo", "match": ["*:2020-2021"] }
+      ]
+    }
+  ]
+}
