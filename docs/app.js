@@ -31,7 +31,8 @@
     sortKey: "currentPrice",
     sortDir: "asc",
     chart: null,
-    // Guide & Comparator state
+    // Guide & Comparator state (inicia desabilitado/recolhido por padrão)
+    guideEnabled: false,
     guideTab: "timeline",
     timelineScope: "all",
     compareA: "ex-cvt:2020",
@@ -70,7 +71,7 @@
   function buildIndex(data) {
     const months = Array.from(new Set(data.records.map((r) => r.yearMonth))).sort();
     const monthLabels = new Map();
-    const bySeries = new Map(); // key: `${versionId}|${year}` -> Map(yearMonth -> record)
+    const bySeries = new Map();
     const versionMap = new Map(data.versions.map((v) => [v.id, v]));
 
     for (const r of data.records) {
@@ -215,6 +216,24 @@
   }
 
   function syncGuideUI() {
+    const enabled = state.guideEnabled;
+    const guideSection = document.getElementById("guide-section");
+    const guideBody = document.getElementById("guide-body");
+    const tabsBar = document.getElementById("guide-tabs-bar");
+    const titleToggle = document.getElementById("btn-guide-title-toggle");
+    const switchBtn = document.getElementById("btn-guide-switch");
+    const switchLabel = document.getElementById("guide-switch-label");
+    const matrixHint = document.getElementById("matrix-cmp-hint");
+
+    guideSection.classList.toggle("guide-card-collapsed", !enabled);
+    guideBody.hidden = !enabled;
+    tabsBar.classList.toggle("is-hidden", !enabled);
+    matrixHint.classList.toggle("is-hidden", !enabled);
+
+    titleToggle.setAttribute("aria-expanded", String(enabled));
+    switchBtn.setAttribute("aria-checked", String(enabled));
+    switchLabel.textContent = enabled ? "Guia ativo" : "Exibir guia";
+
     document.querySelectorAll("[data-guide-tab]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.guideTab === state.guideTab);
     });
@@ -422,9 +441,6 @@
     const effectiveMonths = Math.min(state.windowMonths, index.months.length);
     const mWin = getOffsetMonth(index.months, effectiveMonths - 1);
 
-    document.getElementById("matrix-subtitle").textContent =
-      `Valores atuais na Tabela FIPE (${index.monthLabels.get(latestMonth) || latestMonth}) e variação em ${effectiveMonths}M. Clique em duas células para comparar equipamentos no painel abaixo.`;
-
     const thead = document.querySelector("#matrix-table thead");
     const tbody = document.querySelector("#matrix-table tbody");
 
@@ -444,10 +460,14 @@
         if (!cur) {
           return `<td class="matrix-empty">—</td>`;
         }
+
         const carId = `${v.id}:${yr}`;
-        const isA = state.compareA === carId;
-        const isB = state.compareB === carId;
-        const extraCls = isA
+        const showCmpState = state.guideEnabled;
+        const isA = showCmpState && state.compareA === carId;
+        const isB = showCmpState && state.compareB === carId;
+
+        const interactiveCls = showCmpState ? " matrix-cell-clickable" : "";
+        const selectedCls = isA
           ? " matrix-cell-selected-a"
           : isB
             ? " matrix-cell-selected-b"
@@ -457,6 +477,9 @@
           : isB
             ? '<span class="cmp-slot-tag cmp-slot-b">B</span>'
             : "";
+        const titleAttr = showCmpState
+          ? ` title="Clique para enviar ${v.shortName} ${yr} ao comparador de equipamentos"`
+          : "";
 
         const chg = computeChange(sMap, latestMonth, mWin);
         const prevYearRec = index.bySeries.get(`${v.id}|${yr - 1}`)?.get(latestMonth);
@@ -465,7 +488,7 @@
           : `<div class="matrix-step">&nbsp;</div>`;
 
         return `
-          <td class="matrix-cell matrix-cell-clickable${extraCls}" data-car-id="${carId}" title="Clique para enviar ${v.shortName} ${yr} ao comparador de equipamentos">
+          <td class="matrix-cell${interactiveCls}${selectedCls}" data-car-id="${carId}"${titleAttr}>
             <div class="matrix-price">${slotBadge}${brlFmt.format(cur.price)}</div>
             <div style="margin-top:3px">${formatDeltaBadge(chg.pct, chg.diff)}</div>
             ${stepHtml}
@@ -489,25 +512,26 @@
 
     tbody.innerHTML = htmlRows.join("");
 
-    tbody.querySelectorAll(".matrix-cell-clickable").forEach((cell) => {
-      cell.addEventListener("click", () => {
-        const carId = cell.dataset.carId;
-        if (state.nextClickSlot === "A") {
-          state.compareA = carId;
-          state.nextClickSlot = "B";
-        } else {
-          if (carId !== state.compareA) {
-            state.compareB = carId;
+    if (state.guideEnabled) {
+      tbody.querySelectorAll(".matrix-cell-clickable").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const carId = cell.dataset.carId;
+          if (state.nextClickSlot === "A") {
+            state.compareA = carId;
+            state.nextClickSlot = "B";
+          } else {
+            if (carId !== state.compareA) {
+              state.compareB = carId;
+            }
+            state.nextClickSlot = "A";
+            state.guideTab = "comparator";
+            syncGuideUI();
           }
-          state.nextClickSlot = "A";
-          // Ao escolher o segundo carro B na matriz, já abre a aba do comparador para mostrar o resultado
-          state.guideTab = "comparator";
-          syncGuideUI();
-        }
-        renderMatrix(data, index);
-        renderComparator(data, index);
+          renderMatrix(data, index);
+          renderComparator(data, index);
+        });
       });
-    });
+    }
   }
 
   function renderTimeline(data) {
@@ -526,27 +550,24 @@
           return c.scope === scopeFilter || c.scope === "all";
         });
 
-        // Verifica se a versão selecionada existia naquele ano (ex.: LX não existia entre 2017 e 2019)
         const trimExisted =
-          scopeFilter === "all" ||
-          !(scopeFilter === "lx" && item.year < 2020);
+          scopeFilter === "all" || !(scopeFilter === "lx" && item.year < 2020);
 
-        const changesHtml =
-          !trimExisted
-            ? `<p class="timeline-empty-note">A versão LX ainda não era comercializada no ano-modelo ${item.year} (estreou apenas no facelift de 2020).</p>`
-            : filteredChanges.length
-              ? `<ul class="timeline-changes">
-                  ${filteredChanges
-                    .map(
-                      (c) => `
-                      <li>
-                        <span class="scope-tag scope-${c.scope}">${c.scopeLabel}</span>${c.text}
-                      </li>
-                    `
-                    )
-                    .join("")}
-                </ul>`
-              : `<p class="timeline-empty-note">Sem alterações específicas para esta versão em ${item.year}.</p>`;
+        const changesHtml = !trimExisted
+          ? `<p class="timeline-empty-note">A versão LX ainda não era comercializada no ano-modelo ${item.year} (estreou apenas no facelift de 2020).</p>`
+          : filteredChanges.length
+            ? `<ul class="timeline-changes">
+                ${filteredChanges
+                  .map(
+                    (c) => `
+                    <li>
+                      <span class="scope-tag scope-${c.scope}">${c.scopeLabel}</span>${c.text}
+                    </li>
+                  `
+                  )
+                  .join("")}
+              </ul>`
+            : `<p class="timeline-empty-note">Sem alterações específicas para esta versão em ${item.year}.</p>`;
 
         return `
           <article class="timeline-card${!trimExisted ? " dimmed" : ""}">
@@ -601,37 +622,24 @@
     selB.value = state.compareB;
   }
 
-  function renderCommonBaseAndLadder(data) {
+  function renderTrimLadder(data) {
     const specs = data.specs;
-    if (!specs) return;
-
-    const baseBox = document.getElementById("common-base-box");
-    if (specs.commonBase) {
-      baseBox.innerHTML = `
-        <h3>${specs.commonBase.title}</h3>
-        <p class="section-desc">${specs.commonBase.subtitle}</p>
-        <div class="common-base-grid">
-          ${specs.commonBase.items.map((it) => `<span class="common-pill">✓ ${it}</span>`).join("")}
-        </div>
-      `;
-    }
+    if (!specs || !Array.isArray(specs.trimLadder)) return;
 
     const ladderGrid = document.getElementById("ladder-grid");
-    if (Array.isArray(specs.trimLadder)) {
-      ladderGrid.innerHTML = specs.trimLadder
-        .map(
-          (step) => `
-          <div class="ladder-card" style="border-top: 3px solid ${step.color}">
-            <h4>${step.name}</h4>
-            <p class="ladder-tagline">${step.tagline}</p>
-            <ul class="ladder-list">
-              ${step.highlights.map((h) => `<li>${h}</li>`).join("")}
-            </ul>
-          </div>
-        `
-        )
-        .join("");
-    }
+    ladderGrid.innerHTML = specs.trimLadder
+      .map(
+        (step) => `
+        <div class="ladder-card" style="border-top: 3px solid ${step.color}">
+          <h4>${step.name}</h4>
+          <p class="ladder-tagline">${step.tagline}</p>
+          <ul class="ladder-list">
+            ${step.highlights.map((h) => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+      `
+      )
+      .join("");
   }
 
   function renderComparator(data, index) {
@@ -843,13 +851,25 @@
 
   let cachedIndex = null;
 
+  function toggleGuideFeature() {
+    state.guideEnabled = !state.guideEnabled;
+    syncGuideUI();
+    renderMatrix(state.data, cachedIndex);
+    if (state.guideEnabled) {
+      renderTimeline(state.data);
+      renderComparator(state.data, cachedIndex);
+    }
+  }
+
   function renderAll() {
     const rows = getActiveRows(state.data, cachedIndex);
     renderKPIs(rows, cachedIndex);
     renderChart(state.data, cachedIndex);
     renderMatrix(state.data, cachedIndex);
-    renderTimeline(state.data);
-    renderComparator(state.data, cachedIndex);
+    if (state.guideEnabled) {
+      renderTimeline(state.data);
+      renderComparator(state.data, cachedIndex);
+    }
     renderDetailTable(rows);
   }
 
@@ -904,11 +924,21 @@
       });
     });
 
+    // Guide Feature Toggle (Chevron title button + Switch control)
+    document.getElementById("btn-guide-title-toggle").addEventListener("click", toggleGuideFeature);
+    document.getElementById("btn-guide-switch").addEventListener("click", toggleGuideFeature);
+
     // Guide Tabs
     document.querySelectorAll("[data-guide-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.guideTab = btn.dataset.guideTab;
+        if (!state.guideEnabled) {
+          state.guideEnabled = true;
+          renderMatrix(state.data, cachedIndex);
+        }
         syncGuideUI();
+        renderTimeline(state.data);
+        renderComparator(state.data, cachedIndex);
       });
     });
 
@@ -921,17 +951,7 @@
       });
     });
 
-    // Comparator Presets & Selectors
-    document.querySelectorAll("[data-cmp-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const [carA, carB] = btn.dataset.cmpPreset.split("|");
-        state.compareA = carA;
-        state.compareB = carB;
-        renderMatrix(state.data, cachedIndex);
-        renderComparator(state.data, cachedIndex);
-      });
-    });
-
+    // Comparator Selectors
     document.getElementById("cmp-select-a").addEventListener("change", (e) => {
       state.compareA = e.target.value;
       renderMatrix(state.data, cachedIndex);
@@ -981,7 +1001,7 @@
       renderHeader(data, cachedIndex);
       renderFilterControls(data);
       populateComparatorSelects(data, cachedIndex);
-      renderCommonBaseAndLadder(data);
+      renderTrimLadder(data);
       bindEvents();
       syncGuideUI();
       renderAll();

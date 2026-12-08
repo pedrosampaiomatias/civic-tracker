@@ -46,7 +46,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border);
@@ -517,7 +517,153 @@ tr:hover td {
   color: #fff;
 }
 
-/* Guide Tabs */
+/* Toggleable Guide Feature & Tabs */
+.guide-card-collapsed {
+  padding: 0.85rem 1.2rem;
+  background: rgba(17, 24, 39, 0.72);
+  transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease;
+}
+
+.guide-card-collapsed:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card);
+}
+
+.guide-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.guide-card-collapsed .guide-header-bar {
+  margin-bottom: 0;
+}
+
+.guide-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.guide-toggle-btn {
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 0.2rem 0;
+  text-align: left;
+}
+
+.guide-toggle-btn h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.guide-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.guide-toggle-btn[aria-expanded="true"] .guide-chevron {
+  transform: rotate(90deg);
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.switch-control {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.1rem;
+  transition: color 0.15s ease;
+}
+
+.switch-control:hover {
+  color: var(--text);
+}
+
+.switch-control[aria-checked="true"] {
+  color: var(--text);
+}
+
+.switch-track {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.switch-control[aria-checked="true"] .switch-track {
+  background: rgba(2, 132, 199, 0.35);
+  border-color: var(--accent);
+}
+
+.switch-control[aria-checked="true"] .switch-thumb {
+  transform: translateX(17px);
+  background: var(--accent);
+}
+
+.guide-body {
+  margin-top: 1.05rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  animation: guideReveal 0.2s ease-out;
+}
+
+.guide-body[hidden],
+.is-hidden {
+  display: none !important;
+}
+
+@keyframes guideReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .guide-tabs {
   display: inline-flex;
   background: var(--bg);
@@ -882,38 +1028,7 @@ tr:hover td {
   font-weight: 600;
 }
 
-/* Common Base & Trim Ladder */
-.common-base-box {
-  background: rgba(56, 189, 248, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  border-radius: 12px;
-  padding: 0.95rem 1.1rem;
-  margin-bottom: 1rem;
-}
-
-.common-base-box h3 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.2rem;
-}
-
-.common-base-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.6rem;
-}
-
-.common-pill {
-  font-size: 0.76rem;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid var(--border-light);
-  color: #cbd5e1;
-  padding: 0.28rem 0.62rem;
-  border-radius: 999px;
-}
-
+/* Trim Ladder */
 .ladder-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
