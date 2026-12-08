@@ -964,6 +964,14 @@ tr:hover td {
   padding: 1rem;
 }
 
+.cmp-diff-box.diff-box-a {
+  border-left: 3px solid #38bdf8;
+}
+
+.cmp-diff-box.diff-box-b {
+  border-left: 3px solid #a78bfa;
+}
+
 .cmp-diff-box h4 {
   font-size: 0.86rem;
   font-weight: 700;
