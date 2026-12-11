@@ -1,12 +1,21 @@
 #!/usr/bin/env node
 /**
- * Coletor oficial Tabela FIPE — Honda Civic G10
+ * Coletor Tabela FIPE — Honda Civic G10 (Compatível com GitHub Actions / Cloud + Local)
  * Zero dependências externas (Node.js 20+ nativo).
  *
+ * Estratégia Multi-Fonte Resiliente:
+ *   1. API REST Parallelum v2 (fipe.parallelum.com.br/api/v2) — compatível com IPs de nuvem
+ *      (GitHub Actions / Azure) sem bloqueio WAF da Cloudflare; cobre consultas de referências
+ *      e os últimos 3 meses completos em 1 requisição por veículo (/history).
+ *   2. Fallback Parallelum v1 (parallelum.com.br/fipe/api/v1) para o mês vigente.
+ *   3. Endpoint direto FIPE (veiculos.fipe.org.br) para backfills históricos longos (>3 meses)
+ *      executados localmente a partir de IP residencial no Brasil.
+ *
  * Exemplos:
- *   node scripts/fetch-fipe.mjs                 # Coleta a tabela mais recente (20 consultas, ~27s)
- *   node scripts/fetch-fipe.mjs --months 24     # Preenche os últimos 24 meses com checkpoint por mês
- *   node scripts/fetch-fipe.mjs --rebuild-only  # Regera CSV e bundle do dashboard sem consultar a rede
+ *   node scripts/fetch-fipe.mjs                 # Verifica/coleta o mês mais recente
+ *   node scripts/fetch-fipe.mjs --months 2      # Verifica os últimos 2 meses (padrão GitHub Actions)
+ *   node scripts/fetch-fipe.mjs --months 24     # Backfill histórico local (24 meses)
+ *   node scripts/fetch-fipe.mjs --rebuild-only  # Regera CSV e bundle do dashboard sem rede
  */
 
 import fs from "node:fs/promises";
@@ -23,15 +32,11 @@ const HISTORY_JSON_PATH = path.join(ROOT_DIR, "data", "fipe_history.json");
 const HISTORY_CSV_PATH = path.join(ROOT_DIR, "data", "fipe_history.csv");
 const DOCS_JSON_PATH = path.join(ROOT_DIR, "docs", "data.json");
 const DOCS_JS_PATH = path.join(ROOT_DIR, "docs", "data.js");
+const DOCS_INDEX_HTML_PATH = path.join(ROOT_DIR, "docs", "index.html");
 
-const FIPE_BASE_URL = "https://veiculos.fipe.org.br/api/veiculos";
-const FIPE_HEADERS = {
-  "Content-Type": "application/json",
-  Accept: "application/json",
-  Referer: "https://veiculos.fipe.org.br/",
-  Origin: "https://veiculos.fipe.org.br",
-  "User-Agent": "Mozilla/5.0 (compatible; CivicG10PriceTracker/1.0)"
-};
+const PARALLELUM_V2_BASE = "https://fipe.parallelum.com.br/api/v2";
+const PARALLELUM_V1_BASE = "https://parallelum.com.br/fipe/api/v1";
+const FIPE_DIRECT_BASE = "https://veiculos.fipe.org.br/api/veiculos";
 
 const PT_MONTHS = {
   janeiro: { num: "01", short: "Jan" },
@@ -50,14 +55,13 @@ const PT_MONTHS = {
 };
 
 function parseArgs(argv) {
-  // Pacing padrão: 1 requisição por vez a cada 1400ms (~42 req/min) para respeitar o rate-limit da FIPE/Cloudflare
-  const args = { months: 1, force: false, rebuildOnly: false, delayMs: 1400 };
+  const args = { months: 1, force: false, rebuildOnly: false, delayMs: 450 };
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
     if (token === "--months" && argv[i + 1]) {
       args.months = Math.max(1, Number.parseInt(argv[++i], 10) || 1);
     } else if (token === "--delay" && argv[i + 1]) {
-      args.delayMs = Math.max(300, Number.parseInt(argv[++i], 10) || 1400);
+      args.delayMs = Math.max(200, Number.parseInt(argv[++i], 10) || 450);
     } else if (token === "--force") {
       args.force = true;
     } else if (token === "--rebuild-only") {
@@ -98,50 +102,201 @@ function parseBrlValue(valorStr) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fipePost(endpoint, payload = {}, retries = 6) {
+function buildParallelumHeaders() {
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "civic-g10-price-tracker/1.1"
+  };
+  if (process.env.FIPE_API_TOKEN) {
+    headers["X-Subscription-Token"] = process.env.FIPE_API_TOKEN;
+  }
+  return headers;
+}
+
+async function httpJson(url, options = {}, retries = 4) {
   let lastErr = null;
   for (let attempt = 1; attempt <= retries; attempt++) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(`${FIPE_BASE_URL}/${endpoint}`, {
-        method: "POST",
-        headers: FIPE_HEADERS,
-        body: JSON.stringify(payload),
+      const response = await fetch(url, {
+        ...options,
         signal: controller.signal
       });
       clearTimeout(timer);
 
       if (response.status === 429) {
         const retryAfterSec = Number.parseInt(response.headers.get("retry-after") || "", 10);
-        const waitMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0
-          ? retryAfterSec * 1000
-          : 35000 + attempt * 15000;
-        console.warn(`  [Rate Limit 429] Aguardando ${Math.round(waitMs / 1000)}s antes de tentar novamente (tentativa ${attempt}/${retries})...`);
+        const waitMs =
+          Number.isFinite(retryAfterSec) && retryAfterSec > 0
+            ? retryAfterSec * 1000
+            : 15000 + attempt * 10000;
+        console.warn(
+          `  [Rate Limit 429] Aguardando ${Math.round(waitMs / 1000)}s (tentativa ${attempt}/${retries})...`
+        );
         await sleep(waitMs);
         continue;
       }
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      // Não insiste em 401/403 (ex.: bloqueio WAF em IP de datacenter) para acionar fallback imediato
+      if (response.status === 401 || response.status === 403) {
+        const err = new Error(`HTTP ${response.status} ${response.statusText} (${url})`);
+        err.status = response.status;
+        throw err;
       }
 
-      const data = await response.json();
-      if (data && data.erro && data.erro !== "nadaencontrado") {
-        throw new Error(`Erro FIPE: ${data.erro}`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${response.statusText} (${url})`);
       }
-      return data;
+
+      return await response.json();
     } catch (err) {
       clearTimeout(timer);
       lastErr = err;
+      if (err.status === 401 || err.status === 403) {
+        throw err;
+      }
       if (attempt < retries) {
-        const backoff = 2000 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 500);
-        console.warn(`  [Retry ${attempt}/${retries}] ${err.message} — aguardando ${Math.round(backoff / 1000)}s...`);
+        const backoff = 1500 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 400);
+        console.warn(
+          `  [Retry ${attempt}/${retries}] ${err.message} — aguardando ${Math.round(backoff / 1000)}s...`
+        );
         await sleep(backoff);
       }
     }
   }
-  throw lastErr || new Error("Falha após múltiplas tentativas na API da FIPE.");
+  throw lastErr || new Error(`Falha ao consultar ${url}`);
+}
+
+/**
+ * Obtém a lista de tabelas de referência da FIPE priorizando Parallelum v2 (cloud-friendly)
+ * com fallback para o endpoint direto da FIPE.
+ */
+async function fetchReferenceTables() {
+  try {
+    const refs = await httpJson(`${PARALLELUM_V2_BASE}/references`, {
+      method: "GET",
+      headers: buildParallelumHeaders()
+    });
+    if (Array.isArray(refs) && refs.length > 0) {
+      return refs.map((r) => ({
+        refCode: Number(r.code),
+        rawMes: r.month,
+        ...parseReferenceMonth(r.month)
+      }));
+    }
+  } catch (err) {
+    console.warn(`[Aviso] Parallelum /references indisponível (${err.message}). Tentando endpoint direto da FIPE...`);
+  }
+
+  const directRefs = await httpJson(`${FIPE_DIRECT_BASE}/ConsultarTabelaDeReferencia`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Referer: "https://veiculos.fipe.org.br/",
+      Origin: "https://veiculos.fipe.org.br"
+    },
+    body: JSON.stringify({})
+  });
+
+  if (!Array.isArray(directRefs) || directRefs.length === 0) {
+    throw new Error("Nenhuma tabela de referência retornada pelas APIs da FIPE.");
+  }
+
+  return directRefs.map((r) => ({
+    refCode: Number(r.Codigo),
+    rawMes: r.Mes,
+    ...parseReferenceMonth(r.Mes)
+  }));
+}
+
+/**
+ * Consulta os últimos 3 meses de um veículo via Parallelum v2 (/history).
+ * Retorna um Map(yearMonth -> { refCode, monthLabel, price, priceFormatted }).
+ */
+async function fetchRecentViaParallelumV2(version, year, fuelCode) {
+  const url = `${PARALLELUM_V2_BASE}/cars/${version.codigoFipe}/years/${year}-${fuelCode}/history`;
+  const data = await httpJson(url, {
+    method: "GET",
+    headers: buildParallelumHeaders()
+  });
+
+  const byMonth = new Map();
+  if (data && Array.isArray(data.priceHistory)) {
+    for (const item of data.priceHistory) {
+      const parsedMonth = parseReferenceMonth(item.month);
+      const price = parseBrlValue(item.price);
+      byMonth.set(parsedMonth.yearMonth, {
+        yearMonth: parsedMonth.yearMonth,
+        monthLabel: parsedMonth.label,
+        refCode: Number(item.reference),
+        price,
+        priceFormatted: String(item.price).trim()
+      });
+    }
+  }
+  return byMonth;
+}
+
+/**
+ * Fallback Parallelum v1 para o mês mais recente.
+ */
+async function fetchLatestViaParallelumV1(version, year, fuelCode) {
+  const url = `${PARALLELUM_V1_BASE}/carros/marcas/25/modelos/${version.codigoModelo}/anos/${year}-${fuelCode}`;
+  const data = await httpJson(url, {
+    method: "GET",
+    headers: buildParallelumHeaders()
+  });
+
+  const parsedMonth = parseReferenceMonth(data.MesReferencia);
+  const price = parseBrlValue(data.Valor);
+  return {
+    yearMonth: parsedMonth.yearMonth,
+    monthLabel: parsedMonth.label,
+    price,
+    priceFormatted: String(data.Valor).trim()
+  };
+}
+
+/**
+ * Consulta histórica profunda (>3 meses atrás) via endpoint direto da FIPE (requer IP não bloqueado pela Cloudflare).
+ */
+async function fetchHistoricalViaDirectFipe(catalog, ref, version, year) {
+  const payload = {
+    codigoTabelaReferencia: ref.refCode,
+    codigoTipoVeiculo: catalog.fipeDefaults.codigoTipoVeiculo,
+    codigoMarca: catalog.fipeDefaults.codigoMarca,
+    codigoModelo: version.codigoModelo,
+    ano: `${year}-${catalog.fipeDefaults.codigoTipoCombustivel}`,
+    codigoTipoCombustivel: catalog.fipeDefaults.codigoTipoCombustivel,
+    anoModelo: year,
+    tipoVeiculo: catalog.fipeDefaults.tipoVeiculo,
+    tipoConsulta: "tradicional"
+  };
+
+  const data = await httpJson(`${FIPE_DIRECT_BASE}/ConsultarValorComTodosParametros`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Referer: "https://veiculos.fipe.org.br/",
+      Origin: "https://veiculos.fipe.org.br"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  if (data && data.erro === "nadaencontrado") {
+    return null;
+  }
+
+  return {
+    yearMonth: ref.yearMonth,
+    monthLabel: ref.label,
+    refCode: ref.refCode,
+    price: parseBrlValue(data.Valor),
+    priceFormatted: String(data.Valor).trim()
+  };
 }
 
 async function loadExistingHistory() {
@@ -191,7 +346,7 @@ function buildCsv(records, versionMap) {
   return [header, ...lines].join("\n") + "\n";
 }
 
-async function saveOutputs({ catalog, recordMap, versionMap, versionByFipe, updatedAt }) {
+async function saveOutputs({ catalog, recordMap, versionMap, versionByFipe, updatedAt, bumpHtmlCache }) {
   const sortedRecords = Array.from(recordMap.values()).sort((a, b) => {
     if (a.yearMonth !== b.yearMonth) return a.yearMonth.localeCompare(b.yearMonth);
     const orderA = (versionMap.get(a.versionId) || versionByFipe.get(a.codigoFipe))?.order ?? 99;
@@ -251,6 +406,22 @@ async function saveOutputs({ catalog, recordMap, versionMap, versionByFipe, upda
     "utf8"
   );
 
+  // Quando entra um mês novo, atualiza o parâmetro ?v= do data.js no index.html para evitar cache antigo no navegador
+  if (bumpHtmlCache && latestYearMonth) {
+    try {
+      const html = await fs.readFile(DOCS_INDEX_HTML_PATH, "utf8");
+      const updatedHtml = html.replace(
+        /(\.\/data\.js)(?:\?v=[^"']*)?/g,
+        `$1?v=${latestYearMonth}`
+      );
+      if (updatedHtml !== html) {
+        await fs.writeFile(DOCS_INDEX_HTML_PATH, updatedHtml, "utf8");
+      }
+    } catch {
+      // Ignora caso index.html não exista
+    }
+  }
+
   return { totalRecords: sortedRecords.length, totalMonths: months.length, latestYearMonth };
 }
 
@@ -261,6 +432,7 @@ async function main() {
 
   const versionMap = new Map(catalog.versions.map((v) => [v.id, v]));
   const versionByFipe = new Map(catalog.versions.map((v) => [v.codigoFipe, v]));
+  const fuelCode = catalog.fipeDefaults.codigoTipoCombustivel;
 
   const recordMap = new Map();
   for (const rec of existing.records) {
@@ -272,42 +444,45 @@ async function main() {
 
   if (!args.rebuildOnly) {
     console.log("Consultando tabelas de referência disponíveis na FIPE...");
-    const allRefs = await fipePost("ConsultarTabelaDeReferencia", {});
-    if (!Array.isArray(allRefs) || allRefs.length === 0) {
-      throw new Error("Nenhuma tabela de referência retornada pela API da FIPE.");
-    }
+    const allRefs = await fetchReferenceTables();
+    const targetRefs = allRefs.slice(0, args.months);
+    const recent3Set = new Set(allRefs.slice(0, 3).map((r) => r.yearMonth));
 
-    const targetRefs = allRefs.slice(0, args.months).map((r) => ({
-      refCode: Number(r.Codigo),
-      rawMes: r.Mes,
-      ...parseReferenceMonth(r.Mes)
-    }));
+    // Identifica quais combinações (version, year) têm meses pendentes nos últimos 3 meses
+    // e quais precisam de backfill histórico profundo (>3 meses atrás)
+    const recentCarsNeeded = [];
+    const deepTasksByRef = new Map();
 
-    // Agrupa tarefas por mês (mais antigo -> mais recente) para salvar checkpoint a cada mês concluído
-    const refsChronological = [...targetRefs].reverse();
-    const pendingByRef = [];
-
-    for (const ref of refsChronological) {
-      const monthTasks = [];
-      for (const version of catalog.versions) {
-        for (const year of version.years) {
+    for (const version of catalog.versions) {
+      for (const year of version.years) {
+        const missingRecentRefs = [];
+        for (const ref of targetRefs) {
           const key = `${ref.yearMonth}|${version.codigoFipe}|${year}`;
-          if (!args.force && recordMap.has(key)) {
-            continue;
+          if (!args.force && recordMap.has(key)) continue;
+
+          if (recent3Set.has(ref.yearMonth)) {
+            missingRecentRefs.push(ref);
+          } else {
+            if (!deepTasksByRef.has(ref.yearMonth)) {
+              deepTasksByRef.set(ref.yearMonth, { ref, tasks: [] });
+            }
+            deepTasksByRef.get(ref.yearMonth).tasks.push({ version, year, key });
           }
-          monthTasks.push({ ref, version, year, key });
+        }
+        if (missingRecentRefs.length > 0) {
+          recentCarsNeeded.push({ version, year, missingRecentRefs });
         }
       }
-      if (monthTasks.length > 0) {
-        pendingByRef.push({ ref, monthTasks });
-      }
     }
 
-    const totalPending = pendingByRef.reduce((acc, g) => acc + g.monthTasks.length, 0);
+    const totalDeepTasks = Array.from(deepTasksByRef.values()).reduce(
+      (acc, g) => acc + g.tasks.length,
+      0
+    );
 
-    if (totalPending === 0) {
+    if (recentCarsNeeded.length === 0 && totalDeepTasks === 0) {
       console.log(
-        `Nenhum registro pendente para os últimos ${args.months} mês(es). Base já está em dia (${recordMap.size} registros).`
+        `Nenhum registro pendente para os últimos ${args.months} mês(es) (última tabela FIPE: ${allRefs[0].yearMonth} / #${allRefs[0].refCode}). Base já está em dia (${recordMap.size} registros).`
       );
       const filesExist = await Promise.all([
         fs.access(HISTORY_JSON_PATH).then(() => true).catch(() => false),
@@ -318,73 +493,129 @@ async function main() {
       if (filesExist.every(Boolean)) {
         return;
       }
-    } else {
+    }
+
+    // 1) Coleta Cloud-Safe (Parallelum v2 /history -> fallback v1) para os meses recentes (1..3)
+    if (recentCarsNeeded.length > 0) {
       console.log(
-        `Coletando ${totalPending} registro(s) em ${pendingByRef.length} mês(es) (intervalo=${args.delayMs}ms com checkpoint automático)...`
+        `Coletando preços recentes para ${recentCarsNeeded.length} configuração(ões) via API Parallelum (compatível com GitHub Actions)...`
+      );
+
+      for (let i = 0; i < recentCarsNeeded.length; i++) {
+        const { version, year, missingRecentRefs } = recentCarsNeeded[i];
+        let historyByMonth = null;
+
+        try {
+          historyByMonth = await fetchRecentViaParallelumV2(version, year, fuelCode);
+        } catch (err) {
+          console.warn(
+            `  [Aviso] Parallelum v2 falhou para ${version.shortName} ${year} (${err.message}). Tentando fallback v1...`
+          );
+          const v1Latest = await fetchLatestViaParallelumV1(version, year, fuelCode);
+          const matchingRef = allRefs.find((r) => r.yearMonth === v1Latest.yearMonth);
+          historyByMonth = new Map([
+            [
+              v1Latest.yearMonth,
+              {
+                ...v1Latest,
+                refCode: matchingRef?.refCode ?? 0
+              }
+            ]
+          ]);
+        }
+
+        for (const ref of missingRecentRefs) {
+          const item = historyByMonth.get(ref.yearMonth);
+          if (!item) {
+            console.warn(
+              `  [Aviso] Mês ${ref.yearMonth} ainda não retornado para ${version.shortName} ${year}.`
+            );
+            continue;
+          }
+
+          const key = `${ref.yearMonth}|${version.codigoFipe}|${year}`;
+          const record = {
+            yearMonth: item.yearMonth,
+            monthLabel: item.monthLabel,
+            refCode: item.refCode || ref.refCode,
+            versionId: version.id,
+            codigoFipe: version.codigoFipe,
+            year,
+            price: item.price,
+            priceFormatted: item.priceFormatted
+          };
+
+          const prev = recordMap.get(key);
+          if (!prev || prev.price !== record.price || prev.refCode !== record.refCode) {
+            recordMap.set(key, record);
+            addedOrUpdated++;
+          }
+        }
+
+        await sleep(args.delayMs);
+      }
+    }
+
+    // 2) Coleta histórica profunda (>3 meses atrás) via endpoint direto FIPE (uso local)
+    if (totalDeepTasks > 0) {
+      const deepGroups = Array.from(deepTasksByRef.values()).sort((a, b) =>
+        a.ref.yearMonth.localeCompare(b.ref.yearMonth)
+      );
+      const localDelay = Math.max(args.delayMs, 1350);
+      console.log(
+        `Coletando ${totalDeepTasks} registro(s) históricos antigos em ${deepGroups.length} mês(es) via endpoint direto da FIPE (intervalo=${localDelay}ms)...`
       );
 
       let completed = 0;
-      for (let mIdx = 0; mIdx < pendingByRef.length; mIdx++) {
-        const { ref, monthTasks } = pendingByRef[mIdx];
+      for (let mIdx = 0; mIdx < deepGroups.length; mIdx++) {
+        const { ref, tasks } = deepGroups[mIdx];
         let monthChanges = 0;
 
-        for (const task of monthTasks) {
-          const { version, year, key } = task;
-          const payload = {
-            codigoTabelaReferencia: ref.refCode,
-            codigoTipoVeiculo: catalog.fipeDefaults.codigoTipoVeiculo,
-            codigoMarca: catalog.fipeDefaults.codigoMarca,
-            codigoModelo: version.codigoModelo,
-            ano: `${year}-${catalog.fipeDefaults.codigoTipoCombustivel}`,
-            codigoTipoCombustivel: catalog.fipeDefaults.codigoTipoCombustivel,
-            anoModelo: year,
-            tipoVeiculo: catalog.fipeDefaults.tipoVeiculo,
-            tipoConsulta: "tradicional"
-          };
-
-          const data = await fipePost("ConsultarValorComTodosParametros", payload);
-          completed++;
-
-          if (data && data.erro === "nadaencontrado") {
-            console.warn(
-              `[Aviso] Não encontrado na tabela ${ref.refCode} (${ref.yearMonth}): ${version.shortName} ${year}`
-            );
-          } else {
-            const price = parseBrlValue(data.Valor);
-            const record = {
-              yearMonth: ref.yearMonth,
-              monthLabel: ref.label,
-              refCode: ref.refCode,
-              versionId: version.id,
-              codigoFipe: version.codigoFipe,
-              year,
-              price,
-              priceFormatted: String(data.Valor).trim()
-            };
-
-            const prev = recordMap.get(key);
-            if (!prev || prev.price !== record.price || prev.refCode !== record.refCode) {
-              recordMap.set(key, record);
-              addedOrUpdated++;
-              monthChanges++;
+        for (const { version, year, key } of tasks) {
+          try {
+            const item = await fetchHistoricalViaDirectFipe(catalog, ref, version, year);
+            completed++;
+            if (item) {
+              const record = {
+                yearMonth: item.yearMonth,
+                monthLabel: item.monthLabel,
+                refCode: item.refCode,
+                versionId: version.id,
+                codigoFipe: version.codigoFipe,
+                year,
+                price: item.price,
+                priceFormatted: item.priceFormatted
+              };
+              const prev = recordMap.get(key);
+              if (!prev || prev.price !== record.price || prev.refCode !== record.refCode) {
+                recordMap.set(key, record);
+                addedOrUpdated++;
+                monthChanges++;
+              }
             }
+          } catch (err) {
+            if (err.status === 403) {
+              throw new Error(
+                "O servidor direto veiculos.fipe.org.br bloqueou o IP atual (Cloudflare 403) para histórico >3 meses. Execute backfills longos (--months 24) na sua máquina local; atualizações mensais (1 a 3 meses) funcionam normalmente no GitHub Actions."
+              );
+            }
+            throw err;
           }
-
-          await sleep(args.delayMs);
+          await sleep(localDelay);
         }
 
-        // Salva checkpoint ao final de cada mês
         if (monthChanges > 0) {
           await saveOutputs({
             catalog,
             recordMap,
             versionMap,
             versionByFipe,
-            updatedAt: new Date().toISOString()
+            updatedAt: new Date().toISOString(),
+            bumpHtmlCache: false
           });
         }
         console.log(
-          `  [${mIdx + 1}/${pendingByRef.length}] Mês ${ref.yearMonth} (tabela ${ref.refCode}) salvo — ${completed}/${totalPending} concluídos.`
+          `  [${mIdx + 1}/${deepGroups.length}] Mês ${ref.yearMonth} salvo (${completed}/${totalDeepTasks}).`
         );
       }
     }
@@ -398,7 +629,8 @@ async function main() {
     recordMap,
     versionMap,
     versionByFipe,
-    updatedAt
+    updatedAt,
+    bumpHtmlCache: addedOrUpdated > 0
   });
 
   console.log(

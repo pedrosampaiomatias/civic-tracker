@@ -29,6 +29,8 @@ jobs:
           node-version: "22"
 
       - name: Consultar API da FIPE e atualizar base + painel
+        env:
+          FIPE_API_TOKEN: ${{ secrets.FIPE_API_TOKEN }}
         run: |
           MONTHS="${{ github.event.inputs.months || '2' }}"
           node scripts/fetch-fipe.mjs --months "$MONTHS"
