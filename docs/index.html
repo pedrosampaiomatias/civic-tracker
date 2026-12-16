@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Monitor Honda Civic G10 — Evolução de Preços FIPE</title>
+    <title>Monitor Honda Civic G10 — FIPE &amp; Mercado Regional PB/PE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261215" />
+    <link rel="stylesheet" href="./styles.css?v=20261216" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="./data.js?v=2026-12"></script>
+    <script src="./data.js?v=20261216"></script>
   </head>
   <body>
     <div class="container">
@@ -31,266 +31,378 @@
         </div>
       </header>
 
-      <!-- Filtros Globais -->
-      <section class="filters-card" aria-label="Filtros">
-        <div class="filter-row">
-          <div class="filter-group" id="version-filters">
-            <span class="filter-label">Versões:</span>
-          </div>
-          <div class="filter-group">
-            <button class="chip chip-mini" id="btn-all-versions" type="button">Todas</button>
-            <button class="chip chip-mini" id="btn-only-cvt" type="button">Só CVT</button>
-          </div>
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-group" id="year-filters">
-            <span class="filter-label">Ano-Modelo:</span>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-label">Janela:</span>
-            <div class="segmented" id="window-selector">
-              <button type="button" data-months="6">6M</button>
-              <button type="button" data-months="12">12M</button>
-              <button type="button" data-months="24" class="active">24M</button>
-            </div>
-
-            <span class="filter-label" style="margin-left: 0.4rem">Gráfico:</span>
-            <div class="segmented" id="metric-selector">
-              <button type="button" data-metric="brl" class="active">R$</button>
-              <button type="button" data-metric="pct">Variação %</button>
-            </div>
-
-            <button
-              class="chip active"
-              id="btn-toggle-projection"
-              type="button"
-              style="margin-left: 0.35rem"
-              title="Projeção estatística para os próximos 12 meses (tendência amortecida combinando variação anual 12M e momento recente EWMA, com faixa de volatilidade histórica ±1σ)"
-            >
-              Projeção +12M
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- KPIs -->
-      <section class="kpi-grid" id="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Menor Preço Atual (Filtro)</div>
-          <div class="kpi-value" id="kpi-min-val">—</div>
-          <div class="kpi-sub" id="kpi-min-sub">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Maior Preço Atual (Filtro)</div>
-          <div class="kpi-value" id="kpi-max-val">—</div>
-          <div class="kpi-sub" id="kpi-max-sub">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" id="kpi-median-title">Variação Mediana (24M)</div>
-          <div class="kpi-value" id="kpi-median-val">—</div>
-          <div class="kpi-sub" id="kpi-median-sub">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" id="kpi-opp-title">Maior Queda no Período</div>
-          <div class="kpi-value" id="kpi-opp-val">—</div>
-          <div class="kpi-sub" id="kpi-opp-sub">—</div>
-        </div>
-      </section>
-
-      <!-- Gráfico de Evolução -->
-      <section class="section-card" id="chart-section">
-        <div class="section-header">
-          <h2>Evolução Mensal de Preço por Versão e Ano</h2>
-          <div class="preset-bar">
-            <button class="chip chip-mini" type="button" data-preset="year-2021">Comparar 2021</button>
-            <button class="chip chip-mini" type="button" data-preset="year-2020">Comparar 2020</button>
-            <button class="chip chip-mini" type="button" data-preset="year-2019">Comparar 2019</button>
-            <button class="chip chip-mini" type="button" data-preset="trim-exl">Curva EXL (17–21)</button>
-            <button class="chip chip-mini" type="button" data-preset="trim-touring">Curva Touring (17–21)</button>
-            <button class="chip chip-mini" type="button" data-preset="all">Todos (25)</button>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="history-chart"></canvas>
-        </div>
-      </section>
-
-      <!-- Matriz Degrau de Preço -->
-      <section class="section-card">
-        <div class="section-header">
-          <h2>Matriz Degrau de Preço (Versão × Ano-Modelo)</h2>
-          <div class="meta-pills is-hidden" id="matrix-cmp-hint">
-            <span class="pill" style="font-size: 0.74rem">
-              Clique nas células para comparar <strong style="color:#38bdf8;margin:0 3px">A</strong> e <strong style="color:#a78bfa;margin-left:3px">B</strong>
-            </span>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table id="matrix-table">
-            <thead></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Guia de Evolução & Comparativo de Equipamentos G10 (Feature Habilitável) -->
-      <section class="section-card guide-card-collapsed" id="guide-section">
-        <div class="guide-header-bar">
-          <button
-            class="guide-toggle-btn"
-            id="btn-guide-title-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="guide-body"
-          >
-            <span class="guide-chevron" aria-hidden="true">▸</span>
-            <h2>Guia de Evolução &amp; Comparativo de Equipamentos G10</h2>
+      <!-- Alternador de Visão: Etapa 1 (FIPE) vs Etapa 2 (Mercado Regional PB/PE) -->
+      <nav class="view-switcher-bar" aria-label="Modo de visualização">
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" type="button" data-main-view="fipe">
+            Tabela FIPE &amp; Projeção
           </button>
+          <button class="view-tab" type="button" data-main-view="regional">
+            Mercado Regional (JP • CG • Recife)
+            <span class="view-count-badge" id="reg-nav-count">0</span>
+          </button>
+        </div>
+        <span class="pill" id="reg-status-pill" style="display: none"></span>
+      </nav>
 
-          <div class="guide-header-actions">
-            <div class="guide-tabs is-hidden" id="guide-tabs-bar" role="tablist">
-              <button class="guide-tab active" type="button" data-guide-tab="timeline">
-                Linha do Tempo (2017–2021)
-              </button>
-              <button class="guide-tab" type="button" data-guide-tab="comparator">
-                Vale o Degrau? (Carro A vs. B)
-              </button>
+      <!-- ==================== VISÃO 1: TABELA FIPE & PROJEÇÃO ==================== -->
+      <div id="view-fipe">
+        <!-- Filtros Globais FIPE -->
+        <section class="filters-card" aria-label="Filtros FIPE">
+          <div class="filter-row">
+            <div class="filter-group" id="version-filters">
+              <span class="filter-label">Versões:</span>
+            </div>
+            <div class="filter-group">
+              <button class="chip chip-mini" id="btn-all-versions" type="button">Todas</button>
+              <button class="chip chip-mini" id="btn-only-cvt" type="button">Só CVT</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" id="year-filters">
+              <span class="filter-label">Ano-Modelo:</span>
             </div>
 
+            <div class="filter-group">
+              <span class="filter-label">Janela:</span>
+              <div class="segmented" id="window-selector">
+                <button type="button" data-months="6">6M</button>
+                <button type="button" data-months="12">12M</button>
+                <button type="button" data-months="24" class="active">24M</button>
+              </div>
+
+              <span class="filter-label" style="margin-left: 0.4rem">Gráfico:</span>
+              <div class="segmented" id="metric-selector">
+                <button type="button" data-metric="brl" class="active">R$</button>
+                <button type="button" data-metric="pct">Variação %</button>
+              </div>
+
+              <button
+                class="chip active"
+                id="btn-toggle-projection"
+                type="button"
+                style="margin-left: 0.35rem"
+                title="Projeção estatística para os próximos 12 meses (tendência amortecida combinando variação anual 12M e momento recente EWMA, com faixa de volatilidade histórica ±1σ)"
+              >
+                Projeção +12M
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPIs FIPE -->
+        <section class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Menor Preço Atual (Filtro)</div>
+            <div class="kpi-value" id="kpi-min-val">—</div>
+            <div class="kpi-sub" id="kpi-min-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Maior Preço Atual (Filtro)</div>
+            <div class="kpi-value" id="kpi-max-val">—</div>
+            <div class="kpi-sub" id="kpi-max-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpi-median-title">Variação Mediana (24M)</div>
+            <div class="kpi-value" id="kpi-median-val">—</div>
+            <div class="kpi-sub" id="kpi-median-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpi-opp-title">Maior Queda no Período</div>
+            <div class="kpi-value" id="kpi-opp-val">—</div>
+            <div class="kpi-sub" id="kpi-opp-sub">—</div>
+          </div>
+        </section>
+
+        <!-- Gráfico de Evolução -->
+        <section class="section-card" id="chart-section">
+          <div class="section-header">
+            <h2>Evolução Mensal de Preço por Versão e Ano</h2>
+            <div class="preset-bar">
+              <button class="chip chip-mini" type="button" data-preset="year-2021">Comparar 2021</button>
+              <button class="chip chip-mini" type="button" data-preset="year-2020">Comparar 2020</button>
+              <button class="chip chip-mini" type="button" data-preset="year-2019">Comparar 2019</button>
+              <button class="chip chip-mini" type="button" data-preset="trim-exl">Curva EXL (17–21)</button>
+              <button class="chip chip-mini" type="button" data-preset="trim-touring">Curva Touring (17–21)</button>
+              <button class="chip chip-mini" type="button" data-preset="all">Todos (25)</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="history-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Matriz Degrau de Preço -->
+        <section class="section-card">
+          <div class="section-header">
+            <h2>Matriz Degrau de Preço (Versão × Ano-Modelo)</h2>
+            <div class="meta-pills is-hidden" id="matrix-cmp-hint">
+              <span class="pill" style="font-size: 0.74rem">
+                Clique nas células para comparar <strong style="color:#38bdf8;margin:0 3px">A</strong> e <strong style="color:#a78bfa;margin-left:3px">B</strong>
+              </span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="matrix-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Guia de Evolução & Comparativo de Equipamentos G10 (Feature Habilitável) -->
+        <section class="section-card guide-card-collapsed" id="guide-section">
+          <div class="guide-header-bar">
             <button
-              class="switch-control"
-              id="btn-guide-switch"
+              class="guide-toggle-btn"
+              id="btn-guide-title-toggle"
               type="button"
-              role="switch"
-              aria-checked="false"
+              aria-expanded="false"
               aria-controls="guide-body"
             >
-              <span id="guide-switch-label">Exibir guia</span>
-              <span class="switch-track" aria-hidden="true">
-                <span class="switch-thumb"></span>
-              </span>
+              <span class="guide-chevron" aria-hidden="true">▸</span>
+              <h2>Guia de Evolução &amp; Comparativo de Equipamentos G10</h2>
             </button>
-          </div>
-        </div>
 
-        <div class="guide-body" id="guide-body" hidden>
-          <!-- Aba 1: Timeline -->
-          <div class="guide-pane active" id="pane-timeline">
-            <div class="timeline-toolbar">
-              <div class="filter-group" id="timeline-scope-filters">
-                <span class="filter-label">Destacar na Timeline:</span>
-                <button class="chip chip-mini active" type="button" data-tl-scope="all">Todas as versões</button>
-                <button class="chip chip-mini" type="button" data-tl-scope="sport">Sport</button>
-                <button class="chip chip-mini" type="button" data-tl-scope="lx">LX</button>
-                <button class="chip chip-mini" type="button" data-tl-scope="ex">EX</button>
-                <button class="chip chip-mini" type="button" data-tl-scope="exl">EXL</button>
-                <button class="chip chip-mini" type="button" data-tl-scope="touring">Touring</button>
-              </div>
-              <span class="section-desc">Marcos oficiais da linha brasileira fabricada em Sumaré (SP)</span>
-            </div>
-            <div class="timeline-grid" id="timeline-grid"></div>
-          </div>
-
-          <!-- Aba 2: Comparador Vale o Degrau + Escada de Versões -->
-          <div class="guide-pane" id="pane-comparator">
-            <div class="cmp-selector-bar">
-              <div class="cmp-car-picker picker-a">
-                <div class="cmp-picker-header">
-                  <span><span class="cmp-slot-tag cmp-slot-a">CARRO A</span> <span class="section-desc">Base de comparação</span></span>
-                  <span class="cmp-price-tag" id="cmp-price-a">—</span>
-                </div>
-                <select class="cmp-select" id="cmp-select-a" aria-label="Selecionar Carro A"></select>
-              </div>
-
-              <div class="cmp-swap-wrap">
-                <button class="btn" id="btn-cmp-swap" type="button" title="Inverter Carro A e Carro B">
-                  ⇄ Inverter
+            <div class="guide-header-actions">
+              <div class="guide-tabs is-hidden" id="guide-tabs-bar" role="tablist">
+                <button class="guide-tab active" type="button" data-guide-tab="timeline">
+                  Linha do Tempo (2017–2021)
+                </button>
+                <button class="guide-tab" type="button" data-guide-tab="comparator">
+                  Vale o Degrau? (Carro A vs. B)
                 </button>
               </div>
 
-              <div class="cmp-car-picker picker-b">
-                <div class="cmp-picker-header">
-                  <span><span class="cmp-slot-tag cmp-slot-b">CARRO B</span> <span class="section-desc">Opção alternativa</span></span>
-                  <span class="cmp-price-tag" id="cmp-price-b">—</span>
+              <button
+                class="switch-control"
+                id="btn-guide-switch"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                aria-controls="guide-body"
+              >
+                <span id="guide-switch-label">Exibir guia</span>
+                <span class="switch-track" aria-hidden="true">
+                  <span class="switch-thumb"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="guide-body" id="guide-body" hidden>
+            <!-- Aba 1: Timeline -->
+            <div class="guide-pane active" id="pane-timeline">
+              <div class="timeline-toolbar">
+                <div class="filter-group" id="timeline-scope-filters">
+                  <span class="filter-label">Destacar na Timeline:</span>
+                  <button class="chip chip-mini active" type="button" data-tl-scope="all">Todas as versões</button>
+                  <button class="chip chip-mini" type="button" data-tl-scope="sport">Sport</button>
+                  <button class="chip chip-mini" type="button" data-tl-scope="lx">LX</button>
+                  <button class="chip chip-mini" type="button" data-tl-scope="ex">EX</button>
+                  <button class="chip chip-mini" type="button" data-tl-scope="exl">EXL</button>
+                  <button class="chip chip-mini" type="button" data-tl-scope="touring">Touring</button>
                 </div>
-                <select class="cmp-select" id="cmp-select-b" aria-label="Selecionar Carro B"></select>
+                <span class="section-desc">Marcos oficiais da linha brasileira fabricada em Sumaré (SP)</span>
               </div>
+              <div class="timeline-grid" id="timeline-grid"></div>
             </div>
 
-            <div class="cmp-verdict-banner" id="cmp-verdict"></div>
+            <!-- Aba 2: Comparador Vale o Degrau + Escada de Versões -->
+            <div class="guide-pane" id="pane-comparator">
+              <div class="cmp-selector-bar">
+                <div class="cmp-car-picker picker-a">
+                  <div class="cmp-picker-header">
+                    <span><span class="cmp-slot-tag cmp-slot-a">CARRO A</span> <span class="section-desc">Base de comparação</span></span>
+                    <span class="cmp-price-tag" id="cmp-price-a">—</span>
+                  </div>
+                  <select class="cmp-select" id="cmp-select-a" aria-label="Selecionar Carro A"></select>
+                </div>
 
-            <div class="cmp-diff-grid">
-              <div class="cmp-diff-box diff-box-a">
-                <h4 id="cmp-title-a-wins">O que o Carro A entrega a mais</h4>
-                <ul class="cmp-diff-list" id="cmp-list-a-wins"></ul>
+                <div class="cmp-swap-wrap">
+                  <button class="btn" id="btn-cmp-swap" type="button" title="Inverter Carro A e Carro B">
+                    ⇄ Inverter
+                  </button>
+                </div>
+
+                <div class="cmp-car-picker picker-b">
+                  <div class="cmp-picker-header">
+                    <span><span class="cmp-slot-tag cmp-slot-b">CARRO B</span> <span class="section-desc">Opção alternativa</span></span>
+                    <span class="cmp-price-tag" id="cmp-price-b">—</span>
+                  </div>
+                  <select class="cmp-select" id="cmp-select-b" aria-label="Selecionar Carro B"></select>
+                </div>
               </div>
-              <div class="cmp-diff-box diff-box-b">
-                <h4 id="cmp-title-b-wins">O que o Carro B entrega a mais</h4>
-                <ul class="cmp-diff-list" id="cmp-list-b-wins"></ul>
+
+              <div class="cmp-verdict-banner" id="cmp-verdict"></div>
+
+              <div class="cmp-diff-grid">
+                <div class="cmp-diff-box diff-box-a">
+                  <h4 id="cmp-title-a-wins">O que o Carro A entrega a mais</h4>
+                  <ul class="cmp-diff-list" id="cmp-list-a-wins"></ul>
+                </div>
+                <div class="cmp-diff-box diff-box-b">
+                  <h4 id="cmp-title-b-wins">O que o Carro B entrega a mais</h4>
+                  <ul class="cmp-diff-list" id="cmp-list-b-wins"></ul>
+                </div>
+              </div>
+
+              <details class="cmp-details">
+                <summary>Ver ficha comparativa completa (22 itens lado a lado)</summary>
+                <div class="table-scroll" style="margin-top: 0.75rem">
+                  <table id="cmp-full-table">
+                    <thead></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </details>
+
+              <div class="ladder-grid" id="ladder-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabela Completa FIPE -->
+        <section class="section-card">
+          <div class="section-header">
+            <div>
+              <h2>Tabela Comparativa Detalhada</h2>
+              <p class="section-desc">
+                Clique no título de qualquer coluna para ordenar (ex.: encontrar as versões que mais caíram nos últimos 12 meses).
+              </p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="detail-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="versionOrder">Versão</th>
+                  <th class="sortable" data-sort="transmission">Câmbio</th>
+                  <th class="sortable num" data-sort="year">Ano</th>
+                  <th>Código FIPE</th>
+                  <th class="sortable num" data-sort="currentPrice">Preço Atual</th>
+                  <th class="sortable num" data-sort="pct1m">Var. 1 Mês</th>
+                  <th class="sortable num" data-sort="pct6m">Var. 6 Meses</th>
+                  <th class="sortable num" data-sort="pct12m">Var. 12 Meses</th>
+                  <th class="sortable num" data-sort="pct24m">Var. 24 Meses</th>
+                  <th class="sortable num proj-col-head" data-sort="projPrice12m" id="th-proj-price">Proj. +12M</th>
+                  <th class="sortable num proj-col-head" data-sort="projPct12m">Tendência +12M</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VISÃO 2: MERCADO REGIONAL (PB / PE) ==================== -->
+      <div id="view-regional" class="is-hidden">
+        <!-- Filtros Regionais -->
+        <section class="filters-card" aria-label="Filtros Regionais">
+          <div class="filter-row">
+            <div class="filter-group" id="reg-hub-filters">
+              <span class="filter-label">Polos:</span>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Teto Km:</span>
+              <div class="segmented" id="reg-km-selector">
+                <button type="button" data-max-km="60000">Até 60k</button>
+                <button type="button" data-max-km="80000">Até 80k</button>
+                <button type="button" data-max-km="100000" class="active">Até 100k</button>
+              </div>
+
+              <span class="filter-label" style="margin-left: 0.4rem">Eixo Y:</span>
+              <div class="segmented" id="reg-y-selector">
+                <button type="button" data-reg-y="pct" class="active">% vs. FIPE</button>
+                <button type="button" data-reg-y="brl">Preço R$</button>
               </div>
             </div>
-
-            <details class="cmp-details">
-              <summary>Ver ficha comparativa completa (22 itens lado a lado)</summary>
-              <div class="table-scroll" style="margin-top: 0.75rem">
-                <table id="cmp-full-table">
-                  <thead></thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-            </details>
-
-            <div class="ladder-grid" id="ladder-grid"></div>
           </div>
-        </div>
-      </section>
 
-      <!-- Tabela Completa -->
-      <section class="section-card">
-        <div class="section-header">
-          <div>
-            <h2>Tabela Comparativa Detalhada</h2>
-            <p class="section-desc">
-              Clique no título de qualquer coluna para ordenar (ex.: encontrar as versões que mais caíram nos últimos 12 meses).
-            </p>
+          <div class="filter-row">
+            <div class="filter-group" id="reg-version-filters">
+              <span class="filter-label">Versões:</span>
+            </div>
+            <div class="filter-group">
+              <button class="chip chip-mini" id="btn-reg-all-versions" type="button">Todas</button>
+            </div>
           </div>
-        </div>
-        <div class="table-scroll">
-          <table id="detail-table">
-            <thead>
-              <tr>
-                <th class="sortable" data-sort="versionOrder">Versão</th>
-                <th class="sortable" data-sort="transmission">Câmbio</th>
-                <th class="sortable num" data-sort="year">Ano</th>
-                <th>Código FIPE</th>
-                <th class="sortable num" data-sort="currentPrice">Preço Atual</th>
-                <th class="sortable num" data-sort="pct1m">Var. 1 Mês</th>
-                <th class="sortable num" data-sort="pct6m">Var. 6 Meses</th>
-                <th class="sortable num" data-sort="pct12m">Var. 12 Meses</th>
-                <th class="sortable num" data-sort="pct24m">Var. 24 Meses</th>
-                <th class="sortable num proj-col-head" data-sort="projPrice12m" id="th-proj-price">Proj. +12M</th>
-                <th class="sortable num proj-col-head" data-sort="projPct12m">Tendência +12M</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
+        </section>
 
-      <!-- Fase B Banner -->
-      <section class="phase-b-card" id="phase-b-section">
-        <div>
-          <h3>Fase B Pré-Configurada: Mercado Regional (PB / PE)</h3>
-          <p id="phase-b-desc">
-            A Fase A monitora automaticamente a referência oficial da Tabela FIPE (média nacional). A estrutura do projeto já está configurada para acoplar a Fase B com preços reais anunciados na sua região de compra.
-          </p>
-        </div>
-        <div class="hub-tags" id="phase-b-hubs"></div>
-      </section>
+        <!-- KPIs Regionais -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Anúncios Válidos (Filtro)</div>
+            <div class="kpi-value" id="reg-kpi-count">—</div>
+            <div class="kpi-sub" id="reg-kpi-count-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Mediana Regional vs. FIPE</div>
+            <div class="kpi-value" id="reg-kpi-diff">—</div>
+            <div class="kpi-sub" id="reg-kpi-diff-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Quilometragem Mediana</div>
+            <div class="kpi-value" id="reg-kpi-km">—</div>
+            <div class="kpi-sub" id="reg-kpi-km-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Maior Desconto vs. FIPE</div>
+            <div class="kpi-value" id="reg-kpi-best">—</div>
+            <div class="kpi-sub" id="reg-kpi-best-sub">—</div>
+          </div>
+        </section>
+
+        <!-- Comparativo entre Polos -->
+        <section class="hub-cards-grid" id="reg-hub-cards"></section>
+
+        <!-- Gráfico Dispersão Preço x Km -->
+        <section class="section-card">
+          <div class="section-header">
+            <h2>Radar de Oportunidades: Preço × Quilometragem</h2>
+            <span class="pill" style="font-size: 0.75rem">Clique em qualquer ponto para abrir o anúncio na OLX ↗</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="regional-scatter-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Tabela de Oportunidades Regionais -->
+        <section class="section-card">
+          <div class="section-header">
+            <h2>Anúncios Encontrados no Eixo JP • CG • Recife</h2>
+          </div>
+          <div class="table-scroll">
+            <table id="regional-table">
+              <thead>
+                <tr>
+                  <th class="sortable-reg" data-reg-sort="versionName">Versão</th>
+                  <th class="sortable-reg num" data-reg-sort="year">Ano</th>
+                  <th class="sortable-reg" data-reg-sort="hubName">Polo / Bairro</th>
+                  <th class="sortable-reg num" data-reg-sort="km">Quilometragem</th>
+                  <th class="sortable-reg num" data-reg-sort="price">Preço Pedido</th>
+                  <th class="sortable-reg num" data-reg-sort="fipePrice">FIPE Atual</th>
+                  <th class="sortable-reg num" data-reg-sort="diffBrl">Dif. R$</th>
+                  <th class="sortable-reg num" data-reg-sort="diffPct">% vs. FIPE</th>
+                  <th class="num">Link</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Histórico de Coletas Sob Demanda -->
+        <section class="section-card">
+          <div class="section-header">
+            <h2>Histórico de Coletas Regionais (Sob Demanda)</h2>
+          </div>
+          <div id="regional-history-container"></div>
+        </section>
+      </div>
     </div>
 
-    <script src="./app.js?v=20261215"></script>
+    <script src="./app.js?v=20261216"></script>
   </body>
 </html>

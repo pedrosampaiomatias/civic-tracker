@@ -103,24 +103,31 @@
     }
   ],
   "regionalScopePhaseB": {
-    "status": "planned_phase_b",
+    "status": "active",
     "corridorName": "Eixo João Pessoa – Campina Grande – Recife",
-    "note": "A Tabela FIPE (Fase A) reflete a média nacional. Este recorte regional está pré-configurado para a Fase B (coleta de anúncios reais para comparação com a FIPE).",
+    "maxKm": 100000,
+    "minValidKm": 3000,
+    "minFipeRatio": 0.65,
+    "maxFipeRatio": 1.45,
+    "note": "Monitoramento sob demanda de anúncios reais na OLX (até 100.000 km, sem teto de preço) comparados à Tabela FIPE vigente.",
     "regions": [
       {
+        "id": "joao-pessoa",
         "state": "PB",
         "hub": "João Pessoa",
-        "municipalities": ["João Pessoa", "Cabedelo", "Bayeux", "Santa Rita", "Conde"]
+        "municipalities": ["João Pessoa", "Cabedelo", "Bayeux", "Santa Rita", "Conde", "Lucena"]
       },
       {
+        "id": "campina-grande",
         "state": "PB",
         "hub": "Campina Grande",
-        "municipalities": ["Campina Grande", "Lagoa Seca", "Queimadas"]
+        "municipalities": ["Campina Grande", "Lagoa Seca", "Queimadas", "Massaranduba", "Esperança", "Alagoa Nova"]
       },
       {
+        "id": "recife",
         "state": "PE",
         "hub": "Recife",
-        "municipalities": ["Recife", "Olinda", "Jaboatão dos Guararapes", "Paulista", "Camaragibe", "Cabo de Santo Agostinho"]
+        "municipalities": ["Recife", "Olinda", "Jaboatão dos Guararapes", "Paulista", "Camaragibe", "Cabo de Santo Agostinho", "Abreu e Lima", "São Lourenço da Mata", "Igarassu"]
       }
     ],
     "excludeListingKeywords": [

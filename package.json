@@ -11,6 +11,7 @@
     "fetch": "node scripts/fetch-fipe.mjs --months 1",
     "backfill": "node scripts/fetch-fipe.mjs --months 24",
     "backfill:36": "node scripts/fetch-fipe.mjs --months 36",
+    "ingest:regional": "node scripts/ingest-regional.mjs",
     "rebuild": "node scripts/fetch-fipe.mjs --rebuild-only"
   }
 }

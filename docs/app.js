@@ -32,6 +32,10 @@
     maximumFractionDigits: 0
   });
 
+  const kmFmt = new Intl.NumberFormat("pt-BR", {
+    maximumFractionDigits: 0
+  });
+
   const pctFmt = new Intl.NumberFormat("pt-BR", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -39,6 +43,7 @@
   });
 
   const state = {
+    mainView: "fipe", // "fipe" | "regional"
     data: null,
     selectedVersions: new Set(),
     selectedYears: new Set(ALL_YEARS),
@@ -48,13 +53,22 @@
     sortKey: "currentPrice",
     sortDir: "asc",
     chart: null,
-    // Guide & Comparator state (inicia desabilitado/recolhido por padrão)
+    // Guide & Comparator state
     guideEnabled: false,
     guideTab: "timeline",
     timelineScope: "all",
     compareA: "ex-cvt:2020",
     compareB: "exl-cvt:2020",
-    nextClickSlot: "A"
+    nextClickSlot: "A",
+    // Regional Market state
+    regHub: "all",
+    regVersions: new Set(),
+    regMaxKm: 100000,
+    regYAxis: "pct", // "pct" | "brl"
+    regSortKey: "diffPct",
+    regSortDir: "asc",
+    regScatterChart: null,
+    regHistoryChart: null
   };
 
   function hexToRgba(hex, alpha) {
@@ -78,13 +92,22 @@
     };
   }
 
-  /**
-   * Modelo de projeção 12 meses (Damped EWMA + Drift Sazonal 12M):
-   * - g12: taxa mensal logarítmica dos últimos 12 meses completos (neutra à sazonalidade de virada de ano/IPVA)
-   * - ewma: momento recente ponderado exponencialmente (meia-vida = 5 meses)
-   * - amortecimento phi = 0.82 ao longo do horizonte h = 1..12 convergindo para g12
-   * - banda de incerteza ±1σ baseada na volatilidade mensal histórica da própria série
-   */
+  function quantile(values, q) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    const pos = (sorted.length - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    if (sorted[base + 1] !== undefined) {
+      return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+    }
+    return sorted[base];
+  }
+
+  function median(values) {
+    return quantile(values, 0.5);
+  }
+
   function computeSeriesForecast(seriesMap, sortedMonths, horizon = FORECAST_HORIZON) {
     const prices = [];
     for (const m of sortedMonths) {
@@ -174,13 +197,6 @@
     return `<span class="delta-badge ${cls}"${title}>${arrow}${pctFmt.format(pct)}%</span>`;
   }
 
-  function median(values) {
-    if (!values.length) return null;
-    const sorted = [...values].sort((a, b) => a - b);
-    const mid = Math.floor(sorted.length / 2);
-    return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-  }
-
   function buildIndex(data) {
     const months = Array.from(new Set(data.records.map((r) => r.yearMonth))).sort();
     const monthLabels = new Map();
@@ -265,12 +281,30 @@
       if (thProj) thProj.textContent = `Proj. ${endTarget.label}`;
     }
 
-    const phaseB = data.regionalScopePhaseB;
-    if (phaseB && Array.isArray(phaseB.regions)) {
-      const hubsContainer = document.getElementById("phase-b-hubs");
-      hubsContainer.innerHTML = phaseB.regions
-        .map((r) => `<span class="pill">${r.hub} (${r.state})</span>`)
-        .join("");
+    const reg = data.regionalMarket;
+    const countEl = document.getElementById("reg-nav-count");
+    const regPill = document.getElementById("reg-status-pill");
+    if (reg && Array.isArray(reg.activeListings)) {
+      countEl.textContent = String(reg.activeListings.length);
+      if (reg.updatedAt) {
+        const dtReg = new Date(reg.updatedAt);
+        regPill.textContent = `Última coleta OLX: ${dtReg.toLocaleDateString("pt-BR")} • Teto ${(reg.maxKm || 100000) / 1000}k km`;
+      }
+    } else {
+      countEl.textContent = "0";
+    }
+  }
+
+  function syncMainViewUI() {
+    const isFipe = state.mainView === "fipe";
+    document.getElementById("view-fipe").classList.toggle("is-hidden", !isFipe);
+    document.getElementById("view-regional").classList.toggle("is-hidden", isFipe);
+    document.querySelectorAll("[data-main-view]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.mainView === state.mainView);
+    });
+    const regPill = document.getElementById("reg-status-pill");
+    if (regPill && regPill.textContent) {
+      regPill.style.display = isFipe ? "none" : "inline-flex";
     }
   }
 
@@ -331,6 +365,81 @@
       renderAll();
     });
     yContainer.appendChild(allYearsBtn);
+  }
+
+  function renderRegionalFilterControls(data) {
+    const regions = data.regionalScopePhaseB?.regions || [];
+    const listings = data.regionalMarket?.activeListings || [];
+
+    const hubContainer = document.getElementById("reg-hub-filters");
+    const hubLabel = hubContainer.querySelector(".filter-label");
+    hubContainer.innerHTML = "";
+    hubContainer.appendChild(hubLabel);
+
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "chip" + (state.regHub === "all" ? " active" : "");
+    allBtn.dataset.regHub = "all";
+    allBtn.textContent = `Todos (${listings.length})`;
+    allBtn.addEventListener("click", () => {
+      state.regHub = "all";
+      syncRegionalUI();
+      renderRegionalView(data, cachedIndex);
+    });
+    hubContainer.appendChild(allBtn);
+
+    for (const reg of regions) {
+      const cnt = listings.filter((l) => l.hubId === reg.id).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (state.regHub === reg.id ? " active" : "");
+      btn.dataset.regHub = reg.id;
+      btn.textContent = `${reg.hub} (${cnt})`;
+      btn.addEventListener("click", () => {
+        state.regHub = reg.id;
+        syncRegionalUI();
+        renderRegionalView(data, cachedIndex);
+      });
+      hubContainer.appendChild(btn);
+    }
+
+    const rvContainer = document.getElementById("reg-version-filters");
+    const rvLabel = rvContainer.querySelector(".filter-label");
+    rvContainer.innerHTML = "";
+    rvContainer.appendChild(rvLabel);
+
+    for (const v of data.versions) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (state.regVersions.has(v.id) ? " active" : "");
+      btn.dataset.regVersionId = v.id;
+      btn.innerHTML = `<span class="chip-dot" style="background:${v.color}"></span>${v.shortName}`;
+      btn.addEventListener("click", () => {
+        if (state.regVersions.has(v.id)) {
+          if (state.regVersions.size > 1) state.regVersions.delete(v.id);
+        } else {
+          state.regVersions.add(v.id);
+        }
+        syncRegionalUI();
+        renderRegionalView(data, cachedIndex);
+      });
+      rvContainer.appendChild(btn);
+    }
+  }
+
+  function syncRegionalUI() {
+    document.querySelectorAll("#reg-hub-filters .chip[data-reg-hub]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.regHub === state.regHub);
+    });
+    document.querySelectorAll("#reg-version-filters .chip[data-reg-version-id]").forEach((btn) => {
+      btn.classList.toggle("active", state.regVersions.has(btn.dataset.regVersionId));
+    });
+    document.querySelectorAll("#reg-km-selector button").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.maxKm) === state.regMaxKm);
+    });
+    document.querySelectorAll("#reg-y-selector button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.regY === state.regYAxis);
+    });
   }
 
   function syncFilterUI() {
@@ -481,9 +590,7 @@
     const sliceMonths = index.months.slice(-state.windowMonths);
     const histLen = sliceMonths.length;
     const histLabels = sliceMonths.map((m) => index.monthLabels.get(m) || m);
-    const projLabels = state.showProjection
-      ? index.futureMonths.map((f) => f.label)
-      : [];
+    const projLabels = state.showProjection ? index.futureMonths.map((f) => f.label) : [];
     const labels = [...histLabels, ...projLabels];
 
     const datasets = [];
@@ -513,9 +620,7 @@
         const baseDash = YEAR_DASH_PATTERNS[yr] || [];
         const projColor = hexToRgba(v.color, 0.65);
 
-        const pointBgColors = seriesValues.map((_, idx) =>
-          idx >= histLen ? "#0b1120" : v.color
-        );
+        const pointBgColors = seriesValues.map((_, idx) => (idx >= histLen ? "#0b1120" : v.color));
         const pointRadii = seriesValues.map((_, idx) => {
           if (idx === histLen - 1 && state.showProjection) return 3.5;
           if (idx >= histLen) return idx === seriesValues.length - 1 ? 3.2 : 2;
@@ -626,9 +731,7 @@
                   const fcPoint = context.dataset.forecastMeta?.[idx - dsHistLen];
                   if (fcPoint) {
                     const mainTxt =
-                      state.metric === "brl"
-                        ? brlFmt.format(fcPoint.price)
-                        : `${pctFmt.format(val)}%`;
+                      state.metric === "brl" ? brlFmt.format(fcPoint.price) : `${pctFmt.format(val)}%`;
                     return ` ${context.dataset.label}: ${mainTxt} (${pctFmt.format(fcPoint.pctFromCurrent)}% vs. atual | faixa ${brlFmt.format(fcPoint.low)}–${brlFmt.format(fcPoint.high)})`;
                   }
                 }
@@ -1050,7 +1153,412 @@
       .join("");
   }
 
+  /* ==================== ETAPA 2: MERCADO REGIONAL (PB / PE) ==================== */
+
+  function renderRegionalView(data, index) {
+    const reg = data.regionalMarket;
+    const regions = data.regionalScopePhaseB?.regions || [];
+    if (!reg || !Array.isArray(reg.activeListings)) {
+      return;
+    }
+
+    const latestMonth = index.months[index.months.length - 1];
+
+    // Recalcula fipePrice / diff contra a FIPE mais recente caso a FIPE tenha atualizado após a coleta
+    const enriched = reg.activeListings.map((ad) => {
+      const curFipe = index.bySeries.get(`${ad.versionId}|${ad.year}`)?.get(latestMonth)?.price || ad.fipePrice;
+      const diffBrl = Math.round(ad.price - curFipe);
+      const diffPct = Number((((ad.price - curFipe) / curFipe) * 100).toFixed(2));
+      return {
+        ...ad,
+        fipePrice: curFipe,
+        diffBrl,
+        diffPct
+      };
+    });
+
+    const filtered = enriched.filter((ad) => {
+      if (state.regHub !== "all" && ad.hubId !== state.regHub) return false;
+      if (!state.regVersions.has(ad.versionId)) return false;
+      if (ad.km > state.regMaxKm) return false;
+      return true;
+    });
+
+    // 1. KPIs Regionais
+    document.getElementById("reg-kpi-count").textContent = `${filtered.length} carros`;
+    document.getElementById("reg-kpi-count-sub").textContent =
+      `De ${enriched.length} anúncios no eixo (teto ${state.regMaxKm / 1000}k km)`;
+
+    if (filtered.length > 0) {
+      const diffs = filtered.map((x) => x.diffPct);
+      const medDiff = median(diffs);
+      const p25 = quantile(diffs, 0.25);
+      const p75 = quantile(diffs, 0.75);
+      document.getElementById("reg-kpi-diff").textContent = `${pctFmt.format(medDiff)}%`;
+      document.getElementById("reg-kpi-diff-sub").textContent =
+        `Quartis P25–P75: ${pctFmt.format(p25)}% a ${pctFmt.format(p75)}%`;
+
+      const kms = filtered.map((x) => x.km);
+      const medKm = Math.round(median(kms));
+      const minKm = Math.min(...kms);
+      document.getElementById("reg-kpi-km").textContent = `${kmFmt.format(medKm)} km`;
+      document.getElementById("reg-kpi-km-sub").textContent = `Menor km: ${kmFmt.format(minKm)} km`;
+
+      const best = [...filtered].sort((a, b) => a.diffPct - b.diffPct)[0];
+      document.getElementById("reg-kpi-best").textContent = `${pctFmt.format(best.diffPct)}%`;
+      document.getElementById("reg-kpi-best-sub").innerHTML =
+        `<a class="ad-link" href="${best.url}" target="_blank" rel="noopener">${best.versionName} ${best.year} • ${brlFmt.format(best.price)} (${Math.round(best.km / 1000)}k km, ${best.hubName}) ↗</a>`;
+    } else {
+      ["reg-kpi-diff", "reg-kpi-km", "reg-kpi-best"].forEach(
+        (id) => (document.getElementById(id).textContent = "—")
+      );
+      ["reg-kpi-diff-sub", "reg-kpi-km-sub", "reg-kpi-best-sub"].forEach(
+        (id) => (document.getElementById(id).textContent = "Sem anúncios neste filtro")
+      );
+    }
+
+    // 2. Hub Comparison Cards
+    const hubGrid = document.getElementById("reg-hub-cards");
+    hubGrid.innerHTML = regions
+      .map((r) => {
+        const sub = enriched.filter(
+          (ad) => ad.hubId === r.id && state.regVersions.has(ad.versionId) && ad.km <= state.regMaxKm
+        );
+        const mDiff = sub.length ? median(sub.map((x) => x.diffPct)) : null;
+        const mKm = sub.length ? Math.round(median(sub.map((x) => x.km))) : null;
+        const mPrice = sub.length ? Math.round(median(sub.map((x) => x.price))) : null;
+        const isActive = state.regHub === r.id;
+
+        return `
+          <div class="hub-card${isActive ? " active" : ""}" data-hub-card="${r.id}">
+            <div class="hub-card-top">
+              <span class="hub-card-name">${r.hub} (${r.state})</span>
+              ${mDiff !== null ? formatDeltaBadge(mDiff) : '<span class="delta-badge delta-flat">0 carros</span>'}
+            </div>
+            <div class="hub-card-metrics">
+              <span><strong>${sub.length}</strong> anúncio(s)</span>
+              ${mPrice !== null ? `<span>Mediana: <strong>${brlFmt.format(mPrice)}</strong></span>` : ""}
+              ${mKm !== null ? `<span>Km: <strong>${Math.round(mKm / 1000)}k km</strong></span>` : ""}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    hubGrid.querySelectorAll("[data-hub-card]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const clickedId = card.dataset.hubCard;
+        state.regHub = state.regHub === clickedId ? "all" : clickedId;
+        syncRegionalUI();
+        renderRegionalView(data, index);
+      });
+    });
+
+    // 3. Scatter Chart: Preço / % FIPE x Quilometragem
+    renderRegionalScatter(data, filtered);
+
+    // 4. Tabela Ordenável de Anúncios
+    const tbody = document.querySelector("#regional-table tbody");
+    const sortedAds = [...filtered].sort((a, b) => {
+      const va = a[state.regSortKey];
+      const vb = b[state.regSortKey];
+      let cmp = 0;
+      if (typeof va === "string") cmp = va.localeCompare(vb);
+      else cmp = va - vb;
+      return state.regSortDir === "asc" ? cmp : -cmp;
+    });
+
+    tbody.innerHTML = sortedAds.length
+      ? sortedAds
+          .map((ad) => {
+            const v = index.versionMap.get(ad.versionId);
+            const locSub = ad.neighbourhood ? `${ad.city} • ${ad.neighbourhood}` : ad.city;
+            return `
+              <tr>
+                <td>
+                  <span class="version-tag">
+                    <span class="chip-dot" style="background:${v?.color || "#38bdf8"}"></span>
+                    ${ad.versionName}
+                  </span>
+                </td>
+                <td class="num"><strong>${ad.year}</strong></td>
+                <td>
+                  <div>${ad.hubName} (${ad.uf})</div>
+                  <div class="city-sub">${locSub}</div>
+                </td>
+                <td class="num">${kmFmt.format(ad.km)} km</td>
+                <td class="num"><strong>${brlFmt.format(ad.price)}</strong></td>
+                <td class="num">${brlFmt.format(ad.fipePrice)}</td>
+                <td class="num">${ad.diffBrl > 0 ? "+" : ""}${brlFmt.format(ad.diffBrl)}</td>
+                <td class="num">${formatDeltaBadge(ad.diffPct, ad.diffBrl)}</td>
+                <td class="num">
+                  <a class="ad-link" href="${ad.url}" target="_blank" rel="noopener">Abrir ↗</a>
+                </td>
+              </tr>
+            `;
+          })
+          .join("")
+      : `<tr><td colspan="9" class="empty-state">Nenhum anúncio encontrado para os filtros selecionados.</td></tr>`;
+
+    // 5. Histórico de Snapshots Regionais
+    renderRegionalHistory(reg);
+  }
+
+  function renderRegionalScatter(data, listings) {
+    const datasets = [];
+    for (const v of data.versions) {
+      const sub = listings.filter((ad) => ad.versionId === v.id);
+      if (!sub.length) continue;
+
+      datasets.push({
+        label: v.shortName,
+        data: sub.map((ad) => ({
+          x: ad.km,
+          y: state.regYAxis === "pct" ? ad.diffPct : ad.price,
+          ad
+        })),
+        backgroundColor: hexToRgba(v.color, 0.82),
+        borderColor: v.color,
+        borderWidth: 1.5,
+        pointRadius: 6,
+        pointHoverRadius: 8
+      });
+    }
+
+    const fipeZeroLinePlugin = {
+      id: "fipeZeroLine",
+      beforeDatasetsDraw(chart) {
+        if (state.regYAxis !== "pct") return;
+        const yScale = chart.scales.y;
+        const area = chart.chartArea;
+        if (!yScale || !area) return;
+
+        const yZero = yScale.getPixelForValue(0);
+        if (!Number.isFinite(yZero)) return;
+
+        const { ctx } = chart;
+        ctx.save();
+
+        // Faixa sutil verde abaixo da linha 0% (abaixo da FIPE)
+        if (yZero < area.bottom) {
+          const topFill = Math.max(area.top, yZero);
+          ctx.fillStyle = "rgba(16, 185, 129, 0.045)";
+          ctx.fillRect(area.left, topFill, area.right - area.left, area.bottom - topFill);
+        }
+
+        if (yZero >= area.top && yZero <= area.bottom) {
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.65)";
+          ctx.lineWidth = 1.3;
+          ctx.moveTo(area.left, yZero);
+          ctx.lineTo(area.right, yZero);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = "rgba(16, 185, 129, 0.9)";
+          ctx.font = "700 10px Inter, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText("0% = LINHA FIPE (ABAIXO = DESCONTO)", area.right - 8, yZero - 6);
+        }
+
+        ctx.restore();
+      }
+    };
+
+    const ctx = document.getElementById("regional-scatter-chart").getContext("2d");
+    if (state.regScatterChart) {
+      state.regScatterChart.destroy();
+    }
+
+    state.regScatterChart = new Chart(ctx, {
+      type: "scatter",
+      data: { datasets },
+      plugins: [fipeZeroLinePlugin],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        onClick(_evt, elements) {
+          if (!elements.length) return;
+          const el = elements[0];
+          const pt = datasets[el.datasetIndex]?.data?.[el.index];
+          if (pt?.ad?.url) {
+            window.open(pt.ad.url, "_blank", "noopener");
+          }
+        },
+        onHover(evt, elements) {
+          const target = evt?.native?.target;
+          if (target) {
+            target.style.cursor = elements.length ? "pointer" : "default";
+          }
+        },
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: {
+              color: "#cbd5e1",
+              boxWidth: 12,
+              padding: 14,
+              font: { size: 11, family: "Inter" }
+            }
+          },
+          tooltip: {
+            backgroundColor: "rgba(15, 23, 42, 0.96)",
+            borderColor: "#334155",
+            borderWidth: 1,
+            titleColor: "#f8fafc",
+            bodyColor: "#e2e8f0",
+            padding: 10,
+            callbacks: {
+              title(items) {
+                const ad = items[0]?.raw?.ad;
+                if (!ad) return "";
+                return `${ad.versionName} (${ad.year}) — ${ad.hubName}/${ad.uf}`;
+              },
+              label(context) {
+                const ad = context.raw?.ad;
+                if (!ad) return "";
+                const loc = ad.neighbourhood ? `${ad.city} (${ad.neighbourhood})` : ad.city;
+                return [
+                  ` Preço pedido: ${brlFmt.format(ad.price)} (${pctFmt.format(ad.diffPct)}% vs. FIPE ${brlFmt.format(ad.fipePrice)})`,
+                  ` Quilometragem: ${kmFmt.format(ad.km)} km • ${loc}`,
+                  ` Clique no ponto para abrir o anúncio na OLX`
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 20000,
+            max: state.regMaxKm + 2000,
+            grid: { color: "rgba(51, 65, 85, 0.25)" },
+            ticks: {
+              color: "#94a3b8",
+              font: { size: 11 },
+              callback: (val) => `${Math.round(val / 1000)}k km`
+            }
+          },
+          y: {
+            grid: { color: "rgba(51, 65, 85, 0.3)" },
+            ticks: {
+              color: "#94a3b8",
+              font: { size: 11 },
+              callback(val) {
+                if (state.regYAxis === "pct") return `${pctFmt.format(val)}%`;
+                return `R$ ${Math.round(val / 1000)}k`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderRegionalHistory(reg) {
+    const container = document.getElementById("regional-history-container");
+    const snaps = reg.snapshots || [];
+    if (!snaps.length) {
+      container.innerHTML = '<div class="empty-state">Nenhuma coleta regional registrada.</div>';
+      return;
+    }
+
+    const rowsHtml = [...snaps]
+      .reverse()
+      .map((s) => {
+        const jp = s.byHub?.["joao-pessoa"];
+        const cg = s.byHub?.["campina-grande"];
+        const rec = s.byHub?.["recife"];
+        return `
+          <tr>
+            <td><strong>${s.date.split("-").reverse().join("/")}</strong></td>
+            <td>${s.source || "OLX"}</td>
+            <td class="num"><strong>${s.totalAds}</strong></td>
+            <td class="num">${s.medianPrice ? brlFmt.format(s.medianPrice) : "—"}</td>
+            <td class="num">${s.medianKm ? `${kmFmt.format(s.medianKm)} km` : "—"}</td>
+            <td class="num">${formatDeltaBadge(s.medianDiffPct)}</td>
+            <td class="num">${jp?.count ?? 0} (${jp?.medianDiffPct !== null && jp?.medianDiffPct !== undefined ? `${pctFmt.format(jp.medianDiffPct)}%` : "—"})</td>
+            <td class="num">${cg?.count ?? 0} (${cg?.medianDiffPct !== null && cg?.medianDiffPct !== undefined ? `${pctFmt.format(cg.medianDiffPct)}%` : "—"})</td>
+            <td class="num">${rec?.count ?? 0} (${rec?.medianDiffPct !== null && rec?.medianDiffPct !== undefined ? `${pctFmt.format(rec.medianDiffPct)}%` : "—"})</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Coleta</th>
+              <th>Fonte</th>
+              <th class="num">Anúncios</th>
+              <th class="num">Preço Mediano</th>
+              <th class="num">Km Mediana</th>
+              <th class="num">Mediana vs. FIPE</th>
+              <th class="num">João Pessoa</th>
+              <th class="num">Campina Grande</th>
+              <th class="num">Recife</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function exportCsv(data) {
+    if (state.mainView === "regional" && data.regionalMarket?.activeListings?.length) {
+      const header = [
+        "id_anuncio",
+        "fonte",
+        "polo",
+        "cidade",
+        "bairro",
+        "uf",
+        "versao",
+        "ano_modelo",
+        "km",
+        "preco_pedido_brl",
+        "preco_fipe_brl",
+        "diferenca_brl",
+        "diferenca_pct",
+        "url"
+      ].join(",");
+
+      const lines = data.regionalMarket.activeListings.map((ad) =>
+        [
+          ad.id,
+          ad.source,
+          `"${ad.hubName}"`,
+          `"${ad.city}"`,
+          `"${ad.neighbourhood}"`,
+          ad.uf,
+          `"${ad.versionName}"`,
+          ad.year,
+          ad.km,
+          ad.price,
+          ad.fipePrice,
+          ad.diffBrl,
+          ad.diffPct,
+          `"${ad.url}"`
+        ].join(",")
+      );
+
+      const blob = new Blob(["\uFEFF" + [header, ...lines].join("\n")], {
+        type: "text/csv;charset=utf-8;"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `civic_g10_regional_pb_pe_${data.regionalMarket.latestDate || "atual"}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      return;
+    }
+
     const versionMap = new Map(data.versions.map((v) => [v.id, v]));
     const header = [
       "mes_referencia",
@@ -1112,9 +1620,25 @@
       renderComparator(state.data, cachedIndex);
     }
     renderDetailTable(rows);
+    if (state.mainView === "regional") {
+      renderRegionalView(state.data, cachedIndex);
+    }
   }
 
   function bindEvents() {
+    // Main View Tabs (FIPE vs Regional)
+    document.querySelectorAll("[data-main-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mainView = btn.dataset.mainView;
+        syncMainViewUI();
+        if (state.mainView === "regional") {
+          renderRegionalView(state.data, cachedIndex);
+        } else {
+          renderChart(state.data, cachedIndex);
+        }
+      });
+    });
+
     document.getElementById("btn-all-versions").addEventListener("click", () => {
       state.data.versions.forEach((v) => state.selectedVersions.add(v.id));
       syncFilterUI();
@@ -1235,6 +1759,42 @@
       });
     });
 
+    // Regional Events
+    document.getElementById("btn-reg-all-versions").addEventListener("click", () => {
+      state.data.versions.forEach((v) => state.regVersions.add(v.id));
+      syncRegionalUI();
+      renderRegionalView(state.data, cachedIndex);
+    });
+
+    document.querySelectorAll("#reg-km-selector button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.regMaxKm = Number(btn.dataset.maxKm);
+        syncRegionalUI();
+        renderRegionalView(state.data, cachedIndex);
+      });
+    });
+
+    document.querySelectorAll("#reg-y-selector button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.regYAxis = btn.dataset.regY;
+        syncRegionalUI();
+        renderRegionalView(state.data, cachedIndex);
+      });
+    });
+
+    document.querySelectorAll("#regional-table th.sortable-reg").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.regSort;
+        if (state.regSortKey === key) {
+          state.regSortDir = state.regSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.regSortKey = key;
+          state.regSortDir = "asc";
+        }
+        renderRegionalView(state.data, cachedIndex);
+      });
+    });
+
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       exportCsv(state.data);
     });
@@ -1244,15 +1804,20 @@
     try {
       const data = await loadData();
       state.data = data;
-      data.versions.forEach((v) => state.selectedVersions.add(v.id));
+      data.versions.forEach((v) => {
+        state.selectedVersions.add(v.id);
+        state.regVersions.add(v.id);
+      });
       state.selectedYears = new Set(ALL_YEARS);
 
       cachedIndex = buildIndex(data);
       renderHeader(data, cachedIndex);
       renderFilterControls(data);
+      renderRegionalFilterControls(data);
       populateComparatorSelects(data, cachedIndex);
       renderTrimLadder(data);
       bindEvents();
+      syncMainViewUI();
       syncGuideUI();
       renderAll();
     } catch (err) {

@@ -28,6 +28,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 const CATALOG_PATH = path.join(ROOT_DIR, "config", "catalog.json");
 const SPECS_PATH = path.join(ROOT_DIR, "config", "specs_g10.json");
+const REGIONAL_MARKET_PATH = path.join(ROOT_DIR, "data", "regional_market.json");
 const HISTORY_JSON_PATH = path.join(ROOT_DIR, "data", "fipe_history.json");
 const HISTORY_CSV_PATH = path.join(ROOT_DIR, "data", "fipe_history.csv");
 const DOCS_JSON_PATH = path.join(ROOT_DIR, "docs", "data.json");
@@ -378,6 +379,13 @@ async function saveOutputs({ catalog, recordMap, versionMap, versionByFipe, upda
     // Opcional caso specs_g10.json ainda não exista
   }
 
+  let regionalMarket = null;
+  try {
+    regionalMarket = JSON.parse(await fs.readFile(REGIONAL_MARKET_PATH, "utf8"));
+  } catch {
+    // Opcional caso nenhuma coleta regional tenha sido executada ainda
+  }
+
   const dashboardBundle = {
     meta: {
       project: catalog.project,
@@ -392,6 +400,7 @@ async function saveOutputs({ catalog, recordMap, versionMap, versionByFipe, upda
     versions: catalog.versions,
     specs,
     regionalScopePhaseB: catalog.regionalScopePhaseB,
+    regionalMarket,
     records: sortedRecords
   };
 

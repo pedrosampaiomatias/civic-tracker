@@ -64,6 +64,10 @@ npm run rebuild
 
 ---
 
-## Próximo Passo Planejado: Fase B (Mercado Regional PB/PE)
+## Etapa 2 Ativa: Mercado Regional PB/PE (Coleta Sob Demanda)
 
-A Tabela FIPE (Fase A) fornece a curva oficial de referência nacional. O arquivo `config/catalog.json` já define o corredor regional de compra (**João Pessoa, Campina Grande e Recife**) e filtros de exclusão (`blindado`, `leilão`, `sinistro`, `repasse`, `si`) para futura adição de um coletor de anúncios reais comparando **Mediana Regional vs. Tabela FIPE**.
+O painel conta com uma segunda aba dedicada (**Mercado Regional: João Pessoa • Campina Grande • Recife**) que cruza os anúncios reais da **OLX** (com teto de `100.000 km` e sem teto de preço) contra a **Tabela FIPE vigente**:
+
+* `data/regional_raw_latest.json` — Última captura bruta de anúncios da OLX (PB e Grande Recife).
+* `scripts/ingest-regional.mjs` (`npm run ingest:regional`) — Filtra estritamente pelos municípios dos 3 polos (`João Pessoa`, `Campina Grande` e `Recife / RMR`), descarta palavras-chave indesejadas (`blindado`, `leilão`, `sinistro`, `repasse`, `si`), deduplica o mesmo carro físico anunciado mais de uma vez, calcula o ágio/deságio (`R$` e `%`) frente à FIPE e acumula um **histórico temporal de snapshots** em `data/regional_market.json`.
+* Para atualizar os anúncios sob demanda, basta pedir uma nova varredura aqui no Antigravity (ou atualizar `data/regional_raw_latest.json` e rodar `npm run ingest:regional`) e publicar com `git push`.
