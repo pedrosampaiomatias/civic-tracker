@@ -263,13 +263,14 @@ async function fetchLatestViaParallelumV1(version, year, fuelCode) {
  * Consulta histórica profunda (>3 meses atrás) via endpoint direto da FIPE (requer IP não bloqueado pela Cloudflare).
  */
 async function fetchHistoricalViaDirectFipe(catalog, ref, version, year) {
+  const vFuel = version.codigoTipoCombustivel ?? catalog.fipeDefaults.codigoTipoCombustivel;
   const payload = {
     codigoTabelaReferencia: ref.refCode,
     codigoTipoVeiculo: catalog.fipeDefaults.codigoTipoVeiculo,
     codigoMarca: catalog.fipeDefaults.codigoMarca,
     codigoModelo: version.codigoModelo,
-    ano: `${year}-${catalog.fipeDefaults.codigoTipoCombustivel}`,
-    codigoTipoCombustivel: catalog.fipeDefaults.codigoTipoCombustivel,
+    ano: `${year}-${vFuel}`,
+    codigoTipoCombustivel: vFuel,
     anoModelo: year,
     tipoVeiculo: catalog.fipeDefaults.tipoVeiculo,
     tipoConsulta: "tradicional"
@@ -503,15 +504,16 @@ async function main() {
 
       for (let i = 0; i < recentCarsNeeded.length; i++) {
         const { version, year, missingRecentRefs } = recentCarsNeeded[i];
+        const vFuel = version.codigoTipoCombustivel ?? fuelCode;
         let historyByMonth = null;
 
         try {
-          historyByMonth = await fetchRecentViaParallelumV2(version, year, fuelCode);
+          historyByMonth = await fetchRecentViaParallelumV2(version, year, vFuel);
         } catch (err) {
           console.warn(
             `  [Aviso] Parallelum v2 falhou para ${version.shortName} ${year} (${err.message}). Tentando fallback v1...`
           );
-          const v1Latest = await fetchLatestViaParallelumV1(version, year, fuelCode);
+          const v1Latest = await fetchLatestViaParallelumV1(version, year, vFuel);
           const matchingRef = allRefs.find((r) => r.yearMonth === v1Latest.yearMonth);
           historyByMonth = new Map([
             [

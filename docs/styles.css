@@ -838,6 +838,11 @@ tr:hover td {
   color: #c4b5fd;
 }
 
+.scope-touring {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+}
+
 .timeline-empty-note {
   font-size: 0.76rem;
   font-style: italic;
@@ -1039,20 +1044,8 @@ tr:hover td {
 /* Trim Ladder */
 .ladder-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 0.85rem;
-}
-
-@media (max-width: 1050px) {
-  .ladder-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .ladder-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .ladder-card {

@@ -1,11 +1,11 @@
 {
   "project": "Monitor Honda Civic G10",
-  "generation": "G10 (10ª Geração — 2.0 Flex Aspirado)",
-  "updatedAt": "2026-12-08T02:23:41.528Z",
+  "generation": "G10 (10ª Geração — 2.0 Flex & 1.5 Turbo)",
+  "updatedAt": "2026-12-16T02:00:11.628Z",
   "latestYearMonth": "2026-12",
   "latestRefCode": 340,
   "totalMonths": 24,
-  "totalRecords": 480,
+  "totalRecords": 600,
   "records": [
     {
       "yearMonth": "2025-01",
@@ -208,6 +208,56 @@
       "priceFormatted": "R$ 127.463,00"
     },
     {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 116931,
+      "priceFormatted": "R$ 116.931,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 122507,
+      "priceFormatted": "R$ 122.507,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 128732,
+      "priceFormatted": "R$ 128.732,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137256,
+      "priceFormatted": "R$ 137.256,00"
+    },
+    {
+      "yearMonth": "2025-01",
+      "monthLabel": "Jan/25",
+      "refCode": 317,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 151452,
+      "priceFormatted": "R$ 151.452,00"
+    },
+    {
       "yearMonth": "2025-02",
       "monthLabel": "Fev/25",
       "refCode": 318,
@@ -406,6 +456,56 @@
       "year": 2021,
       "price": 127396,
       "priceFormatted": "R$ 127.396,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 117673,
+      "priceFormatted": "R$ 117.673,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 122571,
+      "priceFormatted": "R$ 122.571,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 127920,
+      "priceFormatted": "R$ 127.920,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138998,
+      "priceFormatted": "R$ 138.998,00"
+    },
+    {
+      "yearMonth": "2025-02",
+      "monthLabel": "Fev/25",
+      "refCode": 318,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149619,
+      "priceFormatted": "R$ 149.619,00"
     },
     {
       "yearMonth": "2025-03",
@@ -608,6 +708,56 @@
       "priceFormatted": "R$ 128.322,00"
     },
     {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 117569,
+      "priceFormatted": "R$ 117.569,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123278,
+      "priceFormatted": "R$ 123.278,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 128050,
+      "priceFormatted": "R$ 128.050,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 139433,
+      "priceFormatted": "R$ 139.433,00"
+    },
+    {
+      "yearMonth": "2025-03",
+      "monthLabel": "Mar/25",
+      "refCode": 319,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150620,
+      "priceFormatted": "R$ 150.620,00"
+    },
+    {
       "yearMonth": "2025-04",
       "monthLabel": "Abr/25",
       "refCode": 320,
@@ -806,6 +956,56 @@
       "year": 2021,
       "price": 128427,
       "priceFormatted": "R$ 128.427,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 117661,
+      "priceFormatted": "R$ 117.661,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123409,
+      "priceFormatted": "R$ 123.409,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 129151,
+      "priceFormatted": "R$ 129.151,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 139189,
+      "priceFormatted": "R$ 139.189,00"
+    },
+    {
+      "yearMonth": "2025-04",
+      "monthLabel": "Abr/25",
+      "refCode": 320,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 153249,
+      "priceFormatted": "R$ 153.249,00"
     },
     {
       "yearMonth": "2025-05",
@@ -1008,6 +1208,56 @@
       "priceFormatted": "R$ 128.374,00"
     },
     {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 118154,
+      "priceFormatted": "R$ 118.154,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123447,
+      "priceFormatted": "R$ 123.447,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130821,
+      "priceFormatted": "R$ 130.821,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 140123,
+      "priceFormatted": "R$ 140.123,00"
+    },
+    {
+      "yearMonth": "2025-05",
+      "monthLabel": "Mai/25",
+      "refCode": 321,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150430,
+      "priceFormatted": "R$ 150.430,00"
+    },
+    {
       "yearMonth": "2025-06",
       "monthLabel": "Jun/25",
       "refCode": 322,
@@ -1206,6 +1456,56 @@
       "year": 2021,
       "price": 128152,
       "priceFormatted": "R$ 128.152,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 117697,
+      "priceFormatted": "R$ 117.697,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124483,
+      "priceFormatted": "R$ 124.483,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130052,
+      "priceFormatted": "R$ 130.052,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 140770,
+      "priceFormatted": "R$ 140.770,00"
+    },
+    {
+      "yearMonth": "2025-06",
+      "monthLabel": "Jun/25",
+      "refCode": 322,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 151356,
+      "priceFormatted": "R$ 151.356,00"
     },
     {
       "yearMonth": "2025-07",
@@ -1408,6 +1708,56 @@
       "priceFormatted": "R$ 128.178,00"
     },
     {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 118654,
+      "priceFormatted": "R$ 118.654,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124426,
+      "priceFormatted": "R$ 124.426,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131188,
+      "priceFormatted": "R$ 131.188,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 140342,
+      "priceFormatted": "R$ 140.342,00"
+    },
+    {
+      "yearMonth": "2025-07",
+      "monthLabel": "Jul/25",
+      "refCode": 323,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 148845,
+      "priceFormatted": "R$ 148.845,00"
+    },
+    {
       "yearMonth": "2025-08",
       "monthLabel": "Ago/25",
       "refCode": 324,
@@ -1606,6 +1956,56 @@
       "year": 2021,
       "price": 128181,
       "priceFormatted": "R$ 128.181,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119791,
+      "priceFormatted": "R$ 119.791,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 125215,
+      "priceFormatted": "R$ 125.215,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130950,
+      "priceFormatted": "R$ 130.950,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 141639,
+      "priceFormatted": "R$ 141.639,00"
+    },
+    {
+      "yearMonth": "2025-08",
+      "monthLabel": "Ago/25",
+      "refCode": 324,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150716,
+      "priceFormatted": "R$ 150.716,00"
     },
     {
       "yearMonth": "2025-09",
@@ -1808,6 +2208,56 @@
       "priceFormatted": "R$ 129.045,00"
     },
     {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119557,
+      "priceFormatted": "R$ 119.557,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 125435,
+      "priceFormatted": "R$ 125.435,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131228,
+      "priceFormatted": "R$ 131.228,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 140621,
+      "priceFormatted": "R$ 140.621,00"
+    },
+    {
+      "yearMonth": "2025-09",
+      "monthLabel": "Set/25",
+      "refCode": 325,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150686,
+      "priceFormatted": "R$ 150.686,00"
+    },
+    {
       "yearMonth": "2025-10",
       "monthLabel": "Out/25",
       "refCode": 326,
@@ -2006,6 +2456,56 @@
       "year": 2021,
       "price": 128502,
       "priceFormatted": "R$ 128.502,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 118716,
+      "priceFormatted": "R$ 118.716,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 121684,
+      "priceFormatted": "R$ 121.684,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131409,
+      "priceFormatted": "R$ 131.409,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 135877,
+      "priceFormatted": "R$ 135.877,00"
+    },
+    {
+      "yearMonth": "2025-10",
+      "monthLabel": "Out/25",
+      "refCode": 326,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149332,
+      "priceFormatted": "R$ 149.332,00"
     },
     {
       "yearMonth": "2025-11",
@@ -2208,6 +2708,56 @@
       "priceFormatted": "R$ 129.273,00"
     },
     {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120163,
+      "priceFormatted": "R$ 120.163,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 125412,
+      "priceFormatted": "R$ 125.412,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130599,
+      "priceFormatted": "R$ 130.599,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 133864,
+      "priceFormatted": "R$ 133.864,00"
+    },
+    {
+      "yearMonth": "2025-11",
+      "monthLabel": "Nov/25",
+      "refCode": 327,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150763,
+      "priceFormatted": "R$ 150.763,00"
+    },
+    {
       "yearMonth": "2025-12",
       "monthLabel": "Dez/25",
       "refCode": 328,
@@ -2406,6 +2956,56 @@
       "year": 2021,
       "price": 129251,
       "priceFormatted": "R$ 129.251,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119307,
+      "priceFormatted": "R$ 119.307,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123499,
+      "priceFormatted": "R$ 123.499,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131206,
+      "priceFormatted": "R$ 131.206,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138549,
+      "priceFormatted": "R$ 138.549,00"
+    },
+    {
+      "yearMonth": "2025-12",
+      "monthLabel": "Dez/25",
+      "refCode": 328,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150983,
+      "priceFormatted": "R$ 150.983,00"
     },
     {
       "yearMonth": "2026-01",
@@ -2608,6 +3208,56 @@
       "priceFormatted": "R$ 129.243,00"
     },
     {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120295,
+      "priceFormatted": "R$ 120.295,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 125312,
+      "priceFormatted": "R$ 125.312,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 129416,
+      "priceFormatted": "R$ 129.416,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137217,
+      "priceFormatted": "R$ 137.217,00"
+    },
+    {
+      "yearMonth": "2026-01",
+      "monthLabel": "Jan/26",
+      "refCode": 329,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150778,
+      "priceFormatted": "R$ 150.778,00"
+    },
+    {
       "yearMonth": "2026-02",
       "monthLabel": "Fev/26",
       "refCode": 330,
@@ -2806,6 +3456,56 @@
       "year": 2021,
       "price": 129278,
       "priceFormatted": "R$ 129.278,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120279,
+      "priceFormatted": "R$ 120.279,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124587,
+      "priceFormatted": "R$ 124.587,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 129467,
+      "priceFormatted": "R$ 129.467,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137411,
+      "priceFormatted": "R$ 137.411,00"
+    },
+    {
+      "yearMonth": "2026-02",
+      "monthLabel": "Fev/26",
+      "refCode": 330,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149793,
+      "priceFormatted": "R$ 149.793,00"
     },
     {
       "yearMonth": "2026-03",
@@ -3008,6 +3708,56 @@
       "priceFormatted": "R$ 128.455,00"
     },
     {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119976,
+      "priceFormatted": "R$ 119.976,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124872,
+      "priceFormatted": "R$ 124.872,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130365,
+      "priceFormatted": "R$ 130.365,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138292,
+      "priceFormatted": "R$ 138.292,00"
+    },
+    {
+      "yearMonth": "2026-03",
+      "monthLabel": "Mar/26",
+      "refCode": 331,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 148815,
+      "priceFormatted": "R$ 148.815,00"
+    },
+    {
       "yearMonth": "2026-04",
       "monthLabel": "Abr/26",
       "refCode": 332,
@@ -3206,6 +3956,56 @@
       "year": 2021,
       "price": 128181,
       "priceFormatted": "R$ 128.181,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120586,
+      "priceFormatted": "R$ 120.586,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124087,
+      "priceFormatted": "R$ 124.087,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130342,
+      "priceFormatted": "R$ 130.342,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138063,
+      "priceFormatted": "R$ 138.063,00"
+    },
+    {
+      "yearMonth": "2026-04",
+      "monthLabel": "Abr/26",
+      "refCode": 332,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149451,
+      "priceFormatted": "R$ 149.451,00"
     },
     {
       "yearMonth": "2026-05",
@@ -3408,6 +4208,56 @@
       "priceFormatted": "R$ 128.246,00"
     },
     {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120375,
+      "priceFormatted": "R$ 120.375,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 124048,
+      "priceFormatted": "R$ 124.048,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 130599,
+      "priceFormatted": "R$ 130.599,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138042,
+      "priceFormatted": "R$ 138.042,00"
+    },
+    {
+      "yearMonth": "2026-05",
+      "monthLabel": "Mai/26",
+      "refCode": 333,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150046,
+      "priceFormatted": "R$ 150.046,00"
+    },
+    {
       "yearMonth": "2026-06",
       "monthLabel": "Jun/26",
       "refCode": 334,
@@ -3606,6 +4456,56 @@
       "year": 2021,
       "price": 127706,
       "priceFormatted": "R$ 127.706,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120929,
+      "priceFormatted": "R$ 120.929,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123953,
+      "priceFormatted": "R$ 123.953,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131307,
+      "priceFormatted": "R$ 131.307,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138759,
+      "priceFormatted": "R$ 138.759,00"
+    },
+    {
+      "yearMonth": "2026-06",
+      "monthLabel": "Jun/26",
+      "refCode": 334,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 150026,
+      "priceFormatted": "R$ 150.026,00"
     },
     {
       "yearMonth": "2026-07",
@@ -3808,6 +4708,56 @@
       "priceFormatted": "R$ 127.568,00"
     },
     {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 120845,
+      "priceFormatted": "R$ 120.845,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123867,
+      "priceFormatted": "R$ 123.867,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131073,
+      "priceFormatted": "R$ 131.073,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137662,
+      "priceFormatted": "R$ 137.662,00"
+    },
+    {
+      "yearMonth": "2026-07",
+      "monthLabel": "Jul/26",
+      "refCode": 335,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149228,
+      "priceFormatted": "R$ 149.228,00"
+    },
+    {
       "yearMonth": "2026-08",
       "monthLabel": "Ago/26",
       "refCode": 336,
@@ -4006,6 +4956,56 @@
       "year": 2021,
       "price": 127385,
       "priceFormatted": "R$ 127.385,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119952,
+      "priceFormatted": "R$ 119.952,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 123434,
+      "priceFormatted": "R$ 123.434,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 131074,
+      "priceFormatted": "R$ 131.074,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 138046,
+      "priceFormatted": "R$ 138.046,00"
+    },
+    {
+      "yearMonth": "2026-08",
+      "monthLabel": "Ago/26",
+      "refCode": 336,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 149480,
+      "priceFormatted": "R$ 149.480,00"
     },
     {
       "yearMonth": "2026-09",
@@ -4208,6 +5208,56 @@
       "priceFormatted": "R$ 126.587,00"
     },
     {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119584,
+      "priceFormatted": "R$ 119.584,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 122819,
+      "priceFormatted": "R$ 122.819,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 129415,
+      "priceFormatted": "R$ 129.415,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137164,
+      "priceFormatted": "R$ 137.164,00"
+    },
+    {
+      "yearMonth": "2026-09",
+      "monthLabel": "Set/26",
+      "refCode": 337,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 147102,
+      "priceFormatted": "R$ 147.102,00"
+    },
+    {
       "yearMonth": "2026-10",
       "monthLabel": "Out/26",
       "refCode": 338,
@@ -4406,6 +5456,56 @@
       "year": 2021,
       "price": 124958,
       "priceFormatted": "R$ 124.958,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 119056,
+      "priceFormatted": "R$ 119.056,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 122255,
+      "priceFormatted": "R$ 122.255,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 128850,
+      "priceFormatted": "R$ 128.850,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137536,
+      "priceFormatted": "R$ 137.536,00"
+    },
+    {
+      "yearMonth": "2026-10",
+      "monthLabel": "Out/26",
+      "refCode": 338,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 146495,
+      "priceFormatted": "R$ 146.495,00"
     },
     {
       "yearMonth": "2026-11",
@@ -4608,6 +5708,56 @@
       "priceFormatted": "R$ 124.505,00"
     },
     {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 118240,
+      "priceFormatted": "R$ 118.240,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 121196,
+      "priceFormatted": "R$ 121.196,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 128043,
+      "priceFormatted": "R$ 128.043,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 137259,
+      "priceFormatted": "R$ 137.259,00"
+    },
+    {
+      "yearMonth": "2026-11",
+      "monthLabel": "Nov/26",
+      "refCode": 339,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 147101,
+      "priceFormatted": "R$ 147.101,00"
+    },
+    {
       "yearMonth": "2026-12",
       "monthLabel": "Dez/26",
       "refCode": 340,
@@ -4806,6 +5956,56 @@
       "year": 2021,
       "price": 123205,
       "priceFormatted": "R$ 123.205,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2017,
+      "price": 117413,
+      "priceFormatted": "R$ 117.413,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2018,
+      "price": 120349,
+      "priceFormatted": "R$ 120.349,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2019,
+      "price": 127241,
+      "priceFormatted": "R$ 127.241,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2020,
+      "price": 134333,
+      "priceFormatted": "R$ 134.333,00"
+    },
+    {
+      "yearMonth": "2026-12",
+      "monthLabel": "Dez/26",
+      "refCode": 340,
+      "versionId": "touring-cvt",
+      "codigoFipe": "014089-9",
+      "year": 2021,
+      "price": 146163,
+      "priceFormatted": "R$ 146.163,00"
     }
   ]
 }

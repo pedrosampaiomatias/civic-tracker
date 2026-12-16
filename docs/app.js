@@ -1162,6 +1162,9 @@
         } else if (preset === "trim-exl") {
           state.selectedVersions = new Set(["exl-cvt"]);
           state.selectedYears = new Set(ALL_YEARS);
+        } else if (preset === "trim-touring") {
+          state.selectedVersions = new Set(["touring-cvt"]);
+          state.selectedYears = new Set(ALL_YEARS);
         } else if (preset === "all") {
           state.data.versions.forEach((v) => state.selectedVersions.add(v.id));
           state.selectedYears = new Set(ALL_YEARS);

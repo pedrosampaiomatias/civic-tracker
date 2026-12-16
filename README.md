@@ -1,25 +1,26 @@
 # Monitor Honda Civic G10 — Evolução de Preços (FIPE + Preparação Regional PB/PE)
 
-Painel web e coletor automatizado para registrar e comparar a evolução de preços do **Honda Civic G10 (2017–2021)** ao longo do tempo, focado nas versões **2.0 Flex Aspiradas** (*excluindo Touring e Si*).
+Painel web e coletor automatizado para registrar e comparar a evolução de preços do **Honda Civic G10 (2017–2021)** ao longo do tempo, cobrindo todas as versões sedã (**2.0 Flex Aspiradas e Touring 1.5 Turbo**, *excluindo apenas o cupê Si*).
 
 ---
 
-## Versões Mapeadas (20 combinações)
+## Versões Mapeadas (25 combinações)
 
-| Código FIPE | Versão | Câmbio | Anos-Modelo |
-| :--- | :--- | :--- | :--- |
-| `014093-7` | **Civic Sport 2.0 Flex 16V** | Manual | 2017, 2018, 2019 |
-| `014092-9` | **Civic Sport 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
-| `014103-8` | **Civic LX 2.0 Flex 16V** | CVT (Aut.) | 2020, 2021 |
-| `014091-0` | **Civic EX 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
-| `014090-2` | **Civic EXL 2.0 Flex 16V** | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| Código FIPE | Versão | Motor / Combustível | Câmbio | Anos-Modelo |
+| :--- | :--- | :--- | :--- | :--- |
+| `014093-7` | **Civic Sport 2.0 16V** | 2.0 Flex | Manual | 2017, 2018, 2019 |
+| `014092-9` | **Civic Sport 2.0 16V** | 2.0 Flex | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| `014103-8` | **Civic LX 2.0 16V** | 2.0 Flex | CVT (Aut.) | 2020, 2021 |
+| `014091-0` | **Civic EX 2.0 16V** | 2.0 Flex | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| `014090-2` | **Civic EXL 2.0 16V** | 2.0 Flex | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
+| `014089-9` | **Civic Touring 1.5 Turbo 16V** | 1.5 Turbo Gasolina | CVT (Aut.) | 2017, 2018, 2019, 2020, 2021 |
 
 ---
 
 ## Estrutura do Repositório
 
 * `config/catalog.json` — Catálogo padronizado de códigos FIPE, anos-modelo e configuração regional da Fase B (`João Pessoa - PB`, `Campina Grande - PB` e `Recife / RMR - PE`).
-* `config/specs_g10.json` — Base estática com a **Linha do Tempo (2017–2021)**, escada de equipamentos entre versões e matriz comparativa de 17 itens técnicos.
+* `config/specs_g10.json` — Base estática com a **Linha do Tempo (2017–2021)**, escada de equipamentos entre versões e matriz comparativa de 22 itens técnicos.
 * `scripts/fetch-fipe.mjs` — Coletor Node.js (zero dependências externas) com controle de taxa, retry automático e checkpoint mensal.
 * `data/fipe_history.json` e `data/fipe_history.csv` — Série histórica consolidada (pronta para Excel / Google Sheets / análises).
 * `docs/` — Painel interativo estático pronto para **GitHub Pages** (também abre localmente dando duplo-clique em `docs/index.html`), incluindo gráficos, matriz degrau de preço, timeline 2017–2021 e comparador *"Vale o Degrau?"* (`Carro A vs. Carro B`).
@@ -65,4 +66,4 @@ npm run rebuild
 
 ## Próximo Passo Planejado: Fase B (Mercado Regional PB/PE)
 
-A Tabela FIPE (Fase A) fornece a curva oficial de referência nacional. O arquivo `config/catalog.json` já define o corredor regional de compra (**João Pessoa, Campina Grande e Recife**) e filtros de exclusão (`blindado`, `leilão`, `sinistro`, `repasse`, `touring`, `si`) para futura adição de um coletor de anúncios reais comparando **Mediana Regional vs. Tabela FIPE**.
+A Tabela FIPE (Fase A) fornece a curva oficial de referência nacional. O arquivo `config/catalog.json` já define o corredor regional de compra (**João Pessoa, Campina Grande e Recife**) e filtros de exclusão (`blindado`, `leilão`, `sinistro`, `repasse`, `si`) para futura adição de um coletor de anúncios reais comparando **Mediana Regional vs. Tabela FIPE**.
