@@ -64,10 +64,10 @@ npm run rebuild
 
 ---
 
-## Etapa 2 Ativa: Mercado Regional PB/PE (Coleta Sob Demanda)
+## Etapa 2 Ativa: Mercado Regional PB/PE/CE (Coleta Sob Demanda)
 
-O painel conta com uma segunda aba dedicada (**Mercado Regional: João Pessoa • Campina Grande • Recife**) que cruza os anúncios reais da **OLX** (com teto de `100.000 km` e sem teto de preço) contra a **Tabela FIPE vigente**:
+O painel conta com uma segunda aba dedicada (**Mercado Regional: João Pessoa • Campina Grande • Recife • Juazeiro do Norte**) que cruza os anúncios reais da **OLX** (com teto de `100.000 km` e sem teto de preço) contra a **Tabela FIPE vigente**:
 
-* `data/regional_raw_latest.json` — Última captura bruta de anúncios da OLX (PB e Grande Recife).
-* `scripts/ingest-regional.mjs` (`npm run ingest:regional`) — Filtra estritamente pelos municípios dos 3 polos (`João Pessoa`, `Campina Grande` e `Recife / RMR`), descarta palavras-chave indesejadas (`blindado`, `leilão`, `sinistro`, `repasse`, `si`), deduplica o mesmo carro físico anunciado mais de uma vez, calcula o ágio/deságio (`R$` e `%`) frente à FIPE e acumula um **histórico temporal de snapshots** em `data/regional_market.json`.
+* `data/regional_raw_latest.json` — Última captura bruta de anúncios da OLX (PB, Grande Recife e Cariri/CE).
+* `scripts/ingest-regional.mjs` (`npm run ingest:regional`) — Filtra estritamente pelos municípios dos 4 polos (`João Pessoa`, `Campina Grande`, `Recife / RMR` e `Juazeiro do Norte / Cariri`), descarta palavras-chave indesejadas (`blindado`, `leilão`, `sinistro`, `repasse`, `si`), deduplica o mesmo carro físico anunciado mais de uma vez, detecta quedas de preço em anúncios recorrentes, calcula o ágio/deságio (`R$` e `%`) frente à FIPE e acumula um **histórico temporal de snapshots** em `data/regional_market.json`.
 * Para atualizar os anúncios sob demanda, basta pedir uma nova varredura aqui no Antigravity (ou atualizar `data/regional_raw_latest.json` e rodar `npm run ingest:regional`) e publicar com `git push`.

@@ -240,10 +240,54 @@ async function main() {
     }
   }
 
-  const activeListings = Array.from(dedupedMap.values()).sort((a, b) => {
-    if (a.diffPct !== b.diffPct) return a.diffPct - b.diffPct;
-    return a.km - b.km;
-  });
+  // Rastreia histórico individual de preços por ID de anúncio entre coletas distintas
+  const priceTracker = { ...(existingRegional.priceTracker || {}) };
+  if (Array.isArray(existingRegional.activeListings) && existingRegional.latestDate) {
+    for (const prevAd of existingRegional.activeListings) {
+      if (!priceTracker[prevAd.id]) {
+        priceTracker[prevAd.id] = {
+          firstSeenDate: existingRegional.latestDate,
+          firstPrice: prevAd.price,
+          lastSeenDate: existingRegional.latestDate,
+          lastPrice: prevAd.price
+        };
+      }
+    }
+  }
+
+  const activeListings = Array.from(dedupedMap.values())
+    .map((item) => {
+      const tracked = priceTracker[item.id];
+      let firstSeenDate = snapshotDate;
+      let firstPrice = item.price;
+      let priceChangeBrl = 0;
+
+      if (tracked) {
+        firstSeenDate = tracked.firstSeenDate || snapshotDate;
+        firstPrice = tracked.firstPrice ?? item.price;
+        if (firstSeenDate !== snapshotDate) {
+          priceChangeBrl = Math.round(item.price - firstPrice);
+        }
+      }
+
+      priceTracker[item.id] = {
+        firstSeenDate,
+        firstPrice,
+        lastSeenDate: snapshotDate,
+        lastPrice: item.price
+      };
+
+      return {
+        ...item,
+        firstSeenDate,
+        firstPrice,
+        priceChangeBrl
+      };
+    })
+    .sort((a, b) => {
+      if (a.diffPct !== b.diffPct) return a.diffPct - b.diffPct;
+      return a.km - b.km;
+    });
 
   stats.accepted = activeListings.length;
 
@@ -306,14 +350,15 @@ async function main() {
     ingestionStats: stats,
     summary: snapshotEntry,
     activeListings,
-    snapshots
+    snapshots,
+    priceTracker
   };
 
   await fs.writeFile(REGIONAL_MARKET_PATH, JSON.stringify(regionalPayload, null, 2) + "\n", "utf8");
 
   console.log("Resumo da Higienização Regional:");
   console.log(`  Entrada única: ${byAdId.size} anúncio(s)`);
-  console.log(`  Fora dos 3 polos (JP / CG / Recife): -${stats.rejectedOutOfHub}`);
+  console.log(`  Fora dos polos monitorados (JP / CG / Recife / Juazeiro): -${stats.rejectedOutOfHub}`);
   console.log(`  Filtro palavras-chave (blindado/leilão/Si): -${stats.rejectedKeyword}`);
   console.log(`  Versão/Ano fora do G10: -${stats.rejectedVersionOrYear}`);
   console.log(`  Km inválida ou > ${maxKm} km: -${stats.rejectedKm}`);

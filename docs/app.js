@@ -1273,6 +1273,13 @@
           .map((ad) => {
             const v = index.versionMap.get(ad.versionId);
             const locSub = ad.neighbourhood ? `${ad.city} • ${ad.neighbourhood}` : ad.city;
+            const chgBrl = ad.priceChangeBrl || 0;
+            const chgTagHtml =
+              chgBrl < 0
+                ? `<div class="price-change-tag price-change-down" title="Preço em ${ad.firstSeenDate.split("-").reverse().join("/")}: ${brlFmt.format(ad.firstPrice)}">▼ Baixou ${brlFmt.format(Math.abs(chgBrl))}</div>`
+                : chgBrl > 0
+                  ? `<div class="price-change-tag price-change-up" title="Preço em ${ad.firstSeenDate.split("-").reverse().join("/")}: ${brlFmt.format(ad.firstPrice)}">▲ Subiu ${brlFmt.format(chgBrl)}</div>`
+                  : "";
             return `
               <tr>
                 <td>
@@ -1287,7 +1294,10 @@
                   <div class="city-sub">${locSub}</div>
                 </td>
                 <td class="num">${kmFmt.format(ad.km)} km</td>
-                <td class="num"><strong>${brlFmt.format(ad.price)}</strong></td>
+                <td class="num">
+                  <div><strong>${brlFmt.format(ad.price)}</strong></div>
+                  ${chgTagHtml}
+                </td>
                 <td class="num">${brlFmt.format(ad.fipePrice)}</td>
                 <td class="num">${ad.diffBrl > 0 ? "+" : ""}${brlFmt.format(ad.diffBrl)}</td>
                 <td class="num">${formatDeltaBadge(ad.diffPct, ad.diffBrl)}</td>
@@ -1419,11 +1429,15 @@
                 const ad = context.raw?.ad;
                 if (!ad) return "";
                 const loc = ad.neighbourhood ? `${ad.city} (${ad.neighbourhood})` : ad.city;
-                return [
+                const lines = [
                   ` Preço pedido: ${brlFmt.format(ad.price)} (${pctFmt.format(ad.diffPct)}% vs. FIPE ${brlFmt.format(ad.fipePrice)})`,
-                  ` Quilometragem: ${kmFmt.format(ad.km)} km • ${loc}`,
-                  ` Clique no ponto para abrir o anúncio na OLX`
+                  ` Quilometragem: ${kmFmt.format(ad.km)} km • ${loc}`
                 ];
+                if (ad.priceChangeBrl && ad.priceChangeBrl < 0) {
+                  lines.push(` Variação recente: Baixou ${brlFmt.format(Math.abs(ad.priceChangeBrl))} desde ${ad.firstSeenDate.split("-").reverse().join("/")}`);
+                }
+                lines.push(` Clique no ponto para abrir o anúncio na OLX`);
+                return lines;
               }
             }
           }
@@ -1458,6 +1472,7 @@
   function renderRegionalHistory(reg) {
     const container = document.getElementById("regional-history-container");
     const snaps = reg.snapshots || [];
+    const regions = state.data.regionalScopePhaseB?.regions || [];
     if (!snaps.length) {
       container.innerHTML = '<div class="empty-state">Nenhuma coleta regional registrada.</div>';
       return;
@@ -1466,9 +1481,18 @@
     const rowsHtml = [...snaps]
       .reverse()
       .map((s) => {
-        const jp = s.byHub?.["joao-pessoa"];
-        const cg = s.byHub?.["campina-grande"];
-        const rec = s.byHub?.["recife"];
+        const hubCols = regions
+          .map((r) => {
+            const h = s.byHub?.[r.id];
+            if (!h || !h.count) return `<td class="num">—</td>`;
+            const pctTxt =
+              h.medianDiffPct !== null && h.medianDiffPct !== undefined
+                ? `${pctFmt.format(h.medianDiffPct)}%`
+                : "—";
+            return `<td class="num">${h.count} (${pctTxt})</td>`;
+          })
+          .join("");
+
         return `
           <tr>
             <td><strong>${s.date.split("-").reverse().join("/")}</strong></td>
@@ -1477,9 +1501,7 @@
             <td class="num">${s.medianPrice ? brlFmt.format(s.medianPrice) : "—"}</td>
             <td class="num">${s.medianKm ? `${kmFmt.format(s.medianKm)} km` : "—"}</td>
             <td class="num">${formatDeltaBadge(s.medianDiffPct)}</td>
-            <td class="num">${jp?.count ?? 0} (${jp?.medianDiffPct !== null && jp?.medianDiffPct !== undefined ? `${pctFmt.format(jp.medianDiffPct)}%` : "—"})</td>
-            <td class="num">${cg?.count ?? 0} (${cg?.medianDiffPct !== null && cg?.medianDiffPct !== undefined ? `${pctFmt.format(cg.medianDiffPct)}%` : "—"})</td>
-            <td class="num">${rec?.count ?? 0} (${rec?.medianDiffPct !== null && rec?.medianDiffPct !== undefined ? `${pctFmt.format(rec.medianDiffPct)}%` : "—"})</td>
+            ${hubCols}
           </tr>
         `;
       })
@@ -1496,9 +1518,7 @@
               <th class="num">Preço Mediano</th>
               <th class="num">Km Mediana</th>
               <th class="num">Mediana vs. FIPE</th>
-              <th class="num">João Pessoa</th>
-              <th class="num">Campina Grande</th>
-              <th class="num">Recife</th>
+              ${regions.map((r) => `<th class="num">${r.hub}</th>`).join("")}
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>

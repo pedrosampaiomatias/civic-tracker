@@ -1150,15 +1150,40 @@ td.proj-cell {
 
 .hub-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1020px) {
+  .hub-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
   .hub-cards-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.price-change-tag {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.08rem 0.38rem;
+  border-radius: 5px;
+  margin-top: 2px;
+}
+
+.price-change-down {
+  color: var(--down);
+  background: var(--down-bg);
+}
+
+.price-change-up {
+  color: var(--up);
+  background: var(--up-bg);
 }
 
 .hub-card {
