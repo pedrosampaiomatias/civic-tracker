@@ -1253,3 +1253,95 @@ th.sortable-reg {
 th.sortable-reg:hover {
   color: var(--accent);
 }
+
+/* Price Drops Strip & Filter */
+.chip-drop-filter {
+  color: var(--down);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.chip-drop-filter:hover {
+  border-color: var(--down);
+  color: #34d399;
+}
+
+.chip-drop-filter.active {
+  background: var(--down-bg);
+  color: #34d399;
+  border-color: var(--down);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+
+.drops-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 1020px) {
+  .drops-mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .drops-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drop-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.42rem;
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--down);
+  border-radius: 10px;
+  padding: 0.72rem 0.85rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.drop-mini-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--down);
+}
+
+.drop-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drop-mini-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.drop-mini-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.drop-mini-prices {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drop-mini-prices s {
+  color: var(--text-dim);
+  margin-right: 0.25rem;
+}
+
+.drop-mini-prices strong {
+  color: var(--text);
+}

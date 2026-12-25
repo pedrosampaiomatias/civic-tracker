@@ -64,6 +64,7 @@
     regHub: "all",
     regVersions: new Set(),
     regMaxKm: 100000,
+    regOnlyDrops: false,
     regYAxis: "pct", // "pct" | "brl"
     regSortKey: "diffPct",
     regSortDir: "asc",
@@ -440,6 +441,17 @@
     document.querySelectorAll("#reg-y-selector button").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.regY === state.regYAxis);
     });
+    const onlyDropsBtn = document.getElementById("btn-reg-only-drops");
+    if (onlyDropsBtn) {
+      onlyDropsBtn.classList.toggle("active", state.regOnlyDrops);
+    }
+    const focusDropsBtn = document.getElementById("btn-reg-focus-drops");
+    if (focusDropsBtn) {
+      focusDropsBtn.classList.toggle("active", state.regOnlyDrops);
+      focusDropsBtn.textContent = state.regOnlyDrops
+        ? "Mostrando só quedas (ver todos)"
+        : "Isolar no gráfico e tabela";
+    }
   }
 
   function syncFilterUI() {
@@ -1177,12 +1189,23 @@
       };
     });
 
-    const filtered = enriched.filter((ad) => {
+    const baseFiltered = enriched.filter((ad) => {
       if (state.regHub !== "all" && ad.hubId !== state.regHub) return false;
       if (!state.regVersions.has(ad.versionId)) return false;
       if (ad.km > state.regMaxKm) return false;
       return true;
     });
+
+    const priceDrops = baseFiltered
+      .filter((ad) => (ad.priceChangeBrl || 0) < 0)
+      .sort((a, b) => a.priceChangeBrl - b.priceChangeBrl);
+
+    const dropsCountEl = document.getElementById("reg-drops-count");
+    if (dropsCountEl) {
+      dropsCountEl.textContent = String(priceDrops.length);
+    }
+
+    const filtered = state.regOnlyDrops ? priceDrops : baseFiltered;
 
     // 1. KPIs Regionais
     document.getElementById("reg-kpi-count").textContent = `${filtered.length} carros`;
@@ -1253,6 +1276,36 @@
         renderRegionalView(data, index);
       });
     });
+
+    // 2.5. Card Compacto: Vendedores que Baixaram o Preço
+    const dropsSection = document.getElementById("reg-drops-section");
+    const dropsGrid = document.getElementById("reg-drops-grid");
+    if (dropsSection && dropsGrid) {
+      dropsSection.classList.toggle("is-hidden", priceDrops.length === 0);
+      dropsGrid.innerHTML = priceDrops
+        .map((ad) => {
+          const v = index.versionMap.get(ad.versionId);
+          const loc = ad.neighbourhood ? `${ad.city} (${ad.neighbourhood})` : ad.city;
+          return `
+            <a class="drop-mini-card" href="${ad.url}" target="_blank" rel="noopener" title="Abrir anúncio na OLX">
+              <div class="drop-mini-row">
+                <span class="drop-mini-title">
+                  <span class="chip-dot" style="background:${v?.color || "#38bdf8"}"></span>
+                  ${ad.versionName} • ${ad.year}
+                </span>
+                <span class="delta-badge delta-down">▼ -${brlFmt.format(Math.abs(ad.priceChangeBrl))}</span>
+              </div>
+              <div class="drop-mini-row">
+                <span class="drop-mini-meta">${loc} • ${Math.round(ad.km / 1000)}k km</span>
+                <span class="drop-mini-prices">
+                  <s>${brlFmt.format(ad.firstPrice)}</s>→ <strong>${brlFmt.format(ad.price)}</strong>
+                </span>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+    }
 
     // 3. Scatter Chart: Preço / % FIPE x Quilometragem
     renderRegionalScatter(data, filtered);
@@ -1328,10 +1381,10 @@
           ad
         })),
         backgroundColor: hexToRgba(v.color, 0.82),
-        borderColor: v.color,
-        borderWidth: 1.5,
-        pointRadius: 6,
-        pointHoverRadius: 8
+        pointBorderColor: sub.map((ad) => ((ad.priceChangeBrl || 0) < 0 ? "#10b981" : v.color)),
+        pointBorderWidth: sub.map((ad) => ((ad.priceChangeBrl || 0) < 0 ? 2.4 : 1.5)),
+        pointRadius: sub.map((ad) => ((ad.priceChangeBrl || 0) < 0 ? 7.2 : 6)),
+        pointHoverRadius: 8.5
       });
     }
 
@@ -1780,6 +1833,15 @@
     });
 
     // Regional Events
+    const toggleOnlyDrops = () => {
+      state.regOnlyDrops = !state.regOnlyDrops;
+      syncRegionalUI();
+      renderRegionalView(state.data, cachedIndex);
+    };
+
+    document.getElementById("btn-reg-only-drops").addEventListener("click", toggleOnlyDrops);
+    document.getElementById("btn-reg-focus-drops").addEventListener("click", toggleOnlyDrops);
+
     document.getElementById("btn-reg-all-versions").addEventListener("click", () => {
       state.data.versions.forEach((v) => state.regVersions.add(v.id));
       syncRegionalUI();

@@ -10,9 +10,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261225" />
+    <link rel="stylesheet" href="./styles.css?v=20261225b" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script src="./data.js?v=20261225"></script>
+    <script src="./data.js?v=20261225b"></script>
   </head>
   <body>
     <div class="container">
@@ -326,6 +326,9 @@
             </div>
             <div class="filter-group">
               <button class="chip chip-mini" id="btn-reg-all-versions" type="button">Todas</button>
+              <button class="chip chip-mini chip-drop-filter" id="btn-reg-only-drops" type="button">
+                ▼ Baixaram preço (<span id="reg-drops-count">0</span>)
+              </button>
             </div>
           </div>
         </section>
@@ -356,6 +359,17 @@
 
         <!-- Comparativo entre Polos -->
         <section class="hub-cards-grid" id="reg-hub-cards"></section>
+
+        <!-- Vendedores que Baixaram o Preço -->
+        <section class="section-card is-hidden" id="reg-drops-section">
+          <div class="section-header">
+            <h2>Vendedores que Baixaram o Preço</h2>
+            <button class="chip chip-mini" id="btn-reg-focus-drops" type="button">
+              Isolar no gráfico e tabela
+            </button>
+          </div>
+          <div class="drops-mini-grid" id="reg-drops-grid"></div>
+        </section>
 
         <!-- Gráfico Dispersão Preço x Km -->
         <section class="section-card">
@@ -403,6 +417,6 @@
       </div>
     </div>
 
-    <script src="./app.js?v=20261225"></script>
+    <script src="./app.js?v=20261225b"></script>
   </body>
 </html>
