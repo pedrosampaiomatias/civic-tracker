@@ -374,6 +374,18 @@ async function main() {
     cwd: ROOT_DIR,
     stdio: "inherit"
   });
+
+  // Atualiza cache-busting do data.js no docs/index.html para a data da coleta regional
+  try {
+    const indexHtmlPath = path.join(ROOT_DIR, "docs", "index.html");
+    const html = await fs.readFile(indexHtmlPath, "utf8");
+    const updatedHtml = html.replace(/(\.\/data\.js)(?:\?v=[^"']*)?/g, `$1?v=${snapshotDate}`);
+    if (updatedHtml !== html) {
+      await fs.writeFile(indexHtmlPath, updatedHtml, "utf8");
+    }
+  } catch {
+    // Ignora se index.html não existir
+  }
 }
 
 main().catch((err) => {

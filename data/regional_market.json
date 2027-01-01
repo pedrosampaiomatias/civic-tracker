@@ -1,57 +1,57 @@
 {
-  "updatedAt": "2026-12-25T19:27:01Z",
-  "latestDate": "2026-12-25",
+  "updatedAt": "2027-01-01T15:23:09Z",
+  "latestDate": "2027-01-01",
   "fipeRefMonth": "2026-12",
   "maxKm": 100000,
   "corridorName": "Eixo João Pessoa – Campina Grande – Recife – Juazeiro do Norte",
   "ingestionStats": {
-    "rawInput": 92,
-    "rejectedOutOfHub": 49,
+    "rawInput": 73,
+    "rejectedOutOfHub": 42,
     "rejectedKeyword": 0,
     "rejectedVersionOrYear": 0,
     "rejectedKm": 0,
     "rejectedFipeOutlier": 0,
-    "deduplicatedSameVehicle": 3,
-    "accepted": 40
+    "deduplicatedSameVehicle": 1,
+    "accepted": 30
   },
   "summary": {
-    "date": "2026-12-25",
-    "capturedAt": "2026-12-25T19:27:01Z",
+    "date": "2027-01-01",
+    "capturedAt": "2027-01-01T15:23:09Z",
     "source": "OLX",
     "fipeRefMonth": "2026-12",
-    "totalAds": 40,
-    "medianPrice": 111495,
-    "medianKm": 77500,
-    "medianDiffPct": -1.83,
-    "p25DiffPct": -5.29,
-    "p75DiffPct": 0.68,
+    "totalAds": 30,
+    "medianPrice": 109950,
+    "medianKm": 81500,
+    "medianDiffPct": -2.26,
+    "p25DiffPct": -5.3,
+    "p75DiffPct": 0.81,
     "bestDealPct": -21.68,
     "byHub": {
       "joao-pessoa": {
         "hubName": "João Pessoa",
         "state": "PB",
-        "count": 14,
+        "count": 12,
         "medianPrice": 114945,
-        "medianKm": 76309,
+        "medianKm": 80000,
         "medianDiffPct": -3.5,
-        "bestDiffPct": -14.47
+        "bestDiffPct": -11.24
       },
       "campina-grande": {
         "hubName": "Campina Grande",
         "state": "PB",
-        "count": 2,
-        "medianPrice": 114995,
-        "medianKm": 92950,
-        "medianDiffPct": -0.09,
+        "count": 3,
+        "medianPrice": 115000,
+        "medianKm": 86000,
+        "medianDiffPct": 1.45,
         "bestDiffPct": -1.63
       },
       "recife": {
         "hubName": "Recife",
         "state": "PE",
-        "count": 23,
-        "medianPrice": 103000,
-        "medianKm": 75000,
-        "medianDiffPct": -1.83,
+        "count": 14,
+        "medianPrice": 102500,
+        "medianKm": 84500,
+        "medianDiffPct": -3.02,
         "bestDiffPct": -21.68
       },
       "juazeiro-do-norte": {
@@ -88,24 +88,24 @@
       },
       "ex-cvt": {
         "shortName": "EX 2.0 CVT",
-        "count": 22,
-        "medianPrice": 108750,
-        "medianKm": 77500,
-        "medianDiffPct": 0.08
+        "count": 16,
+        "medianPrice": 105250,
+        "medianKm": 83000,
+        "medianDiffPct": -1.55
       },
       "exl-cvt": {
         "shortName": "EXL 2.0 CVT",
-        "count": 14,
-        "medianPrice": 111445,
-        "medianKm": 76309,
-        "medianDiffPct": -2.17
+        "count": 11,
+        "medianPrice": 114990,
+        "medianKm": 80000,
+        "medianDiffPct": -1.83
       },
       "touring-cvt": {
         "shortName": "Touring 1.5 Turbo",
-        "count": 3,
-        "medianPrice": 115000,
-        "medianKm": 81000,
-        "medianDiffPct": -9.62
+        "count": 2,
+        "medianPrice": 118000,
+        "medianKm": 83500,
+        "medianDiffPct": -4.54
       }
     }
   },
@@ -130,28 +130,6 @@
       "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-lx-2-0-flex-16v-aut-4p-2020-1561922197",
       "firstSeenDate": "2026-12-25",
       "firstPrice": 85000,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1547263165",
-      "source": "OLX",
-      "hubId": "joao-pessoa",
-      "hubName": "João Pessoa",
-      "city": "João Pessoa",
-      "neighbourhood": "Torre",
-      "uf": "PB",
-      "versionId": "touring-cvt",
-      "versionName": "Touring 1.5 Turbo",
-      "year": 2020,
-      "km": 52000,
-      "price": 114900,
-      "fipePrice": 134333,
-      "diffBrl": -19433,
-      "diffPct": -14.47,
-      "title": "Honda Civic Sedan Touring 1.5 Turbo 16V Aut.4p 2020",
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2020-1547263165",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 114900,
       "priceChangeBrl": 0
     },
     {
@@ -196,28 +174,6 @@
       "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2017-1562282349",
       "firstSeenDate": "2026-12-25",
       "firstPrice": 89000,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1556436639",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Afogados",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2020,
-      "km": 59987,
-      "price": 102000,
-      "fipePrice": 113351,
-      "diffBrl": -11351,
-      "diffPct": -10.01,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1556436639",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 102000,
       "priceChangeBrl": 0
     },
     {
@@ -485,72 +441,6 @@
       "priceChangeBrl": 0
     },
     {
-      "id": "1559197869",
-      "source": "OLX",
-      "hubId": "joao-pessoa",
-      "hubName": "João Pessoa",
-      "city": "Cabedelo",
-      "neighbourhood": "Morada Nova",
-      "uf": "PB",
-      "versionId": "exl-cvt",
-      "versionName": "EXL 2.0 CVT",
-      "year": 2021,
-      "km": 50000,
-      "price": 119990,
-      "fipePrice": 123205,
-      "diffBrl": -3215,
-      "diffPct": -2.61,
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1559197869",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 119990,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1557963658",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Boa Viagem",
-      "uf": "PE",
-      "versionId": "exl-cvt",
-      "versionName": "EXL 2.0 CVT",
-      "year": 2018,
-      "km": 90074,
-      "price": 102000,
-      "fipePrice": 104602,
-      "diffBrl": -2602,
-      "diffPct": -2.49,
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2018",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2018-1557963658",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 102000,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1552315960",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Cordeiro",
-      "uf": "PE",
-      "versionId": "exl-cvt",
-      "versionName": "EXL 2.0 CVT",
-      "year": 2019,
-      "km": 69000,
-      "price": 107990,
-      "fipePrice": 110014,
-      "diffBrl": -2024,
-      "diffPct": -1.84,
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1552315960",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 109990,
-      "priceChangeBrl": -2000
-    },
-    {
       "id": "1560316647",
       "source": "OLX",
       "hubId": "recife",
@@ -617,28 +507,6 @@
       "priceChangeBrl": 0
     },
     {
-      "id": "1555955397",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Madalena",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2017,
-      "km": 74820,
-      "price": 98990,
-      "fipePrice": 99788,
-      "diffBrl": -798,
-      "diffPct": -0.8,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1555955397",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 98990,
-      "priceChangeBrl": 0
-    },
-    {
       "id": "1509172478",
       "source": "OLX",
       "hubId": "recife",
@@ -680,72 +548,6 @@
       "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2018-1559746227",
       "firstSeenDate": "2026-12-16",
       "firstPrice": 121000,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1556162445",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Afogados",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2020,
-      "km": 60000,
-      "price": 113990,
-      "fipePrice": 113351,
-      "diffBrl": 639,
-      "diffPct": 0.56,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1556162445",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 113990,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1557039893",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Boa Viagem",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2021,
-      "km": 40000,
-      "price": 119900,
-      "fipePrice": 119180,
-      "diffBrl": 720,
-      "diffPct": 0.6,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1557039893",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 121900,
-      "priceChangeBrl": -2000
-    },
-    {
-      "id": "1563083127",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Ilha do Retiro",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2021,
-      "km": 48389,
-      "price": 119900,
-      "fipePrice": 119180,
-      "diffBrl": 720,
-      "diffPct": 0.6,
-      "title": "Honda Civic EX CVT 2021",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2021-1563083127",
-      "firstSeenDate": "2026-12-25",
-      "firstPrice": 119900,
       "priceChangeBrl": 0
     },
     {
@@ -837,26 +639,26 @@
       "priceChangeBrl": 0
     },
     {
-      "id": "1556603207",
+      "id": "1555658130",
       "source": "OLX",
       "hubId": "recife",
       "hubName": "Recife",
       "city": "Recife",
-      "neighbourhood": "Iputinga",
+      "neighbourhood": "Ipsep",
       "uf": "PE",
-      "versionId": "exl-cvt",
-      "versionName": "EXL 2.0 CVT",
-      "year": 2017,
-      "km": 39303,
-      "price": 102500,
-      "fipePrice": 100076,
-      "diffBrl": 2424,
-      "diffPct": 2.42,
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2017",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2017-1556603207",
+      "versionId": "ex-cvt",
+      "versionName": "EX 2.0 CVT",
+      "year": 2019,
+      "km": 74000,
+      "price": 109900,
+      "fipePrice": 107021,
+      "diffBrl": 2879,
+      "diffPct": 2.69,
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
+      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1555658130",
       "firstSeenDate": "2026-12-16",
-      "firstPrice": 102500,
-      "priceChangeBrl": 0
+      "firstPrice": 114900,
+      "priceChangeBrl": -5000
     },
     {
       "id": "1510674802",
@@ -881,6 +683,28 @@
       "priceChangeBrl": 0
     },
     {
+      "id": "1564284146",
+      "source": "OLX",
+      "hubId": "campina-grande",
+      "hubName": "Campina Grande",
+      "city": "Queimadas",
+      "neighbourhood": "",
+      "uf": "PB",
+      "versionId": "exl-cvt",
+      "versionName": "EXL 2.0 CVT",
+      "year": 2021,
+      "km": 46000,
+      "price": 129900,
+      "fipePrice": 123205,
+      "diffBrl": 6695,
+      "diffPct": 5.43,
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
+      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1564284146",
+      "firstSeenDate": "2027-01-01",
+      "firstPrice": 129900,
+      "priceChangeBrl": 0
+    },
+    {
       "id": "1563004479",
       "source": "OLX",
       "hubId": "recife",
@@ -900,28 +724,6 @@
       "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1563004479",
       "firstSeenDate": "2026-12-25",
       "firstPrice": 119900,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1555658130",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Ipsep",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2019,
-      "km": 74000,
-      "price": 114900,
-      "fipePrice": 107021,
-      "diffBrl": 7879,
-      "diffPct": 7.36,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1555658130",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 114900,
       "priceChangeBrl": 0
     },
     {
@@ -966,28 +768,6 @@
       "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1561769477",
       "firstSeenDate": "2026-12-25",
       "firstPrice": 107500,
-      "priceChangeBrl": 0
-    },
-    {
-      "id": "1543104286",
-      "source": "OLX",
-      "hubId": "recife",
-      "hubName": "Recife",
-      "city": "Recife",
-      "neighbourhood": "Ipsep",
-      "uf": "PE",
-      "versionId": "ex-cvt",
-      "versionName": "EX 2.0 CVT",
-      "year": 2019,
-      "km": 80049,
-      "price": 119900,
-      "fipePrice": 107021,
-      "diffBrl": 12879,
-      "diffPct": 12.03,
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1543104286",
-      "firstSeenDate": "2026-12-16",
-      "firstPrice": 119900,
       "priceChangeBrl": 0
     }
   ],
@@ -1172,61 +952,156 @@
           "medianDiffPct": -9.62
         }
       }
+    },
+    {
+      "date": "2027-01-01",
+      "capturedAt": "2027-01-01T15:23:09Z",
+      "source": "OLX",
+      "fipeRefMonth": "2026-12",
+      "totalAds": 30,
+      "medianPrice": 109950,
+      "medianKm": 81500,
+      "medianDiffPct": -2.26,
+      "p25DiffPct": -5.3,
+      "p75DiffPct": 0.81,
+      "bestDealPct": -21.68,
+      "byHub": {
+        "joao-pessoa": {
+          "hubName": "João Pessoa",
+          "state": "PB",
+          "count": 12,
+          "medianPrice": 114945,
+          "medianKm": 80000,
+          "medianDiffPct": -3.5,
+          "bestDiffPct": -11.24
+        },
+        "campina-grande": {
+          "hubName": "Campina Grande",
+          "state": "PB",
+          "count": 3,
+          "medianPrice": 115000,
+          "medianKm": 86000,
+          "medianDiffPct": 1.45,
+          "bestDiffPct": -1.63
+        },
+        "recife": {
+          "hubName": "Recife",
+          "state": "PE",
+          "count": 14,
+          "medianPrice": 102500,
+          "medianKm": 84500,
+          "medianDiffPct": -3.02,
+          "bestDiffPct": -21.68
+        },
+        "juazeiro-do-norte": {
+          "hubName": "Juazeiro do Norte",
+          "state": "CE",
+          "count": 1,
+          "medianPrice": 119990,
+          "medianKm": 45539,
+          "medianDiffPct": 0.68,
+          "bestDiffPct": 0.68
+        }
+      },
+      "byVersion": {
+        "sport-mt": {
+          "shortName": "Sport 2.0 Manual",
+          "count": 0,
+          "medianPrice": null,
+          "medianKm": null,
+          "medianDiffPct": null
+        },
+        "sport-cvt": {
+          "shortName": "Sport 2.0 CVT",
+          "count": 0,
+          "medianPrice": null,
+          "medianKm": null,
+          "medianDiffPct": null
+        },
+        "lx-cvt": {
+          "shortName": "LX 2.0 CVT",
+          "count": 1,
+          "medianPrice": 85000,
+          "medianKm": 65000,
+          "medianDiffPct": -21.68
+        },
+        "ex-cvt": {
+          "shortName": "EX 2.0 CVT",
+          "count": 16,
+          "medianPrice": 105250,
+          "medianKm": 83000,
+          "medianDiffPct": -1.55
+        },
+        "exl-cvt": {
+          "shortName": "EXL 2.0 CVT",
+          "count": 11,
+          "medianPrice": 114990,
+          "medianKm": 80000,
+          "medianDiffPct": -1.83
+        },
+        "touring-cvt": {
+          "shortName": "Touring 1.5 Turbo",
+          "count": 2,
+          "medianPrice": 118000,
+          "medianKm": 83500,
+          "medianDiffPct": -4.54
+        }
+      }
     }
   ],
   "priceTracker": {
     "1452322227": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 114990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 114990
     },
     "1489299882": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 114900,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 114900
     },
     "1509172478": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 102000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 102000
     },
     "1510674802": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 127900,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 127900
     },
     "1510719909": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 110000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 110000
     },
     "1519908645": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 114990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 114990
     },
     "1527395707": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 96990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 96990
     },
     "1530506212": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 104990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 94990
     },
     "1540449493": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 119990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 119990
     },
     "1543104286": {
@@ -1244,13 +1119,13 @@
     "1548613775": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 99660,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 99660
     },
     "1548822988": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 90999,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 89999
     },
     "1552315960": {
@@ -1274,8 +1149,8 @@
     "1555658130": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 114900,
-      "lastSeenDate": "2026-12-25",
-      "lastPrice": 114900
+      "lastSeenDate": "2027-01-01",
+      "lastPrice": 109900
     },
     "1555695510": {
       "firstSeenDate": "2026-12-16",
@@ -1328,7 +1203,7 @@
     "1558404722": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 99990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 99990
     },
     "1558420519": {
@@ -1346,13 +1221,13 @@
     "1559373376": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 115000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 115000
     },
     "1559746227": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 121000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 121000
     },
     "1559800719": {
@@ -1364,7 +1239,7 @@
     "1559806754": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 109900,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 109900
     },
     "1559926533": {
@@ -1376,73 +1251,73 @@
     "1560316647": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 110000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 108000
     },
     "1560438854": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 112990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 112990
     },
     "1560883730": {
       "firstSeenDate": "2026-12-16",
       "firstPrice": 123000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 119000
     },
     "1561629739": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 115000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 115000
     },
     "1561769477": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 107500,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 107500
     },
     "1561922197": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 85000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 85000
     },
     "1562035905": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 119990,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 119990
     },
     "1562282349": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 89000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 89000
     },
     "1562294852": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 117900,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 117900
     },
     "1562355621": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 103000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 103000
     },
     "1562723751": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 99280,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 99280
     },
     "1563004479": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 119900,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 119900
     },
     "1563083127": {
@@ -1454,8 +1329,14 @@
     "1563642655": {
       "firstSeenDate": "2026-12-25",
       "firstPrice": 97000,
-      "lastSeenDate": "2026-12-25",
+      "lastSeenDate": "2027-01-01",
       "lastPrice": 97000
+    },
+    "1564284146": {
+      "firstSeenDate": "2027-01-01",
+      "firstPrice": 129900,
+      "lastSeenDate": "2027-01-01",
+      "lastPrice": 129900
     }
   }
 }

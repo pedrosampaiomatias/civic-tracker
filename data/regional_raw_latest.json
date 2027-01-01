@@ -1,8 +1,21 @@
 {
-  "capturedAt": "2026-12-25T19:27:01Z",
+  "capturedAt": "2027-01-01T15:23:09Z",
   "source": "OLX",
-  "rawScannedCount": 357,
+  "rawScannedCount": 319,
   "ads": [
+    {
+      "id": "1489299882",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
+      "price": 114900,
+      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1489299882",
+      "city": "João Pessoa",
+      "neighbourhood": "Brisamar",
+      "uf": "PB",
+      "year": 2021,
+      "km": 80000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
     {
       "id": "1559806754",
       "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
@@ -14,7 +27,7 @@
       "year": 2020,
       "km": 72617,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1510674802",
@@ -30,19 +43,6 @@
       "vehicle_model": "EXL CVT"
     },
     {
-      "id": "1563430192",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
-      "price": 99900,
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1563430192",
-      "city": "Patos",
-      "neighbourhood": "Brasília",
-      "uf": "PB",
-      "year": 2017,
-      "km": 94000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
       "id": "1530506212",
       "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
       "price": 94990,
@@ -53,7 +53,33 @@
       "year": 2019,
       "km": 97000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1564284146",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
+      "price": 129900,
+      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1564284146",
+      "city": "Queimadas",
+      "neighbourhood": "",
+      "uf": "PB",
+      "year": 2021,
+      "km": 46000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1563430192",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
+      "price": 99900,
+      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1563430192",
+      "city": "Patos",
+      "neighbourhood": "Brasília",
+      "uf": "PB",
+      "year": 2017,
+      "km": 94000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562723751",
@@ -66,7 +92,7 @@
       "year": 2019,
       "km": 97000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1515431995",
@@ -79,7 +105,7 @@
       "year": 2020,
       "km": 80000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1519908645",
@@ -92,7 +118,7 @@
       "year": 2020,
       "km": 80000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1452322227",
@@ -105,20 +131,7 @@
       "year": 2020,
       "km": 86000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1559197869",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
-      "price": 119990,
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1559197869",
-      "city": "Cabedelo",
-      "neighbourhood": "Morada Nova",
-      "uf": "PB",
-      "year": 2021,
-      "km": 50000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562509200",
@@ -131,7 +144,7 @@
       "year": 2018,
       "km": 90000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562294852",
@@ -144,7 +157,7 @@
       "year": 2020,
       "km": 66000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1561629739",
@@ -157,7 +170,7 @@
       "year": 2020,
       "km": 99900,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1560883730",
@@ -170,7 +183,7 @@
       "year": 2021,
       "km": 72000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1559373376",
@@ -183,7 +196,7 @@
       "year": 2019,
       "km": 86000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
+      "vehicle_model": "Sedan Touring 1.5 Turbo 16V Aut.4p"
     },
     {
       "id": "1510719909",
@@ -196,7 +209,7 @@
       "year": 2018,
       "km": 70000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1559746227",
@@ -209,20 +222,7 @@
       "year": 2018,
       "km": 81000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
-    },
-    {
-      "id": "1489299882",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 114900,
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1489299882",
-      "city": "João Pessoa",
-      "neighbourhood": "Brisamar",
-      "uf": "PB",
-      "year": 2021,
-      "km": 80000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan Touring 1.5 Turbo 16V Aut.4p"
     },
     {
       "id": "1558404722",
@@ -235,111 +235,7 @@
       "year": 2018,
       "km": 89000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1540973314",
-      "title": "Honda Civic Sedan Touring 1.5 Turbo 16V Aut.4p 2019",
-      "price": 125000,
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2019-1540973314",
-      "city": "Solânea",
-      "neighbourhood": "",
-      "uf": "PB",
-      "year": 2019,
-      "km": 94000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
-    },
-    {
-      "id": "1547263165",
-      "title": "Honda Civic Sedan Touring 1.5 Turbo 16V Aut.4p 2020",
-      "price": 114900,
-      "url": "https://pb.olx.com.br/paraiba/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2020-1547263165",
-      "city": "João Pessoa",
-      "neighbourhood": "Torre",
-      "uf": "PB",
-      "year": 2020,
-      "km": 52000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
-    },
-    {
-      "id": "1563083127",
-      "title": "Honda Civic EX CVT 2021",
-      "price": 119900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2021-1563083127",
-      "city": "Recife",
-      "neighbourhood": "Ilha do Retiro",
-      "uf": "PE",
-      "year": 2021,
-      "km": 48389,
-      "gearbox": "Automático",
-      "vehicle_model": "EX CVT"
-    },
-    {
-      "id": "1555955397",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
-      "price": 98990,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1555955397",
-      "city": "Recife",
-      "neighbourhood": "Madalena",
-      "uf": "PE",
-      "year": 2017,
-      "km": 74820,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1555658130",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
-      "price": 114900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1555658130",
-      "city": "Recife",
-      "neighbourhood": "Ipsep",
-      "uf": "PE",
-      "year": 2019,
-      "km": 74000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1563004479",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "price": 119900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1563004479",
-      "city": "Recife",
-      "neighbourhood": "Ipsep",
-      "uf": "PE",
-      "year": 2020,
-      "km": 84000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1563642655",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2018",
-      "price": 97000,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2018-1563642655",
-      "city": "Recife",
-      "neighbourhood": "Engenho do Meio",
-      "uf": "PE",
-      "year": 2018,
-      "km": 91000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1560316647",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "price": 108000,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1560316647",
-      "city": "Recife",
-      "neighbourhood": "Imbiribeira",
-      "uf": "PE",
-      "year": 2019,
-      "km": 88200,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1548822988",
@@ -352,7 +248,7 @@
       "year": 2017,
       "km": 75000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1556333532",
@@ -365,20 +261,72 @@
       "year": 2019,
       "km": 74000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
-      "id": "1556162445",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "price": 113990,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1556162445",
+      "id": "1555658130",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
+      "price": 109900,
+      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1555658130",
       "city": "Recife",
-      "neighbourhood": "Afogados",
+      "neighbourhood": "Ipsep",
+      "uf": "PE",
+      "year": 2019,
+      "km": 74000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1563004479",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
+      "price": 119900,
+      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1563004479",
+      "city": "Recife",
+      "neighbourhood": "Ipsep",
       "uf": "PE",
       "year": 2020,
-      "km": 60000,
+      "km": 84000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1551640221",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
+      "price": 112000,
+      "url": "https://pe.olx.com.br/regiao-de-petrolina-e-garanhuns/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1551640221",
+      "city": "Salgueiro",
+      "neighbourhood": "",
+      "uf": "PE",
+      "year": 2020,
+      "km": 79000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1563642655",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2018",
+      "price": 97000,
+      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2018-1563642655",
+      "city": "Recife",
+      "neighbourhood": "Engenho do Meio",
+      "uf": "PE",
+      "year": 2018,
+      "km": 91000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1560316647",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
+      "price": 108000,
+      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1560316647",
+      "city": "Recife",
+      "neighbourhood": "Imbiribeira",
+      "uf": "PE",
+      "year": 2019,
+      "km": 88200,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562355621",
@@ -391,7 +339,7 @@
       "year": 2019,
       "km": 88720,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562282349",
@@ -404,7 +352,7 @@
       "year": 2017,
       "km": 85000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1560438854",
@@ -417,7 +365,7 @@
       "year": 2020,
       "km": 97800,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1561922197",
@@ -430,20 +378,7 @@
       "year": 2020,
       "km": 65000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan LX 2.0 Flex 16V"
-    },
-    {
-      "id": "1561847948",
-      "title": "Honda Civic EX CVT 2021",
-      "price": 119900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2021-1561847948",
-      "city": "Recife",
-      "neighbourhood": "Ilha do Retiro",
-      "uf": "PE",
-      "year": 2021,
-      "km": 48389,
-      "gearbox": "Automático",
-      "vehicle_model": "EX CVT"
+      "vehicle_model": "Sedan LX 2.0 Flex 16V Aut. 4P"
     },
     {
       "id": "1561769477",
@@ -456,7 +391,7 @@
       "year": 2017,
       "km": 28500,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1509172478",
@@ -469,20 +404,7 @@
       "year": 2018,
       "km": 96000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1552315960",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "price": 107990,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1552315960",
-      "city": "Recife",
-      "neighbourhood": "Cordeiro",
-      "uf": "PE",
-      "year": 2019,
-      "km": 69000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1540449493",
@@ -495,7 +417,7 @@
       "year": 2021,
       "km": 54990,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1547891036",
@@ -508,7 +430,7 @@
       "year": 2019,
       "km": 100000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1527395707",
@@ -521,124 +443,7 @@
       "year": 2018,
       "km": 82000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1558594958",
-      "title": "Honda Civic Sedan LX 2.0 Flex 16V Aut. 4P 2020",
-      "price": 105500,
-      "url": "https://pe.olx.com.br/regiao-de-petrolina-e-garanhuns/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-lx-2-0-flex-16v-aut-4p-2020-1558594958",
-      "city": "Petrolina",
-      "neighbourhood": "Centro",
-      "uf": "PE",
-      "year": 2020,
-      "km": 81000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan LX 2.0 Flex 16V"
-    },
-    {
-      "id": "1557963658",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2018",
-      "price": 102000,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2018-1557963658",
-      "city": "Recife",
-      "neighbourhood": "Boa Viagem",
-      "uf": "PE",
-      "year": 2018,
-      "km": 90074,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1533234580",
-      "title": "Honda Civic Sedan LX 2.0 Flex 16V Aut. 4P 2021",
-      "price": 108000,
-      "url": "https://pe.olx.com.br/regiao-de-petrolina-e-garanhuns/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-lx-2-0-flex-16v-aut-4p-2021-1533234580",
-      "city": "Custódia",
-      "neighbourhood": "",
-      "uf": "PE",
-      "year": 2021,
-      "km": 65000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan LX 2.0 Flex 16V"
-    },
-    {
-      "id": "1557492413",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2018",
-      "price": 96890,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2018-1557492413",
-      "city": "Caruaru",
-      "neighbourhood": "Manoel Bezerra Lopes",
-      "uf": "PE",
-      "year": 2018,
-      "km": 117,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1557039893",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 119900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1557039893",
-      "city": "Recife",
-      "neighbourhood": "Boa Viagem",
-      "uf": "PE",
-      "year": 2021,
-      "km": 40000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1543104286",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
-      "price": 119900,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2019-1543104286",
-      "city": "Recife",
-      "neighbourhood": "Ipsep",
-      "uf": "PE",
-      "year": 2019,
-      "km": 80049,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1556603207",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2017",
-      "price": 102500,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2017-1556603207",
-      "city": "Recife",
-      "neighbourhood": "Iputinga",
-      "uf": "PE",
-      "year": 2017,
-      "km": 39303,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1556436639",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "price": 102000,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1556436639",
-      "city": "Recife",
-      "neighbourhood": "Afogados",
-      "uf": "PE",
-      "year": 2020,
-      "km": 59987,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1556434279",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2020",
-      "price": 102990,
-      "url": "https://pe.olx.com.br/grande-recife/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2020-1556434279",
-      "city": "Recife",
-      "neighbourhood": "Afogados",
-      "uf": "PE",
-      "year": 2020,
-      "km": 59987,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1548613775",
@@ -651,176 +456,7 @@
       "year": 2018,
       "km": 99000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1562035905",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 119990,
-      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1562035905",
-      "city": "Juazeiro do Norte",
-      "neighbourhood": "Prefeito Carlos Alberto da Cruz",
-      "uf": "CE",
-      "year": 2021,
-      "km": 45539,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1559142581",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 120990,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1559142581",
-      "city": "Fortaleza",
-      "neighbourhood": "Papicu",
-      "uf": "CE",
-      "year": 2020,
-      "km": 28000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1557503426",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 109789,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1557503426",
-      "city": "Fortaleza",
-      "neighbourhood": "Cocó",
-      "uf": "CE",
-      "year": 2021,
-      "km": 45000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1553463400",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "price": 110000,
-      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1553463400",
-      "city": "Ipu",
-      "neighbourhood": "",
-      "uf": "CE",
-      "year": 2019,
-      "km": 80000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1563740964",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 118500,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1563740964",
-      "city": "Fortaleza",
-      "neighbourhood": "Messejana",
-      "uf": "CE",
-      "year": 2021,
-      "km": 89000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1517688234",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 129900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1517688234",
-      "city": "Fortaleza",
-      "neighbourhood": "Bela Vista",
-      "uf": "CE",
-      "year": 2020,
-      "km": 54000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1536564039",
-      "title": "Honda Civic Sedan Sport 2.0 Flex 16V Aut.4p 2019",
-      "price": 108900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-sport-2-0-flex-16v-aut-4p-2019-1536564039",
-      "city": "Fortaleza",
-      "neighbourhood": "Guararapes",
-      "uf": "CE",
-      "year": 2019,
-      "km": 61000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan Sport 2.0 Flex 16V"
-    },
-    {
-      "id": "1528550528",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 115900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1528550528",
-      "city": "Fortaleza",
-      "neighbourhood": "Engenheiro Luciano Cavalcante",
-      "uf": "CE",
-      "year": 2020,
-      "km": 91000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1561187692",
-      "title": "Honda Civic EX CVT 2021",
-      "price": 109790,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2021-1561187692",
-      "city": "Fortaleza",
-      "neighbourhood": "Aldeota",
-      "uf": "CE",
-      "year": 2021,
-      "km": 45537,
-      "gearbox": "Automático",
-      "vehicle_model": "EX CVT"
-    },
-    {
-      "id": "1554322082",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
-      "price": 114900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1554322082",
-      "city": "Fortaleza",
-      "neighbourhood": "Cambeba",
-      "uf": "CE",
-      "year": 2021,
-      "km": 83000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1550630375",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "price": 107900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1550630375",
-      "city": "Fortaleza",
-      "neighbourhood": "Aldeota",
-      "uf": "CE",
-      "year": 2019,
-      "km": 86000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1561810233",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 116900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1561810233",
-      "city": "Fortaleza",
-      "neighbourhood": "Demócrito Rocha",
-      "uf": "CE",
-      "year": 2020,
-      "km": 97000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1546317392",
-      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
-      "price": 99900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1546317392",
-      "city": "Fortaleza",
-      "neighbourhood": "Salinas",
-      "uf": "CE",
-      "year": 2017,
-      "km": 84000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1559143848",
@@ -833,7 +469,241 @@
       "year": 2020,
       "km": 28916,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1552887551",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
+      "price": 120900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1552887551",
+      "city": "Maracanaú",
+      "neighbourhood": "Cidade Nova",
+      "uf": "CE",
+      "year": 2021,
+      "km": 88000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1517688234",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
+      "price": 129900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1517688234",
+      "city": "Fortaleza",
+      "neighbourhood": "Bela Vista",
+      "uf": "CE",
+      "year": 2020,
+      "km": 54000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1555404387",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
+      "price": 110000,
+      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1555404387",
+      "city": "Fortim",
+      "neighbourhood": "",
+      "uf": "CE",
+      "year": 2020,
+      "km": 84523,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1536564039",
+      "title": "Honda Civic Sedan Sport 2.0 Flex 16V Aut.4p 2019",
+      "price": 108900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-sport-2-0-flex-16v-aut-4p-2019-1536564039",
+      "city": "Fortaleza",
+      "neighbourhood": "Guararapes",
+      "uf": "CE",
+      "year": 2019,
+      "km": 61000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan Sport 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1562035905",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
+      "price": 119990,
+      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1562035905",
+      "city": "Juazeiro do Norte",
+      "neighbourhood": "Prefeito Carlos Alberto da Cruz",
+      "uf": "CE",
+      "year": 2021,
+      "km": 45539,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1528550528",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
+      "price": 115900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1528550528",
+      "city": "Fortaleza",
+      "neighbourhood": "Engenheiro Luciano Cavalcante",
+      "uf": "CE",
+      "year": 2020,
+      "km": 91000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1564815540",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2017",
+      "price": 103990,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2017-1564815540",
+      "city": "Fortaleza",
+      "neighbourhood": "Engenheiro Luciano Cavalcante",
+      "uf": "CE",
+      "year": 2017,
+      "km": 76000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1554322082",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
+      "price": 114900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1554322082",
+      "city": "Fortaleza",
+      "neighbourhood": "Cambeba",
+      "uf": "CE",
+      "year": 2021,
+      "km": 83000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1550630375",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
+      "price": 107900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1550630375",
+      "city": "Fortaleza",
+      "neighbourhood": "Aldeota",
+      "uf": "CE",
+      "year": 2019,
+      "km": 86000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1561810233",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
+      "price": 116900,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1561810233",
+      "city": "Fortaleza",
+      "neighbourhood": "Demócrito Rocha",
+      "uf": "CE",
+      "year": 2020,
+      "km": 97000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1564416425",
+      "title": "Honda Civic EXL CVT 2017",
+      "price": 94990,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-exl-cvt-2017-1564416425",
+      "city": "Fortaleza",
+      "neighbourhood": "Aldeota",
+      "uf": "CE",
+      "year": 2017,
+      "km": 88864,
+      "gearbox": "Automático",
+      "vehicle_model": "EXL CVT"
+    },
+    {
+      "id": "1527301553",
+      "title": "Honda Civic Sedan LX 2.0 Flex 16V Aut. 4P 2020",
+      "price": 110990,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-lx-2-0-flex-16v-aut-4p-2020-1527301553",
+      "city": "Fortaleza",
+      "neighbourhood": "Engenheiro Luciano Cavalcante",
+      "uf": "CE",
+      "year": 2020,
+      "km": 31000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan LX 2.0 Flex 16V Aut. 4P"
+    },
+    {
+      "id": "1557503426",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
+      "price": 109789,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1557503426",
+      "city": "Fortaleza",
+      "neighbourhood": "Cocó",
+      "uf": "CE",
+      "year": 2021,
+      "km": 45000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1538231912",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
+      "price": 117800,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1538231912",
+      "city": "Fortaleza",
+      "neighbourhood": "Joaquim Távora",
+      "uf": "CE",
+      "year": 2020,
+      "km": 84000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1555837157",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
+      "price": 104999,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1555837157",
+      "city": "Fortaleza",
+      "neighbourhood": "Granja Lisboa",
+      "uf": "CE",
+      "year": 2019,
+      "km": 100000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1563767403",
+      "title": "Honda Civic Sedan Touring 1.5 Turbo 16V Aut.4p 2019",
+      "price": 127990,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2019-1563767403",
+      "city": "Fortaleza",
+      "neighbourhood": "Fátima",
+      "uf": "CE",
+      "year": 2019,
+      "km": 92790,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan Touring 1.5 Turbo 16V Aut.4p"
+    },
+    {
+      "id": "1553463400",
+      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
+      "price": 110000,
+      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1553463400",
+      "city": "Ipu",
+      "neighbourhood": "",
+      "uf": "CE",
+      "year": 2019,
+      "km": 80000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
+    },
+    {
+      "id": "1563740964",
+      "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2021",
+      "price": 118500,
+      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-ex-2-0-flex-16v-aut-4p-2021-1563740964",
+      "city": "Fortaleza",
+      "neighbourhood": "Messejana",
+      "uf": "CE",
+      "year": 2021,
+      "km": 89000,
+      "gearbox": "Automático",
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1563119561",
@@ -846,7 +716,7 @@
       "year": 2021,
       "km": 45537,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1563070906",
@@ -859,12 +729,12 @@
       "year": 2017,
       "km": 73000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan Sport 2.0 Flex 16V"
+      "vehicle_model": "Sedan Sport 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1562782476",
       "title": "Honda Civic EX CVT 2018",
-      "price": 98890,
+      "price": 103890,
       "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2018-1562782476",
       "city": "Fortaleza",
       "neighbourhood": "Edson Queiroz",
@@ -885,33 +755,7 @@
       "year": 2020,
       "km": 78000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1552887551",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2021",
-      "price": 120900,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2021-1552887551",
-      "city": "Maracanaú",
-      "neighbourhood": "Cidade Nova",
-      "uf": "CE",
-      "year": 2021,
-      "km": 88000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1562072042",
-      "title": "Honda Civic Coupe SI 2.4 16V 206cv Mec. 2P 2017",
-      "price": 103990,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-coupe-si-2-4-16v-206cv-mec-2p-2017-1562072042",
-      "city": "Fortaleza",
-      "neighbourhood": "Engenheiro Luciano Cavalcante",
-      "uf": "CE",
-      "year": 2017,
-      "km": 300,
-      "gearbox": "Manual",
-      "vehicle_model": "Coupe SI 2.4 16V 206cv"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1507335695",
@@ -924,7 +768,7 @@
       "year": 2017,
       "km": 97450,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1561342329",
@@ -940,19 +784,6 @@
       "vehicle_model": "EXL CVT"
     },
     {
-      "id": "1561209026",
-      "title": "Honda Civic EX CVT 2018",
-      "price": 99790,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-ex-cvt-2018-1561209026",
-      "city": "Fortaleza",
-      "neighbourhood": "Aldeota",
-      "uf": "CE",
-      "year": 2018,
-      "km": 62201,
-      "gearbox": "Automático",
-      "vehicle_model": "EX CVT"
-    },
-    {
       "id": "1552054193",
       "title": "Honda Civic Sedan EX 2.0 Flex 16V Aut.4p 2019",
       "price": 108800,
@@ -963,7 +794,7 @@
       "year": 2019,
       "km": 80000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1520779752",
@@ -976,7 +807,7 @@
       "year": 2020,
       "km": 86000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1559960551",
@@ -989,7 +820,7 @@
       "year": 2018,
       "km": 62000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1541026184",
@@ -1002,7 +833,7 @@
       "year": 2020,
       "km": 76000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1559929703",
@@ -1015,7 +846,7 @@
       "year": 2021,
       "km": 60600,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan LX 2.0 Flex 16V"
+      "vehicle_model": "Sedan LX 2.0 Flex 16V Aut. 4P"
     },
     {
       "id": "1492357646",
@@ -1028,7 +859,7 @@
       "year": 2017,
       "km": 82700,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan Sport 2.0 Flex 16V"
+      "vehicle_model": "Sedan Sport 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1508831608",
@@ -1054,7 +885,7 @@
       "year": 2019,
       "km": 92000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
+      "vehicle_model": "Sedan Touring 1.5 Turbo 16V Aut.4p"
     },
     {
       "id": "1449826334",
@@ -1067,20 +898,7 @@
       "year": 2017,
       "km": 91000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1555404387",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 113900,
-      "url": "https://ce.olx.com.br/regiao-de-juazeiro-do-norte-e-sobral/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1555404387",
-      "city": "Fortim",
-      "neighbourhood": "",
-      "uf": "CE",
-      "year": 2020,
-      "km": 84523,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1558666205",
@@ -1093,7 +911,7 @@
       "year": 2020,
       "km": 28916,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1558571517",
@@ -1106,7 +924,7 @@
       "year": 2020,
       "km": 29000,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1558223019",
@@ -1119,7 +937,7 @@
       "year": 2020,
       "km": 28916,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EXL 2.0 Flex 16V Aut.4p"
     },
     {
       "id": "1549603767",
@@ -1132,72 +950,7 @@
       "year": 2017,
       "km": 95867,
       "gearbox": "Automático",
-      "vehicle_model": "Sedan EX 2.0 Flex 16V"
-    },
-    {
-      "id": "1527301553",
-      "title": "Honda Civic Sedan LX 2.0 Flex 16V Aut. 4P 2020",
-      "price": 110990,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-lx-2-0-flex-16v-aut-4p-2020-1527301553",
-      "city": "Fortaleza",
-      "neighbourhood": "Engenheiro Luciano Cavalcante",
-      "uf": "CE",
-      "year": 2020,
-      "km": 31000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan LX 2.0 Flex 16V"
-    },
-    {
-      "id": "1556520736",
-      "title": "Honda Civic EXL CVT 2020",
-      "price": 105990,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-exl-cvt-2020-1556520736",
-      "city": "Fortaleza",
-      "neighbourhood": "Aldeota",
-      "uf": "CE",
-      "year": 2020,
-      "km": 64968,
-      "gearbox": "Automático",
-      "vehicle_model": "EXL CVT"
-    },
-    {
-      "id": "1537287942",
-      "title": "Honda Civic Sedan Touring 1.5 Turbo 16V Aut.4p 2017",
-      "price": 114990,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-touring-1-5-turbo-16v-aut-4p-2017-1537287942",
-      "city": "Fortaleza",
-      "neighbourhood": "Guararapes",
-      "uf": "CE",
-      "year": 2017,
-      "km": 74900,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan Touring 1.5 Turbo 16V"
-    },
-    {
-      "id": "1555837157",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2019",
-      "price": 103999,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2019-1555837157",
-      "city": "Fortaleza",
-      "neighbourhood": "Granja Lisboa",
-      "uf": "CE",
-      "year": 2019,
-      "km": 100000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
-    },
-    {
-      "id": "1538231912",
-      "title": "Honda Civic Sedan EXL 2.0 Flex 16V Aut.4p 2020",
-      "price": 117800,
-      "url": "https://ce.olx.com.br/fortaleza-e-regiao/autos-e-pecas/carros-vans-e-utilitarios/honda-civic-sedan-exl-2-0-flex-16v-aut-4p-2020-1538231912",
-      "city": "Fortaleza",
-      "neighbourhood": "Joaquim Távora",
-      "uf": "CE",
-      "year": 2020,
-      "km": 84000,
-      "gearbox": "Automático",
-      "vehicle_model": "Sedan EXL 2.0 Flex 16V"
+      "vehicle_model": "Sedan EX 2.0 Flex 16V Aut.4p"
     }
   ]
 }
